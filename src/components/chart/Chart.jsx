@@ -18,6 +18,11 @@ import TimeScales from '../TimeScale.jsx';
 function Chart(props) {
   const {
     readonly,
+    useLink,
+    useDrag,
+    useProgress,
+    barOnClick,
+    barOnDoubleClick,
     fullWidth,
     fullHeight,
     taskTemplate,
@@ -268,7 +273,10 @@ function Chart(props) {
           : null}
 
         <Links />
-        <Bars readonly={readonly} taskTemplate={taskTemplate} />
+        <Bars 
+          readonly={readonly} taskTemplate={taskTemplate} useLink={useLink} useDrag={useDrag}
+          useProgress={useProgress} barOnClick={barOnClick} barOnDoubleClick={barOnDoubleClick}
+        />
       </div>
     </div>
   );

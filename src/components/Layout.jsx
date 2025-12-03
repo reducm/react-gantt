@@ -19,6 +19,11 @@ function Layout(props) {
   const {
     taskTemplate,
     readonly,
+    useLink,
+    useDrag,
+    useProgress,
+    barOnClick,
+    barOnDoubleClick,
     cellBorders,
     highlightTime,
     onTableAPIChange
@@ -287,6 +292,11 @@ function Layout(props) {
             <div className="wx-jlbQoHOz wx-content" ref={chartRef}>
               <Chart
                 readonly={readonly}
+                useDrag={useDrag}
+                useLink={useLink}
+                useProgress={useProgress}
+                barOnClick={barOnClick}
+                barOnDoubleClick={barOnDoubleClick}
                 fullWidth={fullWidth}
                 fullHeight={fullHeight}
                 taskTemplate={taskTemplate}

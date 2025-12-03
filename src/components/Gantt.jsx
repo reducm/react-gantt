@@ -62,6 +62,11 @@ const Gantt = forwardRef(function Gantt(
     init = null,
     autoScale = true,
     unscheduledTasks = false,
+    useLink = true, // 添加的控制参数
+    useDrag = true,  // 添加是否支持拖动参数
+    useProgress=true,
+    barOnClick= null,
+    barOnDoubleClick= null,
     ...restProps
   },
   ref,
@@ -207,6 +212,11 @@ const Gantt = forwardRef(function Gantt(
         <Layout
           taskTemplate={taskTemplate}
           readonly={readonly}
+          useDrag={useDrag}
+          useLink={useLink}
+          useProgress={useProgress}
+          barOnClick={barOnClick}
+          barOnDoubleClick={barOnDoubleClick}
           cellBorders={cellBorders}
           highlightTime={highlightTime}
           onTableAPIChange={setTableAPI}

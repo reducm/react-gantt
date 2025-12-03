@@ -14,7 +14,7 @@ import { useStore, useStoreWithCounter } from '@svar-ui/lib-react';
 import './Bars.css';
 
 function Bars(props) {
-  const { readonly, taskTemplate: TaskTemplate } = props;
+  const { readonly, taskTemplate: TaskTemplate, useLink, useDrag, useProgress, barOnClick, barOnDoubleClick } = props;
 
   const api = useContext(storeContext);
 
@@ -519,8 +519,10 @@ function Bars(props) {
               data-tooltip-id={task.id}
               data-id={task.id}
               tabIndex={focused === task.id ? 0 : -1}
+              onClick={(e)=>barOnClick?.(e, task)}
+              onDoubleClick={(e)=>barOnDoubleClick?.(e,task)}
             >
-              {!readonly ? (
+              {!readonly && useLink ? (
                 <div className={'wx-GKbcLEGA ' + leftLinkClass}>
                   <div className="wx-GKbcLEGA wx-inner"></div>
                 </div>
@@ -528,7 +530,7 @@ function Bars(props) {
 
               {task.type !== 'milestone' ? (
                 <>
-                  {task.progress ? (
+                  {task.progress && useProgress ? (
                     <div className="wx-GKbcLEGA wx-progress-wrapper">
                       <div
                         className="wx-GKbcLEGA wx-progress-percent"
@@ -536,7 +538,7 @@ function Bars(props) {
                       ></div>
                     </div>
                   ) : null}
-                  {!readonly ? (
+                  {!readonly && useProgress ? (
                     <div
                       className="wx-GKbcLEGA wx-progress-marker"
                       style={{ left: `calc(${task.progress}% - 10px)` }}
@@ -563,7 +565,7 @@ function Bars(props) {
                 </>
               )}
 
-              {!readonly ? (
+              {!readonly && useLink ? (
                 <div className={'wx-GKbcLEGA ' + rightLinkClass}>
                   <div className="wx-GKbcLEGA wx-inner"></div>
                 </div>
