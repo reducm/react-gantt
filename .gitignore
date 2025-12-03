@@ -9,9 +9,7 @@ lerna-debug.log*
 yarn.lock
 
 node_modules
-dist
 dist-demos
-dist-full
 dist-ssr
 *.local
 

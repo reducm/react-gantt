@@ -1,3 +1,17 @@
+# VIP PLCS4
+
+PLCS4，修改适用自己的版本
+
+开发的时候，用pnpm workspace即可，发布的时候
+pnpm build
+pnpm run build:full-css
+
+把dist 和 dist-full 都要提交到代码库
+
+---
+
+下面是上游的信息
+
 <div align="center">
 	
 # SVAR React Gantt Chart
@@ -10,7 +24,7 @@
 
 </div>
 
-[SVAR React Gantt](https://svar.dev/react/gantt/) is a customizable, high-performance React Gantt chart component that helps you visualize and manage project timelines. Its intuitive interface allows users to add, edit, and organize tasks and dependencies directly on the timeline via drag-and-drop or through a simple task edit form. 
+[SVAR React Gantt](https://svar.dev/react/gantt/) is a customizable, high-performance React Gantt chart component that helps you visualize and manage project timelines. Its intuitive interface allows users to add, edit, and organize tasks and dependencies directly on the timeline via drag-and-drop or through a simple task edit form.
 
 TypeScript support, React 19 compatibility, and clean UI make it a modern and reliable choice for building interactive Gantt charts.
 
@@ -20,26 +34,26 @@ TypeScript support, React 19 compatibility, and clean UI make it a modern and re
 
 ### ✨ Key Features
 
--   Interactive drag-and-drop interface
--   Intuitive and customizable task edit form
--   Set task dependencies on the timeline or in a popup form
--   Showing task progress on the taskbar
--   Hierarchical view of sub tasks
--   Configurable timeline (hours, days, weeks)
--   Flexible time units: support for hours and minutes
--   Custom time scales: define custom periods like sprints or stages
--   Ability to use custom HTML in grid cells
--   Sorting tasks in grid
--   Toolbar and context menu
--   Tooltips for taskbars
--   Weekends/holidays highlights
--   Zooming with scroll
--   Hotkey support for common actions
--   Fast performance with large data sets
--   Localization
--   Light and dark skins
--   Full TypeScript support
--   React 18 & 19 compatible
+- Interactive drag-and-drop interface
+- Intuitive and customizable task edit form
+- Set task dependencies on the timeline or in a popup form
+- Showing task progress on the taskbar
+- Hierarchical view of sub tasks
+- Configurable timeline (hours, days, weeks)
+- Flexible time units: support for hours and minutes
+- Custom time scales: define custom periods like sprints or stages
+- Ability to use custom HTML in grid cells
+- Sorting tasks in grid
+- Toolbar and context menu
+- Tooltips for taskbars
+- Weekends/holidays highlights
+- Zooming with scroll
+- Hotkey support for common actions
+- Fast performance with large data sets
+- Localization
+- Light and dark skins
+- Full TypeScript support
+- React 18 & 19 compatible
 
 [Check out the demos](https://docs.svar.dev/react/gantt/samples/) to see all SVAR React Gantt features in action.
 
