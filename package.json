@@ -41,7 +41,7 @@
       "default": "./dist/index.es.js"
     },
     "./style.css": "./dist/index.css",
-    "./all.css": "./dist/index.css"
+    "./all.css": "./dist/all.css"
   },
   "types": "./types/index.d.ts",
   "main": "./dist/index.cjs.js",
