@@ -39,11 +39,12 @@ export default defineConfig(({ command, mode }) => {
 
   const rollupOptionsStrict = {
     ...rollupOptions,
-    external: [
-      ...rollupOptions.external,
-      /^@wx\//, // matches all modules starting with "@svar-ui/"
-      /^@svar-ui\//, // matches all modules starting with "@svar-ui/"
-    ],
+    // plcs4改成所有打包
+    // external: [
+    //   ...rollupOptions.external,
+    //   /^@wx\//, // matches all modules starting with "@svar-ui/"
+    //   /^@svar-ui\//, // matches all modules starting with "@svar-ui/"
+    // ],
   };
 
   if (isFullCssBuild) {

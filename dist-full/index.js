@@ -9883,8 +9883,8 @@ function Lu(t) {
     q = $(() => v?.rowHeight || 0, [v]),
     W = O(null),
     [L, z] = B(null),
-    [de, he] = B(null),
-    fe = $(() => {
+    [he, fe] = B(null),
+    me = $(() => {
       let D = [],
         Q = 0;
       return (
@@ -9982,15 +9982,15 @@ function Lu(t) {
         Cn = Jt.index;
       return (
         Z && ee > (h || 0)
-          ? (D = Q = ie = [...fe.columns, ...V, ...ue.columns])
-          : ((D = [...fe.columns, ...V.slice(Se, pe + 1), ...ue.columns]),
+          ? (D = Q = ie = [...me.columns, ...V, ...ue.columns])
+          : ((D = [...me.columns, ...V.slice(Se, pe + 1), ...ue.columns]),
             (Q = [
-              ...fe.columns,
+              ...me.columns,
               ...V.slice(Zt, pe + tt.header + 1),
               ...ue.columns,
             ]),
             (ie = [
-              ...fe.columns,
+              ...me.columns,
               ...V.slice(Cn, pe + tt.footer + 1),
               ...ue.columns,
             ])),
@@ -10003,7 +10003,7 @@ function Lu(t) {
           dh: Rt,
         }
       );
-    }, [V, fe, ue, j, h, Z, ee]),
+    }, [V, me, ue, j, h, Z, ee]),
     $e = $(() => (e && v?.headerHeight) || 0, [e, v]),
     De = $(() => (n && v?.footerHeight) || 0, [n, v]),
     Ae = $(() => (h && f ? ee >= h : !1), [h, f, ee]),
@@ -10039,14 +10039,14 @@ function Lu(t) {
       () => (h && f ? we + $e + De >= f - (ee >= (h || 0) ? P : 0) : !1),
       [h, f, we, $e, De, ee, P],
     ),
-    me = $(
+    de = $(
       () => (Z && ee <= (h || 0) ? (h || 0) - 0 - (oe ? P : 0) : ee),
       [Z, ee, h, oe, P, Ae],
     ),
     Ne = $(
       () =>
-        Z && ee <= (h || 0) ? h || 0 : me < (h || 0) ? ee + (oe ? P : 0) : -1,
-      [Z, ee, h, me, oe, P],
+        Z && ee <= (h || 0) ? h || 0 : de < (h || 0) ? ee + (oe ? P : 0) : -1,
+      [Z, ee, h, de, oe, P],
     ),
     Re = O({});
   F(() => {
@@ -10104,13 +10104,13 @@ function Lu(t) {
       () => ({
         top: $e,
         bottom: De,
-        left: fe.width,
+        left: me.width,
         xScroll: Ae,
         yScroll: oe,
-        sense: u && de ? de.offsetHeight : Math.max(v?.rowHeight || 0, 40),
+        sense: u && he ? he.offsetHeight : Math.max(v?.rowHeight || 0, 40),
         node: W.current && W.current.firstElementChild,
       }),
-      [$e, De, fe.width, Ae, oe, u, de, v],
+      [$e, De, me.width, Ae, oe, u, he, v],
     );
   function Cs(D, Q) {
     const { container: ie, sourceNode: be, from: Me } = Q;
@@ -10123,11 +10123,11 @@ function Lu(t) {
         .querySelectorAll('[tabindex]')
         .forEach((wt) => wt.setAttribute('tabindex', '-1')),
       ie.appendChild(pe),
-      he(pe);
+      fe(pe);
     const Ee = j - re.d,
       Ze = oe ? P : 0;
     ie.style.width =
-      Math.min((h || 0) - Ze, Z && ee <= (h || 0) ? me : me - Ze) + Ee + 'px';
+      Math.min((h || 0) - Ze, Z && ee <= (h || 0) ? de : de - Ze) + Ee + 'px';
     const tt = an(Se);
     (Q.offset = {
       x: Ee,
@@ -10152,10 +10152,10 @@ function Lu(t) {
         Ee = Nt(pe?.getAttribute('data-id'));
       if (Ee && Ee !== ie) {
         Q.to = Ee;
-        const Ze = u ? de?.offsetHeight : v?.rowHeight;
+        const Ze = u ? he?.offsetHeight : v?.rowHeight;
         if (te === 0 || be.y > Se + Ze - 1) {
           const tt = pe.getBoundingClientRect(),
-            wt = an(de).y,
+            wt = an(he).y,
             Jt = tt.y,
             Rt = wt > Jt ? -1 : 1,
             Zt = Rt === 1 ? 'after' : 'before',
@@ -10191,7 +10191,7 @@ function Lu(t) {
         Ce.current = 0;
       }, 1)),
       z(null),
-      he(null),
+      fe(null),
       (Te.current = null),
       gs(Q);
   }
@@ -10272,7 +10272,7 @@ function Lu(t) {
   });
   (Xt.current.getWidth = () => (h || 0) - (oe ? P : 0)),
     (Xt.current.getHeight = () => Ke),
-    (Xt.current.getScrollMargin = () => fe.width + ue.width),
+    (Xt.current.getScrollMargin = () => me.width + ue.width),
     F(() => {
       Pc(pr.current, Xt.current);
     }, []);
@@ -10297,7 +10297,7 @@ function Lu(t) {
         style: {
           '--header-height': `${$e}px`,
           '--footer-height': `${De}px`,
-          '--split-left-width': `${fe.width}px`,
+          '--split-left-width': `${me.width}px`,
           '--split-right-width': `${ue.width}px`,
         },
         children: /* @__PURE__ */ p('div', {
@@ -10322,7 +10322,7 @@ function Lu(t) {
                 ? /* @__PURE__ */ p('div', {
                     className: 'wx-4VuBwK2D wx-header-wrapper',
                     children: /* @__PURE__ */ p(io, {
-                      contentWidth: me,
+                      contentWidth: de,
                       deltaLeft: re.dh,
                       columns: re.header,
                       columnStyle: l,
@@ -10333,7 +10333,7 @@ function Lu(t) {
               /* @__PURE__ */ G('div', {
                 ref: wr,
                 className: 'wx-4VuBwK2D wx-body',
-                style: { width: `${me}px`, height: `${we}px` },
+                style: { width: `${de}px`, height: `${we}px` },
                 onMouseDown: (D) => ye(D),
                 children: [
                   r ? /* @__PURE__ */ p(Cu, { overlay: r }) : null,
@@ -10407,7 +10407,7 @@ function Lu(t) {
               n && (y || []).length
                 ? /* @__PURE__ */ p(io, {
                     type: 'footer',
-                    contentWidth: me,
+                    contentWidth: de,
                     deltaLeft: re.df,
                     columns: re.footer,
                     columnStyle: l,
@@ -10513,7 +10513,7 @@ const Iu = (t) =>
         return (q && q.columns) ?? e;
       }, [y, e, t, q]),
       z = $(() => (q && q.sizes) ?? m, [q, m]),
-      de = T(
+      he = T(
         (V) => {
           if ((j(V.width), te(V.height), v)) {
             const ee =
@@ -10526,11 +10526,11 @@ const Iu = (t) =>
         },
         [v, ae],
       ),
-      he = $(() => {
+      fe = $(() => {
         let V = !w;
         return ur() || (V = !0), V ? h : !1;
       }, [w, h]),
-      fe = ge(Pe.theme),
+      me = ge(Pe.theme),
       ue = O(0);
     return (
       F(() => {
@@ -10547,12 +10547,12 @@ const Iu = (t) =>
             tree: w,
             sortMarks: S || V.sortMarks,
             undo: k,
-            _skin: fe,
+            _skin: me,
             _select: i,
           });
         }
         ue.current++;
-      }, [M, t, L, x, z, s, u, w, S, k, fe, i, b, P]),
+      }, [M, t, L, x, z, s, u, w, S, k, me, i, b, P]),
       ue.current === 0 &&
         M.init({
           data: t,
@@ -10564,7 +10564,7 @@ const Iu = (t) =>
           tree: w,
           sortMarks: S || {},
           undo: k,
-          _skin: fe,
+          _skin: me,
           select: i,
         }),
       pt(
@@ -10586,14 +10586,14 @@ const Iu = (t) =>
             rowStyle: n,
             columnStyle: r,
             cellStyle: o,
-            reorder: he,
+            reorder: fe,
             onReorder: f,
             multiselect: a,
             autoRowHeight: g,
             clientWidth: I,
             clientHeight: J,
             responsiveLevel: ae,
-            resize: de,
+            resize: he,
           }),
         }),
       })
@@ -10796,20 +10796,20 @@ function zu(t) {
       [f],
     ),
     z = $(() => y?.from ?? 0, [y]),
-    de = $(() => v?.height ?? 0, [v]),
-    he = $(
+    he = $(() => v?.height ?? 0, [v]),
+    fe = $(
       () => (!n && o !== 'grid' ? (a ?? 0) > (r ?? 0) : (a ?? 0) > (te ?? 0)),
       [n, o, a, r, te],
     ),
-    fe = $(() => {
+    me = $(() => {
       const N = {};
       return (
-        (he && o === 'all') || (o === 'grid' && he)
+        (fe && o === 'all') || (o === 'grid' && fe)
           ? (N.width = a)
           : o === 'grid' && (N.width = '100%'),
         N
       );
-    }, [he, o, a]),
+    }, [fe, o, a]),
     ue = $(() => (M && !H.find((N) => N.id === M.id) ? [...H, M] : H), [H, M]),
     V = $(() => {
       let N = (S || []).map((le) => {
@@ -10989,7 +10989,7 @@ function zu(t) {
           U.disconnect();
         }
       );
-    }, [$e, fe, o, ee, ue, He]),
+    }, [$e, me, o, ee, ue, He]),
     F(() => {
       if (!x || !c) return;
       const { id: N } = x,
@@ -11065,9 +11065,9 @@ function zu(t) {
       },
       [f, P, c],
     ),
-    me = O(null),
+    de = O(null),
     Ne = () => {
-      me.current = {
+      de.current = {
         setTableAPI: u,
         handleHotkey: oe,
         sortVal: k,
@@ -11085,11 +11085,11 @@ function zu(t) {
     }, [u, oe, k, f, Ae, De, H, C, i]);
   const Re = T((N) => {
     u(N),
-      N.intercept('hotkey', (Y) => me.current.handleHotkey(Y)),
+      N.intercept('hotkey', (Y) => de.current.handleHotkey(Y)),
       N.intercept('scroll', () => !1),
       N.intercept('select-row', () => !1),
       N.intercept('sort-rows', (Y) => {
-        const U = me.current.sortVal,
+        const U = de.current.sortVal,
           { key: le, add: ye } = Y,
           xe = U ? U.find((Te) => Te.key === le) : null;
         let Ce = 'asc';
@@ -11104,20 +11104,20 @@ function zu(t) {
         );
       }),
       N.on('resize-column', () => {
-        me.current.setColumnWidth(!0);
+        de.current.setColumnWidth(!0);
       }),
       N.on('hide-column', (Y) => {
-        Y.mode || me.current.adjustColumns(), me.current.setColumnWidth();
+        Y.mode || de.current.adjustColumns(), de.current.setColumnWidth();
       }),
       N.intercept('update-cell', (Y) => {
         const { id: U, column: le, value: ye } = Y,
-          xe = me.current.tasks.find((Ce) => Ce.id === U);
+          xe = de.current.tasks.find((Ce) => Ce.id === U);
         if (xe) {
           const Ce = { ...xe };
           let Te = ye;
           Te && !isNaN(Te) && !(Te instanceof Date) && (Te *= 1),
             (Ce[le] = Te),
-            Yt(Ce, me.current.durationUnitVal, !0, le),
+            Yt(Ce, de.current.durationUnitVal, !0, le),
             f.exec('update-task', {
               id: U,
               task: Ce,
@@ -11133,7 +11133,7 @@ function zu(t) {
     ref: J,
     children: /* @__PURE__ */ p('div', {
       ref: j,
-      style: fe,
+      style: me,
       className: 'wx-rHj6070p wx-table',
       onTouchStart: qe,
       onTouchMove: Be,
@@ -11143,7 +11143,7 @@ function zu(t) {
         init: Re,
         sizes: {
           rowHeight: m,
-          headerHeight: (de ?? 0) - 1,
+          headerHeight: (he ?? 0) - 1,
         },
         rowStyle: (N) =>
           N.$reorder ? 'wx-rHj6070p wx-reorder-task' : 'wx-rHj6070p',
@@ -11219,18 +11219,10 @@ function Vu(t) {
     }, [w, J.current]),
     ae = $(() => te && w[w.length - 1]?.id, [te, w]);
   F(() => {
-    if (y) {
-      if (te && y) {
-        const { id: R } = y,
-          X = J.current?.querySelector(`.wx-bar[data-id='${R}']`);
-        X && X.focus({ preventScroll: !0 });
-      }
-      console.log(`%c Bars: scroll to task ${y.id}`, 'color: orange', {
-        useProgress: s,
-        useLink: r,
-        barOnClick: i,
-        barOnDoubleClick: a,
-      });
+    if (y && te && y) {
+      const { id: R } = y,
+        X = J.current?.querySelector(`.wx-bar[data-id='${R}']`);
+      X && X.focus({ preventScroll: !0 });
     }
   }, [y]),
     F(() => {
@@ -11256,9 +11248,9 @@ function Vu(t) {
         )
           return '';
         const oe = R.getBoundingClientRect(),
-          me = (X.clientX - oe.left) / oe.width;
+          de = (X.clientX - oe.left) / oe.width;
         let Ne = 0.2 / (oe.width > 200 ? oe.width / 200 : 1);
-        return me < Ne ? 'start' : me > 1 - Ne ? 'end' : '';
+        return de < Ne ? 'start' : de > 1 - Ne ? 'end' : '';
       },
       [l],
     ),
@@ -11266,7 +11258,7 @@ function Vu(t) {
       (R, X) => {
         const { clientX: we } = X,
           oe = Pt(R),
-          me = l.getTask(oe),
+          de = l.getTask(oe),
           Ne = X.target.classList;
         if (!e) {
           if (Ne.contains('wx-progress-marker')) {
@@ -11281,14 +11273,14 @@ function Vu(t) {
             }),
               X.target.classList.add('wx-progress-in-drag');
           } else {
-            const Re = W(R, X, me) || 'move';
+            const Re = W(R, X, de) || 'move';
             A({
               id: oe,
               mode: Re,
               x: we,
               dx: 0,
-              l: me.$x,
-              w: me.$w,
+              l: de.$x,
+              w: de.$w,
             });
           }
           Z();
@@ -11304,7 +11296,7 @@ function Vu(t) {
       },
       [e, v, I, E, k],
     ),
-    de = T(
+    he = T(
       (R) => {
         const X = Oe(R);
         X &&
@@ -11314,7 +11306,7 @@ function Vu(t) {
       },
       [e],
     ),
-    he = T(() => {
+    fe = T(() => {
       if (M.current) {
         const { dx: R, id: X, marker: we, value: oe } = M.current;
         (M.current = null),
@@ -11325,13 +11317,13 @@ function Vu(t) {
           (S.current = !0),
           q();
       } else if (E) {
-        const { id: R, mode: X, dx: we, l: oe, w: me, start: Ne } = E;
+        const { id: R, mode: X, dx: we, l: oe, w: de, start: Ne } = E;
         if ((A(null), Ne)) {
           const Re = Math.round(we / v);
           if (!Re)
             l.exec('drag-task', {
               id: R,
-              width: me,
+              width: de,
               left: oe,
               inProgress: !1,
             });
@@ -11352,13 +11344,13 @@ function Vu(t) {
         q();
       }
     }, [l, q, E, v]),
-    fe = T(
+    me = T(
       (R, X) => {
         const { clientX: we } = X;
         if (!e)
           if (M.current) {
-            const { node: oe, x: me, id: Ne } = M.current,
-              Re = (M.current.dx = we - me),
+            const { node: oe, x: de, id: Ne } = M.current,
+              Re = (M.current.dx = we - de),
               N = Math.round((Re / oe.offsetWidth) * 100);
             let Y = M.current.progress + N;
             (M.current.value = Y = Math.min(Math.max(0, Y), 100)),
@@ -11368,23 +11360,23 @@ function Vu(t) {
                 inProgress: !0,
               });
           } else if (E) {
-            const { mode: oe, l: me, w: Ne, x: Re, id: N, start: Y } = E,
+            const { mode: oe, l: de, w: Ne, x: Re, id: N, start: Y } = E,
               U = we - Re;
             if (
               (!Y && Math.abs(U) < 20) ||
               (oe === 'start' && Ne - U < v) ||
               (oe === 'end' && Ne + U < v) ||
               (oe == 'move' &&
-                ((U < 0 && me + U < 0) || (U > 0 && me + Ne + U > I)))
+                ((U < 0 && de + U < 0) || (U > 0 && de + Ne + U > I)))
             )
               return;
             const le = { ...E, dx: U };
             let ye, xe;
             oe === 'start'
-              ? ((ye = me + U), (xe = Ne - U))
+              ? ((ye = de + U), (xe = Ne - U))
               : oe === 'end'
-                ? ((ye = me), (xe = Ne + U))
-                : oe === 'move' && ((ye = me + U), (xe = Ne));
+                ? ((ye = de), (xe = Ne + U))
+                : oe === 'move' && ((ye = de + U), (xe = Ne));
             let Ce = {
               id: N,
               width: xe,
@@ -11395,17 +11387,17 @@ function Vu(t) {
             const Te = l.getTask(N);
             if (
               !le.start &&
-              ((oe == 'move' && Te.$x == me) || (oe != 'move' && Te.$w == Ne))
+              ((oe == 'move' && Te.$x == de) || (oe != 'move' && Te.$w == Ne))
             ) {
-              (S.current = !0), he();
+              (S.current = !0), fe();
               return;
             }
             (le.start = !0), A(le);
           } else {
             const oe = Oe(R);
             if (oe) {
-              const me = W(oe, X);
-              oe.style.cursor = me && !e ? 'col-resize' : 'pointer';
+              const de = W(oe, X);
+              oe.style.cursor = de && !e ? 'col-resize' : 'pointer';
             }
           }
       },
@@ -11413,24 +11405,24 @@ function Vu(t) {
     ),
     ue = T(
       (R) => {
-        fe(R, R);
+        me(R, R);
       },
-      [fe],
+      [me],
     ),
     V = T(
       (R) => {
         _
-          ? (R.preventDefault(), fe(R, R.touches[0]))
+          ? (R.preventDefault(), me(R, R.touches[0]))
           : P.current && (clearTimeout(P.current), (P.current = null));
       },
-      [_, fe],
+      [_, me],
     ),
     ee = T(() => {
-      he();
-    }, [he]),
+      fe();
+    }, [fe]),
     K = T(() => {
-      H(null), P.current && (clearTimeout(P.current), (P.current = null)), he();
-    }, [he]);
+      H(null), P.current && (clearTimeout(P.current), (P.current = null)), fe();
+    }, [fe]);
   F(
     () => (
       window.addEventListener('mouseup', ee),
@@ -11460,8 +11452,8 @@ function Vu(t) {
         return R === we
           ? !0
           : !!d.find(
-              (me) =>
-                me.target == R && me.source == we && me.type === $e(oe, X),
+              (de) =>
+                de.target == R && de.source == we && de.type === $e(oe, X),
             );
       },
       [k, h, $e],
@@ -11554,7 +11546,7 @@ function Vu(t) {
     onContextMenu: Be,
     onMouseDown: z,
     onMouseMove: ue,
-    onTouchStart: de,
+    onTouchStart: he,
     onTouchMove: V,
     onTouchEnd: K,
     onClick: Ke,
@@ -11588,8 +11580,8 @@ function Vu(t) {
                 'data-tooltip-id': R.id,
                 'data-id': R.id,
                 tabIndex: ae === R.id ? 0 : -1,
-                onClick: i,
-                onDoubleClick: a,
+                onClick: (de) => i?.(de, R),
+                onDoubleClick: (de) => a?.(de, R),
                 children: [
                   !e && r
                     ? /* @__PURE__ */ p('div', {
@@ -11774,18 +11766,18 @@ function Bu(t) {
   function I(L) {
     const z = A.current;
     if (!z) return;
-    const de = {};
-    (de.left = z.scrollLeft), h.exec('scroll-chart', de);
+    const he = {};
+    (he.left = z.scrollLeft), h.exec('scroll-chart', he);
   }
   function j() {
     const L = A.current,
-      de = Math.ceil((C || 0) / (w || 1)) + 1,
-      he = Math.floor(((L && L.scrollTop) || 0) / (w || 1)),
-      fe = Math.max(0, he - M),
-      ue = he + de + M,
-      V = fe * (w || 0);
+      he = Math.ceil((C || 0) / (w || 1)) + 1,
+      fe = Math.floor(((L && L.scrollTop) || 0) / (w || 1)),
+      me = Math.max(0, fe - M),
+      ue = fe + he + M,
+      V = me * (w || 0);
     h.exec('render-data', {
-      start: fe,
+      start: me,
       end: ue,
       from: V,
     });
@@ -11796,19 +11788,19 @@ function Bu(t) {
   const J = T(
     (L) => {
       if (!L) return;
-      const { id: z, mode: de } = L;
-      if (de.toString().indexOf('x') < 0) return;
-      const he = A.current;
-      if (!he) return;
-      const { clientWidth: fe } = he,
+      const { id: z, mode: he } = L;
+      if (he.toString().indexOf('x') < 0) return;
+      const fe = A.current;
+      if (!fe) return;
+      const { clientWidth: me } = fe,
         ue = h.getTask(z);
-      if (ue.$x + ue.$w < he.scrollLeft)
+      if (ue.$x + ue.$w < fe.scrollLeft)
         h.exec('scroll-chart', { left: ue.$x - (y || 0) }),
-          (he.scrollLeft = ue.$x - (y || 0));
-      else if (ue.$x >= fe + he.scrollLeft) {
-        const V = fe < ue.$w ? y || 0 : ue.$w;
-        h.exec('scroll-chart', { left: ue.$x - fe + V }),
-          (he.scrollLeft = ue.$x - fe + V);
+          (fe.scrollLeft = ue.$x - (y || 0));
+      else if (ue.$x >= me + fe.scrollLeft) {
+        const V = me < ue.$w ? y || 0 : ue.$w;
+        h.exec('scroll-chart', { left: ue.$x - me + V }),
+          (fe.scrollLeft = ue.$x - me + V);
       }
     },
     [h, y, m],
@@ -11820,11 +11812,11 @@ function Bu(t) {
     if (k && (L.ctrlKey || L.metaKey)) {
       L.preventDefault();
       const z = A.current,
-        de = -Math.sign(L.deltaY),
-        he = L.clientX - (z ? z.getBoundingClientRect().left : 0);
+        he = -Math.sign(L.deltaY),
+        fe = L.clientX - (z ? z.getBoundingClientRect().left : 0);
       h.exec('zoom-scale', {
-        dir: de,
-        offset: he,
+        dir: he,
+        offset: fe,
       });
     }
   }
@@ -11855,11 +11847,11 @@ function Bu(t) {
     if (!L) return;
     const z = () => E(L.clientHeight);
     z();
-    const de = new ResizeObserver(() => z());
+    const he = new ResizeObserver(() => z());
     return (
-      de.observe(L),
+      he.observe(L),
       () => {
-        de.disconnect();
+        he.disconnect();
       }
     );
   }, [A.current]);
@@ -12197,15 +12189,15 @@ function qu(t) {
     );
   }, [W.current, L]);
   const z = O(null),
-    de = O(null),
-    he = T(() => {
+    he = O(null),
+    fe = T(() => {
       const K = z.current;
       K &&
         d.exec('scroll-chart', {
           top: K.scrollTop,
         });
     }, [d]),
-    fe = O({
+    me = O({
       rTasks: [],
       rScales: { height: 0 },
       rCellHeight: 0,
@@ -12214,7 +12206,7 @@ function qu(t) {
       ganttHeight: 0,
     });
   F(() => {
-    fe.current = {
+    me.current = {
       rTasks: h,
       rScales: f,
       rCellHeight: g,
@@ -12233,7 +12225,7 @@ function qu(t) {
         scrollSize: De,
         ganttDiv: Ae,
         ganttHeight: Ke,
-      } = fe.current;
+      } = me.current;
       if (!Ae) return;
       const { id: je } = K,
         qe = se.findIndex((Be) => Be.id === je);
@@ -12264,7 +12256,7 @@ function qu(t) {
       return re.observe(K), () => re.disconnect();
     }, [z.current]),
     F(() => {
-      const K = de.current;
+      const K = he.current;
       if (!K) return;
       const se = () => {
         M(K.offsetWidth);
@@ -12272,7 +12264,7 @@ function qu(t) {
       se();
       const re = new ResizeObserver(se);
       return re.observe(K), () => re.disconnect();
-    }, [de.current]);
+    }, [he.current]);
   const V = O(null),
     ee = O(null);
   return (
@@ -12301,11 +12293,11 @@ function qu(t) {
     /* @__PURE__ */ p('div', {
       className: 'wx-jlbQoHOz wx-gantt',
       ref: z,
-      onScroll: he,
+      onScroll: fe,
       children: /* @__PURE__ */ p('div', {
         className: 'wx-jlbQoHOz wx-pseudo-rows',
         style: { height: Z, width: '100%' },
-        ref: de,
+        ref: he,
         children: /* @__PURE__ */ p('div', {
           className: 'wx-jlbQoHOz wx-stuck',
           style: {
@@ -12417,9 +12409,9 @@ const Uu = (t) =>
       ae = $(() => te.in, [te]),
       Z = O(null);
     Z.current === null &&
-      ((Z.current = new No((he, fe) => {
-        const ue = 'on' + Uu(he);
-        J.current && J.current[ue] && J.current[ue](fe);
+      ((Z.current = new No((fe, me) => {
+        const ue = 'on' + Uu(fe);
+        J.current && J.current[ue] && J.current[ue](me);
       })),
       ae.setNext(Z.current));
     const [q, W] = B(null),
@@ -12431,15 +12423,15 @@ const Uu = (t) =>
         getReactiveState: te.getReactive.bind(te),
         getStores: () => ({ data: te }),
         exec: ae.exec,
-        setNext: (he) => ((Z.current = Z.current.setNext(he)), Z.current),
+        setNext: (fe) => ((Z.current = Z.current.setNext(fe)), Z.current),
         intercept: ae.intercept.bind(ae),
         on: ae.on.bind(ae),
         detach: ae.detach.bind(ae),
         getTask: te.getTask.bind(te),
         serialize: te.serialize.bind(te),
-        getTable: (he) =>
-          he
-            ? new Promise((fe) => setTimeout(() => fe(L.current), 1))
+        getTable: (fe) =>
+          fe
+            ? new Promise((me) => setTimeout(() => me(L.current), 1))
             : L.current,
       }),
       [te, ae],
@@ -12451,10 +12443,10 @@ const Uu = (t) =>
       }),
       [z],
     );
-    const de = O(0);
+    const he = O(0);
     return (
       F(() => {
-        de.current
+        he.current
           ? te.init({
               tasks: o,
               links: a,
@@ -12477,9 +12469,9 @@ const Uu = (t) =>
               durationUnit: f,
             })
           : k && k(z),
-          de.current++;
+          he.current++;
       }, [o, a, u, c, d, h, g, m, x, l, r, b, s, i, v, C, E, n, f]),
-      de.current === 0 &&
+      he.current === 0 &&
         te.init({
           tasks: o,
           links: a,
@@ -13631,10 +13623,10 @@ function bd({
             z.key === v &&
             (z.sectionMode === 'accordion'
               ? z.activeSection ||
-                (q.config.forEach((de) => {
-                  de.comp === 'section' &&
-                    de.key !== z.key &&
-                    (de.activeSection = !1);
+                (q.config.forEach((he) => {
+                  he.comp === 'section' &&
+                    he.key !== z.key &&
+                    (he.activeSection = !1);
                 }),
                 (z.activeSection = !0))
               : (z.activeSection = !z.activeSection));
@@ -13687,18 +13679,18 @@ function bd({
   }
   function te({ value: q, key: W, input: L }) {
     let z = { ...(A || {}), [W]: q };
-    const de = {
+    const he = {
       key: W,
       value: q,
       update: z,
     };
-    if ((L && (de.input = L), f && f(de), !y)) return;
-    (z = de.update), M(z);
-    const he = k.diff(y, z),
-      fe = k.setValues({ ...(C || {}) }, z, I([...he, W]));
-    if ((E(fe), he.length)) {
-      const ue = o ? [] : I([...he, ...Object.keys(_.errors ?? {}), W]);
-      (_.errors = j(ue)), J(he, z);
+    if ((L && (he.input = L), f && f(he), !y)) return;
+    (z = he.update), M(z);
+    const fe = k.diff(y, z),
+      me = k.setValues({ ...(C || {}) }, z, I([...fe, W]));
+    if ((E(me), fe.length)) {
+      const ue = o ? [] : I([...fe, ...Object.keys(_.errors ?? {}), W]);
+      (_.errors = j(ue)), J(fe, z);
     } else {
       const ue = Object.keys(_.errors ?? {});
       ue.length && (_.errors = j(ue)), P([]);
@@ -14407,7 +14399,7 @@ function Dd({
     z = T(() => {
       t.exec('show-editor', { id: null });
     }, [t]),
-    de = T(
+    he = T(
       (V) => {
         const { item: ee, changes: K } = V;
         ee.id === 'delete' && L(),
@@ -14416,16 +14408,16 @@ function Dd({
       },
       [t, S, l, W, L, z],
     ),
-    he = T(
+    fe = T(
       (V, ee) => (
         C && V.type === 'summary' && (V.unscheduled = !1), Yt(V, k, !0, ee), V
       ),
       [C, k],
     ),
-    fe = T(
+    me = T(
       (V) => {
         let { update: ee, key: K, value: se } = V;
-        (V.update = he({ ...ee }, K)), l || (K === 'type' && M(se));
+        (V.update = fe({ ...ee }, K)), l || (K === 'type' && M(se));
       },
       [t, l],
     ),
@@ -14459,9 +14451,9 @@ function Dd({
           readonly: o,
           autoSave: l,
           focus: c,
-          onAction: de,
+          onAction: he,
           onSave: ue,
-          onChange: fe,
+          onChange: me,
         }),
       })
     : null;
