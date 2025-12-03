@@ -25,6 +25,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "cp dist-full/index.css dist/all.css",
     "build:demo": "BUILD_DEMOS=true vite build",
     "build:full-css": "BUILD_FULL_CSS=true vite build",
     "lint": "eslint . --report-unused-disable-directives",
@@ -40,7 +41,7 @@
       "default": "./dist/index.es.js"
     },
     "./style.css": "./dist/index.css",
-    "./all.css": "./dist-full/index.css"
+    "./all.css": "./dist/index.css"
   },
   "types": "./types/index.d.ts",
   "main": "./dist/index.cjs.js",
@@ -50,7 +51,6 @@
     "dist",
     "types",
     "package.json",
-    "dist-full/index.css",
     "whatsnew.md"
   ],
   "peerDependencies": {
