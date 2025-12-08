@@ -8,6 +8,8 @@ export default defineConfig(({ command, mode }) => {
   const isDemoBuild = process.env.BUILD_DEMOS === 'true';
   // Check if we're building full CSS
   const isFullCssBuild = process.env.BUILD_FULL_CSS === 'true';
+  // Check if we want a debug bundle (no minify + sourcemap)
+  const isDebugBuild = process.env.DEBUG_BUILD === 'true';
 
   if (isDemoBuild) {
     // Demo build configuration - includes all dependencies
@@ -59,6 +61,8 @@ export default defineConfig(({ command, mode }) => {
           formats: ['es'],
         },
         rollupOptions,
+        sourcemap: isDebugBuild,
+        minify: isDebugBuild ? false : undefined,
       },
     };
   }
@@ -74,6 +78,8 @@ export default defineConfig(({ command, mode }) => {
         formats: ['es', 'cjs'],
       },
       rollupOptions: rollupOptionsStrict,
+      sourcemap: isDebugBuild,
+      minify: isDebugBuild ? false : undefined,
     },
   };
 });

@@ -1,5 +1,11205 @@
-"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const h=require("react/jsx-runtime"),c=require("react"),ko=require("react-dom");function Te(t,e="data-id"){let n=t;for(!n.tagName&&t.target&&(n=t.target);n;){if(n.getAttribute&&n.getAttribute(e))return n;n=n.parentNode}return null}function jn(t,e="data-id"){const n=Te(t,e);return n?n.getAttribute(e):null}function Tt(t,e="data-id"){const n=Te(t,e);return n?wt(n.getAttribute(e)):null}function wt(t){if(typeof t=="string"){const e=t*1;if(!isNaN(e))return e}return t}function So(){return{detect:()=>!0,addEvent:function(t,e,n){return t.addEventListener(e,n),()=>t.removeEventListener(e,n)},addGlobalEvent:function(t,e){return document.addEventListener(t,e),()=>document.removeEventListener(t,e)},getTopNode:function(){return window.document.body}}}var Ne=So();function Pn(t){Object.assign(Ne,t)}function cs(t,e,n){function s(r){const o=Te(r);if(!o)return;const a=wt(o.dataset.id);if(typeof e=="function")return e(a,r);let i,l=r.target;for(;l!=o;){if(i=l.dataset?l.dataset.action:null,i&&e[i]){e[i](a,r);return}l=l.parentNode}e[n]&&e[n](a,r)}Ne.addEvent(t,n,s)}function sr(t,e){cs(t,e,"click"),e.dblclick&&cs(t,e.dblclick,"dblclick")}function Co(t,e){for(let n=t.length-1;n>=0;n--)if(t[n]===e){t.splice(n,1);break}}var rr=new Date,Xt=!1,Gt=[],st=[],us=t=>{if(Xt){Xt=!1;return}for(let e=st.length-1;e>=0;e--){const{node:n,date:s,props:r}=st[e];if(!(s>rr)&&!n.contains(t.target)&&n!==t.target&&(r.callback&&r.callback(t),r.modal||t.defaultPrevented))break}},jo=t=>{rr=new Date,Xt=!0;for(let e=st.length-1;e>=0;e--){const{node:n}=st[e];if(!n.contains(t.target)&&n!==t.target){Xt=!1;break}}};function It(t,e){Gt.length||(Gt=[Ne.addGlobalEvent("click",us,t),Ne.addGlobalEvent("contextmenu",us,t),Ne.addGlobalEvent("mousedown",jo,t)]),typeof e!="object"&&(e={callback:e});const n={node:t,date:new Date,props:e};return st.push(n),{destroy(){Co(st,n),st.length||(Gt.forEach(s=>s()),Gt=[])}}}var Mo=t=>t.indexOf("bottom")!==-1,$o=t=>t.indexOf("left")!==-1,ds=t=>t.indexOf("right")!==-1,_o=t=>t.indexOf("top")!==-1,fs=t=>t.indexOf("fit")!==-1,hs=t=>t.indexOf("overlap")!==-1,No=t=>t.indexOf("center")!==-1;function Eo(t,e){let n=0;const s=Ne.getTopNode(t);for(;t&&t!==s;){const r=getComputedStyle(t).position;if((r==="absolute"||r==="relative"||r==="fixed")&&(n=parseInt(getComputedStyle(t).zIndex)||0),t=t.parentNode,t===e)break}return n}var $e,Ue,Ct,Ve;function To(t,e,n="bottom",s=0,r=0){if(!t)return null;$e=s,Ue=r,Ct="auto";let o=0,a=0;const i=Do(t),l=hs(n)?Ne.getTopNode(t):i;if(!i)return null;const u=i.getBoundingClientRect(),d=t.getBoundingClientRect(),f=l.getBoundingClientRect();if(e){const g=Eo(e,i);o=Math.max(g+1,20)}if(e){if(Ve=e.getBoundingClientRect(),fs(n)&&(Ct=Ve.width+"px"),n!=="point")if(No(n))fs(n)?$e=0:($e=f.width/2,a=1),Ue=(f.height-d.height)/2;else{const g=hs(n)?0:1;$e=ds(n)?Ve.right+g:Ve.left-g,Ue=Mo(n)?Ve.bottom+1:Ve.top}}else Ve={left:s,right:s,top:r,bottom:r};$o(n)&&($e=Ve.left,a=2),_o(n)&&(Ue=Ve.top-d.height);const m=Ue+d.height-f.bottom;return m>0&&(Ue-=m),$e+d.width-f.right>0&&(ds(n)?a=2:$e=f.right-d.width),a&&($e=Math.round($e-d.width*a/2)),$e<0&&(n!=="left"?$e=0:$e=Ve.right),$e+=l.scrollLeft-u.left,Ue+=l.scrollTop-u.top,Ct=Ct||"auto",{x:$e,y:Ue,z:o,width:Ct}}function Do(t){const e=Ne.getTopNode(t);for(t&&(t=t.parentElement);t;){const n=getComputedStyle(t).position;if(t===e||n==="relative"||n==="absolute"||n==="fixed")return t;t=t.parentNode}return null}var ms=new Date().valueOf();function Ge(){return ms+=1,ms}function _e(t){return t<10?"0"+t:t.toString()}function Ro(t){const e=_e(t);return e.length==2?"0"+e:e}function or(t){const e=Math.floor(t/11)*11;return{start:e,end:e+11}}function Ao(t){let e=t.getDay();e===0&&(e=7);const n=new Date(t.valueOf());n.setDate(t.getDate()+(4-e));const s=n.getFullYear(),r=Math.floor((n.getTime()-new Date(s,0,1).getTime())/864e5);return 1+Math.floor(r/7)}var xs=["",""];function Io(t,e,n){switch(t){case"%d":return _e(e.getDate());case"%m":return _e(e.getMonth()+1);case"%j":return e.getDate();case"%n":return e.getMonth()+1;case"%y":return _e(e.getFullYear()%100);case"%Y":return e.getFullYear();case"%D":return n.dayShort[e.getDay()];case"%l":return n.dayFull[e.getDay()];case"%M":return n.monthShort[e.getMonth()];case"%F":return n.monthFull[e.getMonth()];case"%h":return _e((e.getHours()+11)%12+1);case"%g":return(e.getHours()+11)%12+1;case"%G":return e.getHours();case"%H":return _e(e.getHours());case"%i":return _e(e.getMinutes());case"%a":return((e.getHours()>11?n.pm:n.am)||xs)[0];case"%A":return((e.getHours()>11?n.pm:n.am)||xs)[1];case"%s":return _e(e.getSeconds());case"%S":return Ro(e.getMilliseconds());case"%W":return _e(Ao(e));case"%c":{let s=e.getFullYear()+"";return s+="-"+_e(e.getMonth()+1),s+="-"+_e(e.getDate()),s+="T",s+=_e(e.getHours()),s+=":"+_e(e.getMinutes()),s+=":"+_e(e.getSeconds()),s}default:return t}}var Lo=/%[a-zA-Z]/g;function mt(t,e){return typeof t=="function"?t:function(n){return n?(n.getMonth||(n=new Date(n)),t.replace(Lo,s=>Io(s,n,e))):""}}function ps(t){return t&&typeof t=="object"&&!Array.isArray(t)}function Mn(t,e){for(const n in e){const s=e[n];ps(t[n])&&ps(s)?t[n]=Mn({...t[n]},e[n]):t[n]=e[n]}return t}function yt(t){return{getGroup(e){const n=t[e];return s=>n&&n[s]||s},getRaw(){return t},extend(e,n){if(!e)return this;let s;return n?s=Mn({...e},t):s=Mn({...t},e),yt(s)}}}function ye(t){const[e,n]=c.useState(t),s=c.useRef(t);return c.useEffect(()=>{if(s.current!==t){if(Array.isArray(s.current)&&Array.isArray(t)&&s.current.length===0&&t.length===0)return;s.current=t,n(t)}},[t]),[e,n]}function Ho(t,e,n){const[s,r]=c.useState(()=>e);return t||console.warn(`Writable ${n} is not defined`),c.useEffect(()=>t?t.subscribe(a=>{r(()=>a)}):void 0,[t]),s}function X(t,e){const n=t.getState(),s=t.getReactiveState();return Ho(s[e],n[e],e)}function nt(t,e){const[n,s]=c.useState(()=>null);return c.useEffect(()=>{if(!t)return;const r=t.getReactiveState(),o=r?r[e]:null;return o?o.subscribe(i=>s(()=>i)):void 0},[t,e]),n}function Fo(t,e){const n=c.useRef(e);n.current=e;const[s,r]=c.useState(1);return c.useEffect(()=>t.subscribe(a=>{n.current=a,r(i=>i+1)}),[t]),[n.current,s]}function Jt(t,e){const n=t.getState(),s=t.getReactiveState();return Fo(s[e],n[e])}function zn(t,e){return typeof t=="function"?typeof e=="object"?t(e):t():t}function ar(t){const e={};return t.split(";").forEach(n=>{const[s,r]=n.split(":");if(r){let o=s.trim();o.indexOf("-")&&(o=o.replace(/-([a-z])/g,(a,i)=>i.toUpperCase())),e[o]=r.trim()}}),e}function ir(t){let e=t,n=[];return{subscribe:i=>{n.push(i),i(e)},unsubscribe:i=>{n=n.filter(l=>l!==i)},set:i=>{e=i,n.forEach(l=>l(e))},update:i=>{e=i(e),n.forEach(l=>l(e))}}}function gs(t,e,n){function s(r){const o=Te(r);if(!o)return;const a=wt(o.dataset.id);if(typeof e=="function")return e(a,r);let i,l=r.target;for(;l!=o;){if(i=l.dataset?l.dataset.action:null,i&&e[i]){e[i](a,r);return}l=l.parentNode}e[n]&&e[n](a,r)}return Ne.addEvent(t,n,s)}function Wo(t,e){const n=[gs(t,e,"click")];return e.dblclick&&n.push(gs(t,e.dblclick,"dblclick")),()=>{n.forEach(s=>s())}}const Oo="en-US",Po={monthFull:["January","February","March","April","May","June","July","August","September","October","November","December"],monthShort:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dayFull:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],dayShort:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],hours:"Hours",minutes:"Minutes",done:"Done",clear:"Clear",today:"Today",am:["am","AM"],pm:["pm","PM"],weekStart:0,clockFormat:24},zo={ok:"OK",cancel:"Cancel",select:"Select","No data":"No data","Rows per page":"Rows per page","Total pages":"Total pages"},Vo={timeFormat:"%H:%i",dateFormat:"%m/%d/%Y",monthYearFormat:"%F %Y",yearFormat:"%Y"},lr={core:zo,calendar:Po,formats:Vo,lang:Oo};function Yo({value:t="",id:e=Ge(),placeholder:n="",title:s="",disabled:r=!1,error:o=!1,readonly:a=!1,onChange:i}){const[l,u]=ye(t),d=c.useCallback(x=>{const g=x.target.value;u(g),i&&i({value:g,input:!0})},[i]),f=c.useCallback(x=>{const g=x.target.value;u(g),i&&i({value:g})},[i]),m=c.useRef(null);return c.useEffect(()=>{const x=f,g=m.current;return g.addEventListener("change",x),()=>{g&&g.removeEventListener("change",x)}},[f]),h.jsx("textarea",{className:`wx-3yFVAC wx-textarea ${o?"wx-error":""}`,id:e,disabled:r,placeholder:n,readOnly:a,title:s,value:l,onInput:d,ref:m})}function rt({type:t="",css:e="",icon:n="",disabled:s=!1,title:r="",text:o="",children:a,onClick:i}){const l=c.useMemo(()=>{let d=t?t.split(" ").filter(f=>f!=="").map(f=>"wx-"+f).join(" "):"";return e+(e?" ":"")+d},[t,e]),u=d=>{i&&i(d)};return h.jsxs("button",{title:r,className:`wx-2ZWgb4 wx-button ${l} ${n&&!a?"wx-icon":""}`,disabled:s,onClick:u,children:[n&&h.jsx("i",{className:"wx-2ZWgb4 "+n}),a||o||" "]})}function Go({id:t=Ge(),label:e="",inputValue:n="",value:s=!1,onChange:r,disabled:o=!1}){const[a,i]=ye(s);return h.jsxs("div",{className:"wx-2IvefP wx-checkbox",children:[h.jsx("input",{type:"checkbox",id:t,disabled:o,className:"wx-2IvefP wx-check",checked:a,value:n,onChange:({target:l})=>{const u=l.checked;i(u),r&&r({value:u,inputValue:n})}}),h.jsxs("label",{htmlFor:t,className:"wx-2IvefP wx-label",children:[h.jsx("span",{className:"wx-2IvefP wx-before"}),e&&h.jsx("span",{className:"wx-2IvefP wx-after",children:e})]})]})}function bt({position:t="bottom",align:e="start",autoFit:n=!0,onCancel:s,width:r="100%",children:o}){const a=c.useRef(null),[i,l]=c.useState(t),[u,d]=c.useState(e);return c.useEffect(()=>{l(t)},[t]),c.useEffect(()=>{d(e)},[e]),c.useEffect(()=>{if(n){const f=a.current;if(f){const m=f.getBoundingClientRect(),x=Ne.getTopNode(f).getBoundingClientRect();m.right>=x.right&&d("end"),m.bottom>=x.bottom&&l("top")}}},[n,u,i]),c.useEffect(()=>{const f=m=>{s&&s(m)};if(a.current)return It(a.current,f).destroy},[s]),h.jsx("div",{ref:a,className:`wx-32GZ52 wx-dropdown wx-${i}-${u}`,style:{width:r},children:o})}const Lt=c.createContext("willow"),Bo=c.createContext({}),Ae=c.createContext(null),De=Object.freeze(Object.defineProperty({__proto__:null,helpers:Bo,i18n:Ae,theme:Lt},Symbol.toStringTag,{value:"Module"}));function Ht(){return yt(lr)}function Ko(){let t=null,e=!1,n,s,r,o;const a=(d,f,m,x)=>{n=d,s=f,r=m,o=x},i=d=>{t=d,e=t!==null,r(t)},l=(d,f)=>{if(d!==null&&n){const m=n.querySelectorAll(".wx-list > .wx-item")[d];m&&(m.scrollIntoView({block:"nearest"}),f&&f.preventDefault())}},u=(d,f)=>{const m=d===null?null:Math.max(0,Math.min(t+d,s.length-1));m!==t&&(i(m),n?l(m,f):requestAnimationFrame(()=>l(m,f)))};return{move:d=>{const f=Tt(d),m=s.findIndex(x=>x.id==f);m!==t&&i(m)},keydown:(d,f)=>{switch(d.code){case"Enter":e?o():i(0);break;case"Space":e||i(0);break;case"Escape":r(t=null);break;case"Tab":r(t=null);break;case"ArrowDown":u(e?1:f||0,d);break;case"ArrowUp":u(e?-1:f||0,d);break}},init:a,navigate:u}}function on({items:t=[],children:e,onSelect:n,onReady:s}){const r=c.useRef(),o=c.useRef(Ko()),[a,i]=c.useState(null),l=c.useRef(a),u=(c.useContext(Ae)||Ht()).getGroup("core"),d=f=>{f&&f.stopPropagation(),n&&n({id:t[l.current]?.id})};return c.useEffect(()=>{o.current.init(r.current,t,f=>{i(f),l.current=f},d)},[t,!!r.current]),c.useEffect(()=>{s&&s(o.current)},[]),a===null?null:h.jsx(bt,{onCancel:()=>o.current.navigate(null),children:h.jsx("div",{className:"wx-233fr7 wx-list",ref:r,onClick:d,onMouseMove:o.current.move,children:t.length?t.map((f,m)=>h.jsx("div",{className:`wx-233fr7 wx-item ${m===a?"wx-focus":""}`,"data-id":f.id,children:e?zn(e,{option:f}):f.label},f.id)):h.jsx("div",{className:"wx-233fr7 wx-no-data",children:u("No data")})})})}function qo({value:t="",onValueChange:e,id:n=Ge(),options:s=[],textOptions:r=null,textField:o="label",placeholder:a="",title:i="",disabled:l=!1,error:u=!1,clear:d=!1,children:f,onChange:m}){const x=c.useRef(null),g=c.useRef(null),[p,y]=ye(t),[w,b]=c.useState(!1),[k,v]=c.useState(""),C=c.useRef(null),[S,j]=c.useState(!1),E=c.useMemo(()=>{if(w)return k;if(p||p===0){const q=(r||s).find(V=>V.id===p);if(q)return q[o]}return""},[w,k,p,r,s,o]),D=c.useMemo(()=>!E||!w?s:s.filter(q=>q[o].toLowerCase().includes(E.toLowerCase())),[E,w,s,o]),_=c.useCallback(()=>D.findIndex(q=>q.id===p),[D,p]),M=c.useCallback(q=>{x.current=q.navigate,g.current=q.keydown},[]),L=c.useCallback((q,V)=>{if(q||q===0){let I=s.find(R=>R.id===q);if(b(!1),V&&x.current(null),I&&p!==I.id){const R=I.id;y(R),e&&e(R),m&&m({value:R})}}!S&&V&&C.current.focus()},[s,p,S,e,m]),H=c.useCallback(({id:q})=>{L(q,!0)},[L]),A=c.useCallback(q=>{q&&q.stopPropagation(),y(""),b(!1),e&&e(""),m&&m({value:""})},[e,m]),P=c.useCallback(q=>{if(!s.length)return;if(q===""&&d){A();return}let V=s.find(R=>R[o]===q);V||(V=s.find(R=>R[o].toLowerCase().includes(q.toLowerCase())));const I=V?V.id:p||s[0].id;L(I,!1)},[s,o,d,p,L,A]),K=c.useCallback(()=>{v(C.current.value),b(!0),D.length?x.current(0):x.current(null)},[D.length,x]),Q=c.useCallback(()=>{j(!0)},[]),ne=c.useCallback(()=>{j(!1),setTimeout(()=>{S||P(E)},200)},[S,P,E]);return h.jsxs("div",{className:"wx-1j11Jk wx-combo",onClick:()=>x.current(_()),onKeyDown:q=>g.current(q,_()),title:i,children:[h.jsx("input",{className:"wx-1j11Jk wx-input "+(u?"wx-error":""),id:n,ref:C,value:E,disabled:l,placeholder:a,onFocus:Q,onBlur:ne,onInput:K}),d&&!l&&p?h.jsx("i",{className:"wx-1j11Jk wx-icon wxi-close",onClick:A}):h.jsx("i",{className:"wx-1j11Jk wx-icon wxi-angle-down"}),!l&&h.jsx(on,{items:D,onReady:M,onSelect:H,children:({option:q})=>h.jsx(h.Fragment,{children:f?f({option:q}):q[o]})})]})}function an({value:t="",id:e=Ge(),readonly:n=!1,focus:s=!1,select:r=!1,type:o="text",placeholder:a="",disabled:i=!1,error:l=!1,inputStyle:u={},title:d="",css:f="",icon:m="",clear:x=!1,onChange:g}){const[p,y]=ye(t),w=c.useRef(null),b=c.useMemo(()=>m&&f.indexOf("wx-icon-left")===-1?"wx-icon-right "+f:f,[m,f]),k=c.useMemo(()=>m&&f.indexOf("wx-icon-left")!==-1,[m,f]);c.useEffect(()=>{const E=setTimeout(()=>{s&&w.current&&w.current.focus(),r&&w.current&&w.current.select()},1);return()=>clearTimeout(E)},[s,r]);const v=c.useCallback(E=>{const D=E.target.value;y(D),g&&g({value:D,input:!0})},[g]),C=c.useCallback(E=>g&&g({value:E.target.value}),[g]);function S(E){E.stopPropagation(),y(""),g&&g({value:""})}let j=o;return o!=="password"&&o!=="number"&&(j="text"),c.useEffect(()=>{const E=C,D=w.current;return D.addEventListener("change",E),()=>{D&&D.removeEventListener("change",E)}},[C]),h.jsxs("div",{className:`wx-hQ64J4 wx-text ${b} ${l?"wx-error":""} ${i?"wx-disabled":""} ${x?"wx-clear":""}`,children:[h.jsx("input",{className:"wx-hQ64J4 wx-input",ref:w,id:e,readOnly:n,disabled:i,placeholder:a,type:j,style:u,title:d,value:p,onInput:v}),x&&!i&&p?h.jsxs(h.Fragment,{children:[h.jsx("i",{className:"wx-hQ64J4 wx-icon wxi-close",onClick:S}),k&&h.jsx("i",{className:`wx-hQ64J4 wx-icon ${m}`})]}):m?h.jsx("i",{className:`wx-hQ64J4 wx-icon ${m}`}):null]})}function Uo({date:t,type:e,part:n,onShift:s}){const{calendar:r,formats:o}=c.useContext(Ae).getRaw(),a=t.getFullYear(),i=c.useMemo(()=>{switch(e){case"month":return mt(o.monthYearFormat,r)(t);case"year":return mt(o.yearFormat,r)(t);case"duodecade":{const{start:u,end:d}=or(a),f=mt(o.yearFormat,r);return`${f(new Date(u,0,1))} - ${f(new Date(d,11,31))}`}default:return""}},[t,e,a,r,o]);function l(){s&&s({diff:0,type:e})}return h.jsxs("div",{className:"wx-8HQVQV wx-header",children:[n!=="right"?h.jsx("i",{className:"wx-8HQVQV wx-pager wxi-angle-left",onClick:()=>s&&s({diff:-1,type:e})}):h.jsx("span",{className:"wx-8HQVQV wx-spacer"}),h.jsx("span",{className:"wx-8HQVQV wx-label",onClick:l,children:i}),n!=="left"?h.jsx("i",{className:"wx-8HQVQV wx-pager wxi-angle-right",onClick:()=>s&&s({diff:1,type:e})}):h.jsx("span",{className:"wx-8HQVQV wx-spacer"})]})}function Vn({onClick:t,children:e}){return h.jsx("button",{className:"wx-3s8W4d wx-button",onClick:t,children:e})}function Qo({value:t,current:e,part:n="",markers:s=null,onCancel:r,onChange:o}){const a=(c.useContext(Ae)||Ht()).getRaw().calendar,i=(a.weekStart||7)%7,l=a.dayShort.slice(i).concat(a.dayShort.slice(0,i)),u=(v,C,S)=>new Date(v.getFullYear(),v.getMonth()+(C||0),v.getDate()+(S||0));let d=n!=="normal";function f(v){const C=v.getDay();return C===0||C===6}function m(){const v=u(e,0,1-e.getDate());return v.setDate(v.getDate()-(v.getDay()-(i-7))%7),v}function x(){const v=u(e,1,-e.getDate());return v.setDate(v.getDate()+(6-v.getDay()+i)%7),v}const g=c.useRef(0);function p(v,C){C.timeStamp!==g.current&&(g.current=C.timeStamp,C.stopPropagation(),o&&o(new Date(new Date(v))),r&&r())}const y=c.useMemo(()=>n=="normal"?[t?u(t).valueOf():0]:t?[t.start?u(t.start).valueOf():0,t.end?u(t.end).valueOf():0]:[0,0],[n,t]),w=c.useMemo(()=>{const v=m(),C=x(),S=e.getMonth();let j=[];for(let E=v;E<=C;E.setDate(E.getDate()+1)){const D={day:E.getDate(),in:E.getMonth()===S,date:E.valueOf()};let _="";if(_+=D.in?"":" wx-inactive",_+=y.indexOf(D.date)>-1?" wx-selected":"",d){const M=D.date==y[0],L=D.date==y[1];M&&!L?_+=" wx-left":L&&!M&&(_+=" wx-right"),D.date>y[0]&&D.date<y[1]&&(_+=" wx-inrange")}if(_+=f(E)?" wx-weekend":"",s){const M=s(E);M&&(_+=" "+M)}j.push({...D,css:_})}return j},[e,y,d,s]),b=c.useRef(null);let k=c.useRef({});return k.current.click=p,c.useEffect(()=>{sr(b.current,k.current)},[]),h.jsxs("div",{children:[h.jsx("div",{className:"wx-398RBS wx-weekdays",children:l.map(v=>h.jsx("div",{className:"wx-398RBS wx-weekday",children:v},v))}),h.jsx("div",{className:"wx-398RBS wx-days",ref:b,children:w.map(v=>h.jsx("div",{className:`wx-398RBS wx-day ${v.css} ${v.in?"":"wx-out"}`,"data-id":v.date,children:v.day},v.date))})]})}function Xo({value:t,current:e,part:n,onCancel:s,onChange:r,onShift:o}){const[a,i]=ye(t||new Date),[l,u]=ye(e||new Date),d=c.useContext(Ae).getRaw().calendar,f=d.monthShort||[],m=c.useMemo(()=>l.getMonth(),[l]),x=c.useCallback((y,w)=>{if(y!=null){w.stopPropagation();const b=new Date(l);b.setMonth(y),u(b),o&&o({current:b})}n==="normal"&&i(new Date(l)),s&&s()},[l,n,o,s]),g=c.useCallback(()=>{const y=new Date(cr(a,n)||l);y.setMonth(l.getMonth()),y.setFullYear(l.getFullYear()),r&&r(y)},[a,l,n,r]),p=c.useCallback(y=>{const w=y.target.closest("[data-id]");if(w){const b=parseInt(w.getAttribute("data-id"),10);x(b,y)}},[x]);return h.jsxs(h.Fragment,{children:[h.jsx("div",{className:"wx-34U8T8 wx-months",onClick:p,children:f.map((y,w)=>h.jsx("div",{className:"wx-34U8T8 wx-month"+(m===w?" wx-current":""),"data-id":w,children:y},w))}),h.jsx("div",{className:"wx-34U8T8 wx-buttons",children:h.jsx(Vn,{onClick:g,children:d.done})})]})}const gn="wx-1XEF33",Jo=({value:t,current:e,onCancel:n,onChange:s,onShift:r,part:o})=>{const a=c.useContext(Ae).getRaw().calendar,[i,l]=ye(e),[u,d]=ye(t),f=c.useMemo(()=>i.getFullYear(),[i]),m=c.useMemo(()=>{const{start:w,end:b}=or(f),k=[];for(let v=w;v<=b;++v)k.push(v);return k},[f]),x={click:g};function g(w,b){if(w){b.stopPropagation();const k=new Date(i);k.setFullYear(w),l(k),r&&r({current:k})}o==="normal"&&d(new Date(i)),n&&n()}function p(){const w=new Date(cr(u,o)||i);w.setFullYear(i.getFullYear()),s&&s(w)}const y=c.useRef(null);return c.useEffect(()=>{y.current&&sr(y.current,x)},[]),h.jsxs(h.Fragment,{children:[h.jsx("div",{className:gn+" wx-years",ref:y,children:m.map((w,b)=>h.jsx("div",{className:gn+` wx-year ${f==w?"wx-current":""} ${b===0?"wx-prev-decade":""} ${b===11?"wx-next-decade":""}`,"data-id":w,children:w},b))}),h.jsx("div",{className:gn+" wx-buttons",children:h.jsx(Vn,{onClick:p,children:a.done})})]})},ws={month:{component:Qo,next:ea,prev:Zo},year:{component:Xo,next:na,prev:ta},duodecade:{component:Jo,next:ra,prev:sa}};function Zo(t){return t=new Date(t),t.setMonth(t.getMonth()-1),t}function ea(t){return t=new Date(t),t.setMonth(t.getMonth()+1),t}function ta(t){return t=new Date(t),t.setFullYear(t.getFullYear()-1),t}function na(t){return t=new Date(t),t.setFullYear(t.getFullYear()+1),t}function sa(t){return t=new Date(t),t.setFullYear(t.getFullYear()-10),t}function ra(t){return t=new Date(t),t.setFullYear(t.getFullYear()+10),t}function cr(t,e){let n;if(e==="normal")n=t;else{const{start:s,end:r}=t;e==="left"?n=s:e=="right"?n=r:n=s&&r}return n}const oa=["clear","today"];function aa(t){if(t==="done")return-1;if(t==="clear")return null;if(t==="today")return new Date}function ia({value:t,current:e,onCurrentChange:n,part:s="normal",markers:r=null,buttons:o,onShift:a,onChange:i}){const l=c.useContext(Ae).getGroup("calendar"),[u,d]=c.useState("month"),f=Array.isArray(o)?o:o?oa:[],m=(w,b)=>{w.preventDefault(),i&&i({value:b})},x=()=>{u==="duodecade"?d("year"):u==="year"&&d("month")},g=w=>{const{diff:b,current:k}=w;if(b===0){u==="month"?d("year"):u==="year"&&d("duodecade");return}if(b){const v=ws[u];n(b>0?v.next(e):v.prev(e))}else k&&n(k);a&&a()},p=w=>{d("month"),i&&i({select:!0,value:w})},y=c.useMemo(()=>ws[u].component,[u]);return h.jsx("div",{className:`wx-2Gr4AS wx-calendar ${s!=="normal"&&s!=="both"?"wx-part":""}`,children:h.jsxs("div",{className:"wx-2Gr4AS wx-wrap",children:[h.jsx(Uo,{date:e,part:s,type:u,onShift:g}),h.jsxs("div",{children:[h.jsx(y,{value:t,current:e,onCurrentChange:n,part:s,markers:r,onCancel:x,onChange:p,onShift:g}),u==="month"&&f.length>0&&h.jsx("div",{className:"wx-2Gr4AS wx-buttons",children:f.map(w=>h.jsx("div",{className:"wx-2Gr4AS wx-button-item",children:h.jsx(Vn,{onClick:b=>m(b,aa(w)),children:l(w)})},w))})]})]})})}function Ft(t){let{words:e=null,optional:n=!1,children:s}=t,r=c.useContext(Ae);const o=c.useMemo(()=>{let a=r;return(!a||!a.extend)&&(a=yt(lr)),e!==null&&(a=a.extend(e,n)),a},[e,n,r]);return h.jsx(Ae.Provider,{value:o,children:s})}function ys(t,e,n,s){if(!t||s){const r=e?new Date(e):new Date;r.setDate(1),n(r)}else if(t.getDate()!==1){const r=new Date(t);r.setDate(1),n(r)}}const la=["clear","today"];function ur({value:t,current:e,markers:n=null,buttons:s=la,onChange:r}){const[o,a]=ye(t),[i,l]=ye(e);c.useEffect(()=>{ys(i,o,l,!1)},[o,i]);const u=c.useCallback(f=>{const m=f.value;m?(a(new Date(m)),ys(i,new Date(m),l,!0)):a(null),r&&r({value:m?new Date(m):null})},[r,i]),d=c.useCallback(f=>{l(f)},[l]);return i?h.jsx(Ft,{children:h.jsx(ia,{value:o,current:i,markers:n,buttons:s,onChange:u,onCurrentChange:d})}):null}const ca=["clear","today"];function ua({value:t,id:e=Ge(),disabled:n=!1,error:s=!1,width:r="unset",align:o="start",placeholder:a="",format:i="",buttons:l=ca,css:u="",title:d="",editable:f=!1,clear:m=!1,onChange:x}){const{calendar:g,formats:p}=(c.useContext(Ae)||Ht()).getRaw(),y=i||p?.dateFormat;let w=typeof y=="function"?y:mt(y,g);const[b,k]=c.useState(t),[v,C]=c.useState(!1);c.useEffect(()=>{k(t)},[t]);function S(){C(!1)}function j(_){const M=_===b||_&&b&&_.valueOf()===b.valueOf()||!_&&!b;k(_),M||x&&x({value:_}),setTimeout(S,1)}const E=c.useMemo(()=>b?w(b):"",[b,w]);function D({value:_,input:M}){if(!f&&!m||M)return;let L=typeof f=="function"?f(_):_?new Date(_):null;L=isNaN(L)?b||null:L||null,j(L)}return c.useEffect(()=>{const _=S;return window.addEventListener("scroll",_),()=>window.removeEventListener("scroll",_)},[]),h.jsxs("div",{className:"wx-1lKOFG wx-datepicker",onClick:()=>C(!0),children:[h.jsx(an,{css:u,title:d,value:E,id:e,readonly:!f,disabled:n,error:s,placeholder:a,onInput:S,onChange:D,icon:"wxi-calendar",inputStyle:{cursor:"pointer",width:"100%",paddingRight:"calc(var(--wx-input-icon-size) + var(--wx-input-icon-indent) * 2)"},clear:m}),v&&!n&&h.jsx(bt,{onCancel:S,width:r,align:o,autoFit:!!o,children:h.jsx(ur,{buttons:l,value:b,onChange:_=>j(_.value)})})]})}function dr({value:t="",options:e=[],textOptions:n=null,placeholder:s="",disabled:r=!1,error:o=!1,title:a="",textField:i="label",clear:l=!1,children:u,onChange:d}){const f=c.useRef(null),m=c.useRef(null);let[x,g]=ye(t);function p(v){f.current=v.navigate,m.current=v.keydown}const y=c.useMemo(()=>x||x===0?(n||e).find(v=>v.id===x):null,[x,n,e]),w=c.useCallback(({id:v})=>{(v||v===0)&&(g(v),f.current(null),d&&d({value:v}))},[g,d]),b=c.useCallback(v=>{v.stopPropagation(),g(""),d&&d({value:""})},[g,d]),k=c.useCallback(()=>e.findIndex(v=>v.id===x),[e,x]);return h.jsxs("div",{className:`wx-2YgblL wx-richselect ${o?"wx-2YgblL wx-error":""} ${r?"wx-2YgblL wx-disabled":""} ${u?"":"wx-2YgblL wx-nowrap"}`,title:a,onClick:()=>f.current(k()),onKeyDown:v=>m.current(v,k()),tabIndex:0,children:[h.jsx("div",{className:"wx-2YgblL wx-label",children:y?u?u(y):y[i]:s?h.jsx("span",{className:"wx-2YgblL wx-placeholder",children:s}):" "}),l&&!r&&x?h.jsx("i",{className:"wx-2YgblL wx-icon wxi-close",onClick:b}):h.jsx("i",{className:"wx-2YgblL wx-icon wxi-angle-down"}),!r&&h.jsx(on,{items:e,onReady:p,onSelect:w,children:({option:v})=>u?u(v):v[i]})]})}function $n({id:t=Ge(),label:e="",css:n="",min:s=0,max:r=100,value:o=0,step:a=1,title:i="",disabled:l=!1,onChange:u}){const[d,f]=ye(o),m=c.useRef({value:d,input:d}),x=c.useMemo(()=>(d-s)/(r-s)*100+"%",[d,s,r]),g=c.useMemo(()=>l?"":`linear-gradient(90deg, var(--wx-slider-primary) 0% ${x}, var(--wx-slider-background) ${x} 100%)`,[l,x]);function p({target:b}){const k=b.value*1;f(k),u&&u({value:k,previous:m.current.input,input:!0}),m.current.input=k}function y({target:b}){const k=b.value*1;f(k),u&&u({value:k,previous:m.current.value}),m.current.value=k}c.useEffect(()=>{f(o)},[o]);const w=c.useRef(null);return c.useEffect(()=>{if(w.current)return w.current.addEventListener("change",y),()=>{w.current&&w.current.removeEventListener("change",y)}},[w,y]),h.jsxs("div",{className:`wx-2EDJ8G wx-slider ${n}`,title:i,children:[e&&h.jsx("label",{className:"wx-2EDJ8G wx-label",htmlFor:t,children:e}),h.jsx("div",{className:"wx-2EDJ8G wx-inner",children:h.jsx("input",{id:t,className:"wx-2EDJ8G wx-input",type:"range",min:s,max:r,step:a,disabled:l,value:d,onInput:p,style:{background:g},ref:w})})]})}const da=({id:t=Ge(),value:e=0,step:n=1,min:s=0,max:r=1/0,error:o=!1,disabled:a=!1,readonly:i=!1,onChange:l})=>{const[u,d]=ye(e),f=c.useCallback(()=>{if(i||u<=s)return;const p=u-n;d(p),l&&l({value:p})},[u,i,s,n,l]),m=c.useCallback(()=>{if(i||u>=r)return;const p=u+n;d(p),l&&l({value:p})},[u,i,r,n,l]),x=c.useCallback(()=>{if(!i){const p=Math.round(Math.min(r,Math.max(u,s))/n)*n,y=isNaN(p)?Math.max(s,0):p;d(y),l&&l({value:y})}},[i,u,r,s,n,l]),g=c.useCallback(p=>{const y=p.target.value*1;d(y),l&&l({value:y,input:!0})},[l]);return h.jsxs("div",{className:`wx-22t21n wx-counter ${a?"wx-disabled":""} ${i?"wx-readonly":""} ${o?"wx-error":""}`,children:[h.jsx("button",{"aria-label":"-",className:"wx-22t21n wx-btn wx-btn-dec",disabled:a,onClick:f,children:h.jsx("svg",{className:"wx-22t21n wx-dec",width:"12",height:"2",viewBox:"0 0 12 2",fill:"none",xmlns:"http://www.w3.org/2000/svg",children:h.jsx("path",{d:"M11.2501 1.74994H0.750092V0.249939H11.2501V1.74994Z"})})}),h.jsx("input",{id:t,type:"text",className:"wx-22t21n wx-input",disabled:a,readOnly:i,required:!0,value:u,onBlur:x,onInput:g}),h.jsx("button",{"aria-label":"-",className:"wx-22t21n wx-btn wx-btn-inc",disabled:a,onClick:m,children:h.jsx("svg",{className:"wx-22t21n wx-inc",width:"12",height:"12",viewBox:"0 0 12 12",fill:"none",xmlns:"http://www.w3.org/2000/svg",children:h.jsx("path",{d:`M11.2501
-								6.74994H6.75009V11.2499H5.25009V6.74994H0.750092V5.24994H5.25009V0.749939H6.75009V5.24994H11.2501V6.74994Z`})})})]})};function fa({notice:t={}}){function e(){t.remove&&t.remove()}return h.jsxs("div",{className:`wx-11sNg5 wx-notice wx-${t.type?t.type:""}`,role:"status","aria-live":"polite",children:[h.jsx("div",{className:"wx-11sNg5 wx-text",children:t.text}),h.jsx("div",{className:"wx-11sNg5 wx-button",children:h.jsx("i",{className:"wx-11sNg5 wxi-close",onClick:e})})]})}function ha({data:t=[]}){return h.jsx("div",{className:"wx-3nwoO9 wx-notices",children:t.map(e=>h.jsx(fa,{notice:e},e.id))})}function ma({title:t="",buttons:e=["cancel","ok"],header:n,children:s,footer:r,onConfirm:o,onCancel:a}){const i=(c.useContext(Ae)||Ht()).getGroup("core"),l=c.useRef(null);c.useEffect(()=>{l.current?.focus()},[]);function u(f){switch(f.code){case"Enter":{const m=f.target.tagName;if(m==="TEXTAREA"||m==="BUTTON")return;o&&o({event:f});break}case"Escape":a&&a({event:f});break}}function d(f,m){const x={event:f,button:m};m==="cancel"?a&&a(x):o&&o(x)}return h.jsx("div",{className:"wx-1FxkZa wx-modal",ref:l,tabIndex:0,onKeyDown:u,children:h.jsxs("div",{className:"wx-1FxkZa wx-window",children:[n||(t?h.jsx("div",{className:"wx-1FxkZa wx-header",children:t}):null),h.jsx("div",{children:s}),r||e&&h.jsx("div",{className:"wx-1FxkZa wx-buttons",children:e.map(f=>h.jsx("div",{className:"wx-1FxkZa wx-button",children:h.jsx(rt,{type:`block ${f==="ok"?"primary":"secondary"}`,onClick:m=>d(m,f),children:i(f)})},f))})]})})}function xa({children:t},e){const[n,s]=c.useState(null),[r,o]=c.useState([]);return c.useImperativeHandle(e,()=>({showModal:a=>{const i={...a};return s(i),new Promise((l,u)=>{i.resolve=d=>{s(null),l(d)},i.reject=d=>{s(null),u(d)}})},showNotice:a=>{a={...a},a.id=a.id||Ge(),a.remove=()=>o(i=>i.filter(l=>l.id!==a.id)),a.expire!=-1&&setTimeout(a.remove,a.expire||5100),o(i=>[...i,a])}}),[]),h.jsxs(h.Fragment,{children:[t,n&&h.jsx(ma,{title:n.title,buttons:n.buttons,onConfirm:n.resolve,onCancel:n.reject,children:n.message}),h.jsx(ha,{data:r})]})}c.forwardRef(xa);function Dt({label:t="",position:e="",css:n="",error:s=!1,type:r="",required:o=!1,children:a}){const i=c.useMemo(()=>Ge(),[]);return h.jsxs("div",{className:`wx-2oVUvC wx-field wx-${e} ${n} ${s?"wx-error":""} ${o?"wx-required":""}`.trim(),children:[t&&h.jsx("label",{className:"wx-2oVUvC wx-label",htmlFor:i,children:t}),h.jsx("div",{className:`wx-2oVUvC wx-field-control wx-${r}`,children:zn(a,{id:i})})]})}const fr=({value:t=!1,type:e="",icon:n="",disabled:s=!1,iconActive:r="",onClick:o,title:a="",css:i="",text:l="",textActive:u="",children:d,active:f,onChange:m})=>{const[x,g]=ye(t),p=c.useMemo(()=>(x?"pressed":"")+(e?" "+e:""),[x,e]),y=c.useCallback(w=>{let b=!x;o&&o(w),w.defaultPrevented||(g(b),m&&m({value:b}))},[x,o,m]);return x&&f?h.jsx(rt,{title:a,text:x&&u||l,css:i,type:p,icon:x&&r||n,onClick:y,disabled:s,children:zn(f,{value:x})}):d?h.jsx(rt,{title:a,text:x&&u||l,css:i,type:p,icon:x&&r||n,onClick:y,disabled:s,children:d}):h.jsx(rt,{title:a,text:x&&u||l,css:i,type:p,icon:x&&r||n,onClick:y,disabled:s})},bs=new Date(0,0,0,0,0);function pa({value:t=bs,id:e,title:n="",css:s="",disabled:r=!1,error:o=!1,format:a="",onChange:i}){let[l,u]=ye(t);const{calendar:d,formats:f}=(c.useContext(Ae)||Ht()).getRaw(),m=d.clockFormat==12,x=23,g=59,p=c.useMemo(()=>{const I=a||f?.timeFormat;return typeof I=="function"?I:mt(I,d)},[a,f,d]),y=c.useMemo(()=>p(new Date(0,0,0,1)).indexOf("01")!=-1,[p]),w=(I,R)=>(I<10&&R?`0${I}`:`${I}`).slice(-2),b=I=>w(I,!0),k=I=>`${I}`.replace(/[^\d]/g,"")||0,v=I=>m&&(I=I%12,I===0)?"12":w(I,y),C=c.useCallback((I,R)=>(I=k(I),Math.min(I,R)),[]),[S,j]=c.useState(null),E=l||bs,D=C(E.getHours(),x),_=C(E.getMinutes(),g),M=D>12,L=v(D),H=b(_),A=c.useMemo(()=>p(new Date(0,0,0,D,_)),[D,_,p]),P=c.useCallback(()=>{j(!0)},[]),K=c.useCallback(()=>{const I=new Date(E);I.setHours(I.getHours()+(M?-12:12)),u(I),i&&i({value:I})},[E,M,i]),Q=c.useCallback(({value:I})=>{if(E.getHours()===I)return;const R=new Date(E);R.setHours(I),u(R),i&&i({value:R})},[E,i]),ne=c.useCallback(({value:I})=>{if(E.getMinutes()===I)return;const R=new Date(E);R.setMinutes(I),u(R),i&&i({value:R})},[E,i]),q=c.useCallback(I=>(I=C(I,x),m&&(I=I*1,I===12&&(I=0),M&&(I+=12)),I),[C,m,M]),V=c.useCallback(()=>{j(null)},[]);return h.jsxs("div",{className:`wx-7f497i wx-timepicker ${o?"wx-7f497i wx-error":""} ${r?"wx-7f497i wx-disabled":""}`,onClick:r?void 0:P,style:{cursor:r?"default":"pointer"},children:[h.jsx(an,{id:e,css:s,title:n,value:A,readonly:!0,disabled:r,error:o,icon:"wxi-clock",inputStyle:{cursor:"pointer",width:"100%",paddingRight:"calc(var(--wx-input-icon-size) + var(--wx-input-icon-indent) * 2)"}}),S&&!r&&h.jsx(bt,{onCancel:V,width:"unset",children:h.jsxs("div",{className:"wx-7f497i wx-wrapper",children:[h.jsxs("div",{className:"wx-7f497i wx-timer",children:[h.jsx("input",{className:"wx-7f497i wx-digit",value:L,onChange:I=>{const R=q(I.target.value);Q({value:R})}}),h.jsx("div",{className:"wx-7f497i wx-separator",children:":"}),h.jsx("input",{className:"wx-7f497i wx-digit",value:H,onChange:I=>{const R=C(I.target.value,g);ne({value:R})}}),m&&h.jsx(fr,{value:M,onClick:K,active:()=>h.jsx("span",{children:"pm"}),children:h.jsx("span",{children:"am"})})]}),h.jsx(Dt,{width:"unset",children:h.jsx($n,{label:d.hours,value:D,onChange:Q,max:x})}),h.jsx(Dt,{width:"unset",children:h.jsx($n,{label:d.minutes,value:_,onChange:ne,max:g})})]})})]})}function ga({children:t}){return h.jsx("div",{className:"wx-KgpO9N wx-modal",children:h.jsx("div",{className:"wx-KgpO9N wx-window",children:t})})}function wa({position:t="right",children:e,onCancel:n}){const s=c.useRef(null);return c.useEffect(()=>It(s.current,n).destroy,[]),h.jsx("div",{ref:s,className:`wx-2L733M wx-sidearea wx-pos-${t}`,children:e})}function hr({theme:t="",target:e,children:n}){const s=c.useRef(null),r=c.useRef(null),[o,a]=c.useState(null);s.current||(s.current=document.createElement("div"));const i=c.useContext(Lt);return c.useEffect(()=>{a(e||ya(r.current)||Ne.getTopNode(r.current))},[r.current]),h.jsxs(h.Fragment,{children:[h.jsx("span",{ref:r,style:{display:"none"}}),r.current&&o?ko.createPortal(h.jsx("div",{className:`wx-3ZWsT0 wx-${t||i}-theme`,children:n}),o):null]})}function ya(t){const e=Ne.getTopNode(t);for(;t&&t!==e&&!t.getAttribute("data-wx-portal-root");)t=t.parentNode;return t}function ba(){return h.jsx(h.Fragment,{})}function vs(t){const{fonts:e=!0,children:n}=t;return h.jsx(Lt.Provider,{value:"material",children:h.jsxs(h.Fragment,{children:[n&&h.jsx("div",{className:"wx-material-theme",children:n}),e&&h.jsxs(h.Fragment,{children:[h.jsx("link",{rel:"preconnect",href:"https://cdn.webix.com",crossOrigin:"true"}),h.jsx(ba,{}),h.jsx("link",{rel:"stylesheet",href:"https://webix.io/dev/fonts/wxi/wx-icons.css"})]})]})})}function mr(){return h.jsx(h.Fragment,{})}function ks(t){const{fonts:e=!0,children:n}=t;return h.jsx(Lt.Provider,{value:"willow",children:h.jsxs(h.Fragment,{children:[n&&n&&h.jsx("div",{className:"wx-willow-theme",children:n}),e&&h.jsxs(h.Fragment,{children:[h.jsx("link",{rel:"preconnect",href:"https://cdn.webix.com",crossOrigin:"true"}),h.jsx(mr,{}),h.jsx("link",{rel:"stylesheet",href:"https://webix.io/dev/fonts/wxi/wx-icons.css"})]})]})})}function Ss(t){const{fonts:e=!0,children:n}=t;return h.jsx(Lt.Provider,{value:"willow-dark",children:h.jsxs(h.Fragment,{children:[n&&n&&h.jsx("div",{className:"wx-willow-dark-theme",children:n}),e&&h.jsxs(h.Fragment,{children:[h.jsx("link",{rel:"preconnect",href:"https://cdn.webix.com",crossOrigin:"true"}),h.jsx(mr,{}),h.jsx("link",{rel:"stylesheet",href:"https://webix.io/dev/fonts/wxi/wx-icons.css"})]})]})})}Pn(Ne);const ln={gantt:{"Task name":"Task name","Start date":"Start date","Add task":"Add task",Duration:"Duration",Task:"Task",Milestone:"Milestone","Summary task":"Summary task",Save:"Save",Delete:"Delete",Name:"Name",Description:"Description","Select type":"Select type",Type:"Type","End date":"End date",Progress:"Progress",Predecessors:"Predecessors",Successors:"Successors","Add task name":"Add task name","Add description":"Add description","Select link type":"Select link type","End-to-start":"End-to-start","Start-to-start":"Start-to-start","End-to-end":"End-to-end","Start-to-end":"Start-to-end",Add:"Add","Child task":"Child task","Task above":"Task above","Task below":"Task below","Convert to":"Convert to",Edit:"Edit",Cut:"Cut",Copy:"Copy",Paste:"Paste",Move:"Move",Up:"Up",Down:"Down",Indent:"Indent",Outdent:"Outdent","Split task":"Split task","New task":"New task","Move up":"Move up","Move down":"Move down"}};var va=new Date().valueOf(),ka=()=>va++;function Sa(t,e){if(Object.keys(t).length!==Object.keys(e).length)return!1;for(const n in e){const s=t[n],r=e[n];if(!cn(s,r))return!1}return!0}function cn(t,e){if(typeof t=="number"||typeof t=="string"||typeof t=="boolean"||t===null)return t===e;if(typeof t!=typeof e||(t===null||e===null)&&t!==e||t instanceof Date&&e instanceof Date&&t.getTime()!==e.getTime())return!1;if(typeof t=="object")if(Array.isArray(t)&&Array.isArray(e)){if(t.length!==e.length)return!1;for(let s=t.length-1;s>=0;s--)if(!cn(t[s],e[s]))return!1;return!0}else return Sa(t,e);return t===e}function Zt(t){if(typeof t!="object"||t===null)return t;if(t instanceof Date)return new Date(t);if(t instanceof Array)return t.map(Zt);const e={};for(const n in t)e[n]=Zt(t[n]);return e}var xr=class{constructor(t){this._nextHandler=null,this._dispatch=t,this.exec=this.exec.bind(this)}async exec(t,e){return this._dispatch(t,e),this._nextHandler&&await this._nextHandler.exec(t,e),e}setNext(t){return this._nextHandler=t}},pr=new Date().valueOf(),Ca=()=>pr++;function gr(){return"temp://"+pr++}var Cs=class{constructor(t){this._data=t,this._pool=new Map;for(let e=0;e<t.length;e++){const n=t[e];this._pool.set(n.id,n)}}add(t){t={id:Ca(),...t},this._data.push(t),this._pool.set(t.id,t)}update(t,e){const n=this._data.findIndex(r=>r.id==t),s={...this._data[n],...e};this._data[n]=s,this._pool.set(s.id,s)}remove(t){this._data=this._data.filter(e=>e.id!=t),this._pool.delete(t)}filter(t){this._data=this._data.filter(e=>{const n=t(e);return n||this._pool.delete(e.id),n})}byId(t){return this._pool.get(t)}map(t){return this._data.map(t)}forEach(t){this._data.forEach(t)}},ja=class{constructor(e){const n={id:0,$level:0,data:[],parent:null},s=new Map;s.set(0,n),this._pool=s,e&&e.length&&this.parse(e,0)}parse(e,n){const s=this._pool;for(let o=0;o<e.length;o++){const a=e[o];a.parent=a.parent||n,a.data=null,s.set(a.id,a)}for(let o=0;o<e.length;o++){const a=e[o],i=s.get(a.parent);i&&(i.data||(i.data=[]),i.data.push(a))}const r=s.get(n);this.setLevel(r,r.$level+1,!1)}add(e,n){const s=this._pool.get(e.parent||0);e.$level=s.$level+1,this._pool.set(e.id,e),s.data?n===-1?s.data=[...s.data,e]:js(s,n,e):s.data=[e]}addAfter(e,n){if(!n)return this.add(e,-1);const s=this.byId(n),r=this.byId(s.parent),o=Bt(r,s.id)+1;e.parent=r.id,e.$level=r.$level+1,this.add(e,o)}remove(e){const n=this._pool.get(e);this._remove(n);const s=this._pool.get(n.parent);s.data=s.data.filter(r=>r.id!=e),this._clearBranch(s)}_remove(e){e.data&&e.data.forEach(n=>this._remove(n)),this._pool.delete(e.id)}update(e,n){let s=this._pool.get(e);const r=this._pool.get(s.parent),o=Bt(r,s.id);s={...s,...n},r&&o>=0&&(r.data[o]=s,r.data=[...r.data]),this._pool.set(s.id,s)}move(e,n,s){const r=this._pool.get(e),o=n==="child",a=this._pool.get(s),i=a.$level+(o?1:0);if(!r||!a)return;const l=this._pool.get(r.parent),u=o?a:this._pool.get(a.parent);u.data||(u.data=[]);const d=Bt(l,r.id);Ma(l,d);const f=o?u.data.length:Bt(u,a.id)+(n==="after"?1:0);if(js(u,f,r),l.id===u.id&&d===f)return null;r.parent=u.id,r.$level!==i&&(r.$level=i,this.setLevel(r,i+1,!0)),this.update(r.id,r),this._clearBranch(l)}_clearBranch(e){e.data&&!e.data.length&&(e.open&&delete e.open,this.update(e.id,{data:null}))}toArray(){const e=[],n=this._pool.get(0).data;return n&&wr(n,e),e}byId(e){return this._pool.get(e)}getBranch(e){return this._pool.get(e).data}forEach(e){this._pool.forEach((n,s)=>{s!==0&&e(n)})}eachChild(e,n){const s=this.byId(n);!s||!s.data||s.data.forEach((r,o)=>{e(this.byId(r.id),o),this.eachChild(e,r.id)})}setLevel(e,n,s){e.data&&(e.data=e.data.map(r=>(s&&(r={...r},this._pool.set(r.id,r)),r.$level=n,r.data&&this.setLevel(r,n+1,s),r)))}};function wr(t,e){t.forEach(n=>{e.push(n),n.open===!0&&wr(n.data,e)})}function Ma(t,e){const n=[...t.data];n.splice(e,1),t.data=n}function js(t,e,n){const s=[...t.data];s.splice(e,0,n),t.data=s}function Bt(t,e){return t?.data.findIndex(n=>n.id===e)}var yr=2,$a=class{constructor(e){e&&(this._writable=e.writable,this._async=e.async),this._values={},this._state={}}setState(e,n=0){const s={};return this._wrapProperties(e,this._state,this._values,"",s,n),s}getState(){return this._values}getReactive(){return this._state}_wrapProperties(e,n,s,r,o,a){for(const i in e){const l=n[i],u=s[i],d=e[i];if(l&&(u===d&&typeof d!="object"||d instanceof Date&&u instanceof Date&&u.getTime()===d.getTime()))continue;const f=r+(r?".":"")+i;l?(l.__parse(d,f,o,a)&&(s[i]=d),a&yr?o[f]=l.__trigger:l.__trigger()):(d&&d.__reactive?n[i]=this._wrapNested(d,d,f,o):n[i]=this._wrapWritable(d),s[i]=d),o[f]=o[f]||null}}_wrapNested(e,n,s,r){const o=this._wrapWritable(e);return this._wrapProperties(e,o,n,s,r,0),o.__parse=(a,i,l,u)=>(this._wrapProperties(a,o,n,i,l,u),!1),o}_wrapWritable(e){const n=[],s=function(){for(let r=0;r<n.length;r++)n[r](e)};return{subscribe:r=>(n.push(r),this._async?setTimeout(r,1,e):r(e),()=>{const o=n.indexOf(r);o>=0&&n.splice(o,1)}),__trigger:()=>{n.length&&(this._async?setTimeout(s,1):s())},__parse:function(r){return e=r,!0}}}},_a=class{constructor(e,n,s,r){typeof e=="function"?this._setter=e:this._setter=e.setState.bind(e),this._routes=n,this._parsers=s,this._prev={},this._triggers=new Map,this._sources=new Map,this._routes.forEach(o=>{o.in.forEach(a=>{const i=this._triggers.get(a)||[];i.push(o),this._triggers.set(a,i)}),o.out.forEach(a=>{const i=this._sources.get(a)||{};o.in.forEach(l=>i[l]=!0),this._sources.set(a,i)})}),this._routes.forEach(o=>{o.length=Math.max(...o.in.map(a=>br(a,this._sources,1)))}),this._bus=r}init(e){const n={};for(const s in e)if(this._prev[s]!==e[s]){const r=this._parsers[s];n[s]=r?r(e[s]):e[s]}this._prev=this._prev?{...this._prev,...e}:{...e},this.setState(n),this._bus&&this._bus.exec("init-state",n)}setStateAsync(e){const n=this._setter(e,yr);return this._async?Object.assign(this._async.signals,n):this._async={signals:n,timer:setTimeout(this._applyState.bind(this),1)},n}_applyState(){const e=this._async;if(e){this._async=null,this._triggerUpdates(e.signals,[]);for(const n in e.signals){const s=e.signals[n];s&&s()}}}setState(e,n=[]){const s=this._setter(e);return this._triggerUpdates(s,n),s}_triggerUpdates(e,n){const s=Object.keys(e),r=!n.length;n=n||[];for(let o=0;o<s.length;o++){const a=s[o],i=this._triggers.get(a);i&&i.forEach(l=>{n.indexOf(l)==-1&&n.push(l)})}r&&this._execNext(n)}_execNext(e){for(;e.length;){e.sort((s,r)=>s.length<r.length?1:-1);const n=e[e.length-1];e.splice(e.length-1),n.exec(e)}}};function br(t,e,n){const s=e.get(t);if(!s)return n;const r=Object.keys(s).map(o=>br(o,e,n+1));return Math.max(...r)}var Na=class{constructor(){this._nextHandler=null,this._handlers={},this._tag=new WeakMap,this.exec=this.exec.bind(this)}on(e,n,s){let r=this._handlers[e];r?s&&s.intercept?r.unshift(n):r.push(n):r=this._handlers[e]=[n],s&&s.tag&&this._tag.set(n,s.tag)}intercept(e,n,s){this.on(e,n,{...s,intercept:!0})}detach(e){for(const n in this._handlers){const s=this._handlers[n];for(let r=s.length-1;r>=0;r--)this._tag.get(s[r])===e&&s.splice(r,1)}}async exec(e,n){const s=this._handlers[e];if(s)for(let r=0;r<s.length;r++){const o=s[r](n);if(o===!1||o&&o.then&&await o===!1)return}return this._nextHandler&&await this._nextHandler.exec(e,n),n}setNext(e){return this._nextHandler=e}};function Ea(t,e){return typeof t=="string"?t.localeCompare(e,void 0,{numeric:!0}):typeof t=="object"?t.getTime()-e.getTime():(t??0)-(e??0)}function Ta(t,e){return typeof t=="string"?-t.localeCompare(e,void 0,{numeric:!0}):typeof e=="object"?e.getTime()-t.getTime():(e??0)-(t??0)}function Da({key:t,order:e}){const n=e==="asc"?Ea:Ta;return(s,r)=>n(s[t],r[t])}function Ra(t){if(!t||!t.length)return;const e=t.map(n=>Da(n));return t.length===1?e[0]:function(n,s){for(let r=0;r<e.length;r++){const o=e[r](n,s);if(o!==0)return o}return 0}}function Aa(t,e){return t.sort(Ra(e))}function re(t){const e=Object.prototype.toString.call(t);return t instanceof Date||typeof t=="object"&&e==="[object Date]"?new t.constructor(+t):typeof t=="number"||e==="[object Number]"||typeof t=="string"||e==="[object String]"?new Date(t):new Date(NaN)}function Ie(t,e){return t instanceof Date?new t.constructor(e):new Date(e)}function un(t,e){const n=re(t);return isNaN(e)?Ie(t,NaN):(e&&n.setDate(n.getDate()+e),n)}function Yn(t,e){const n=re(t);if(isNaN(e))return Ie(t,NaN);if(!e)return n;const s=n.getDate(),r=Ie(t,n.getTime());r.setMonth(n.getMonth()+e+1,0);const o=r.getDate();return s>=o?r:(n.setFullYear(r.getFullYear(),r.getMonth(),s),n)}function vr(t,e){const n=+re(t);return Ie(t,n+e)}const dn=6048e5,Ia=864e5,kr=6e4,Sr=36e5;function La(t,e){return vr(t,e*Sr)}let Ha={};function fn(){return Ha}function Xe(t,e){const n=fn(),s=e?.weekStartsOn??e?.locale?.options?.weekStartsOn??n.weekStartsOn??n.locale?.options?.weekStartsOn??0,r=re(t),o=r.getDay(),a=(o<s?7:0)+o-s;return r.setDate(r.getDate()-a),r.setHours(0,0,0,0),r}function pt(t){return Xe(t,{weekStartsOn:1})}function Cr(t){const e=re(t),n=e.getFullYear(),s=Ie(t,0);s.setFullYear(n+1,0,4),s.setHours(0,0,0,0);const r=pt(s),o=Ie(t,0);o.setFullYear(n,0,4),o.setHours(0,0,0,0);const a=pt(o);return e.getTime()>=r.getTime()?n+1:e.getTime()>=a.getTime()?n:n-1}function ot(t){const e=re(t);return e.setHours(0,0,0,0),e}function en(t){const e=re(t),n=new Date(Date.UTC(e.getFullYear(),e.getMonth(),e.getDate(),e.getHours(),e.getMinutes(),e.getSeconds(),e.getMilliseconds()));return n.setUTCFullYear(e.getFullYear()),+t-+n}function Gn(t,e){const n=ot(t),s=ot(e),r=+n-en(n),o=+s-en(s);return Math.round((r-o)/Ia)}function _n(t){const e=Cr(t),n=Ie(t,0);return n.setFullYear(e,0,4),n.setHours(0,0,0,0),pt(n)}function Fa(t,e){return vr(t,e*kr)}function Wa(t,e){const n=e*3;return Yn(t,n)}function jr(t,e){const n=e*7;return un(t,n)}function Oa(t,e){return Yn(t,e*12)}function Nt(t,e){const n=re(t),s=re(e),r=n.getTime()-s.getTime();return r<0?-1:r>0?1:r}function Pa(t,e){const n=ot(t),s=ot(e);return+n==+s}function za(t){return t instanceof Date||typeof t=="object"&&Object.prototype.toString.call(t)==="[object Date]"}function Va(t){if(!za(t)&&typeof t!="number")return!1;const e=re(t);return!isNaN(Number(e))}function Bn(t,e){const n=pt(t),s=pt(e),r=+n-en(n),o=+s-en(s);return Math.round((r-o)/dn)}function Ya(t,e){const n=re(t),s=re(e),r=n.getFullYear()-s.getFullYear(),o=n.getMonth()-s.getMonth();return r*12+o}function Ga(t,e){const n=re(t),s=re(e);return n.getFullYear()-s.getFullYear()}function Kn(t){return e=>{const n=(t?Math[t]:Math.trunc)(e);return n===0?0:n}}function Mr(t,e){return+re(t)-+re(e)}function Ba(t,e,n){const s=Mr(t,e)/Sr;return Kn(n?.roundingMethod)(s)}function Ka(t,e,n){const s=Mr(t,e)/kr;return Kn(n?.roundingMethod)(s)}function $r(t){const e=re(t);return e.setHours(23,59,59,999),e}function qn(t){const e=re(t),n=e.getMonth();return e.setFullYear(e.getFullYear(),n+1,0),e.setHours(23,59,59,999),e}function qa(t){const e=re(t);return+$r(e)==+qn(e)}function _r(t,e){const n=re(t),s=re(e),r=Nt(n,s),o=Math.abs(Ya(n,s));let a;if(o<1)a=0;else{n.getMonth()===1&&n.getDate()>27&&n.setDate(30),n.setMonth(n.getMonth()-r*o);let i=Nt(n,s)===-r;qa(re(t))&&o===1&&Nt(t,s)===1&&(i=!1),a=r*(o-Number(i))}return a===0?0:a}function Ua(t,e,n){const s=_r(t,e)/3;return Kn(n?.roundingMethod)(s)}function Qa(t,e){const n=re(t),s=re(e),r=Nt(n,s),o=Math.abs(Ga(n,s));n.setFullYear(1584),s.setFullYear(1584);const a=Nt(n,s)===-r,i=r*(o-+a);return i===0?0:i}function Rt(t){const e=re(t),n=e.getMonth(),s=n-n%3;return e.setMonth(s,1),e.setHours(0,0,0,0),e}function Nr(t){const e=re(t);return e.setDate(1),e.setHours(0,0,0,0),e}function Xa(t){const e=re(t),n=e.getFullYear();return e.setFullYear(n+1,0,0),e.setHours(23,59,59,999),e}function Er(t){const e=re(t),n=Ie(t,0);return n.setFullYear(e.getFullYear(),0,1),n.setHours(0,0,0,0),n}function Ja(t){const e=re(t);return e.setMinutes(59,59,999),e}function Za(t,e){const n=e?.weekStartsOn,s=re(t),r=s.getDay(),o=(r<n?-7:0)+6-(r-n);return s.setDate(s.getDate()+o),s.setHours(23,59,59,999),s}function Un(t){const e=re(t),n=e.getMonth(),s=n-n%3+3;return e.setMonth(s,0),e.setHours(23,59,59,999),e}const ei={lessThanXSeconds:{one:"less than a second",other:"less than {{count}} seconds"},xSeconds:{one:"1 second",other:"{{count}} seconds"},halfAMinute:"half a minute",lessThanXMinutes:{one:"less than a minute",other:"less than {{count}} minutes"},xMinutes:{one:"1 minute",other:"{{count}} minutes"},aboutXHours:{one:"about 1 hour",other:"about {{count}} hours"},xHours:{one:"1 hour",other:"{{count}} hours"},xDays:{one:"1 day",other:"{{count}} days"},aboutXWeeks:{one:"about 1 week",other:"about {{count}} weeks"},xWeeks:{one:"1 week",other:"{{count}} weeks"},aboutXMonths:{one:"about 1 month",other:"about {{count}} months"},xMonths:{one:"1 month",other:"{{count}} months"},aboutXYears:{one:"about 1 year",other:"about {{count}} years"},xYears:{one:"1 year",other:"{{count}} years"},overXYears:{one:"over 1 year",other:"over {{count}} years"},almostXYears:{one:"almost 1 year",other:"almost {{count}} years"}},ti=(t,e,n)=>{let s;const r=ei[t];return typeof r=="string"?s=r:e===1?s=r.one:s=r.other.replace("{{count}}",e.toString()),n?.addSuffix?n.comparison&&n.comparison>0?"in "+s:s+" ago":s};function wn(t){return(e={})=>{const n=e.width?String(e.width):t.defaultWidth;return t.formats[n]||t.formats[t.defaultWidth]}}const ni={full:"EEEE, MMMM do, y",long:"MMMM do, y",medium:"MMM d, y",short:"MM/dd/yyyy"},si={full:"h:mm:ss a zzzz",long:"h:mm:ss a z",medium:"h:mm:ss a",short:"h:mm a"},ri={full:"{{date}} 'at' {{time}}",long:"{{date}} 'at' {{time}}",medium:"{{date}}, {{time}}",short:"{{date}}, {{time}}"},oi={date:wn({formats:ni,defaultWidth:"full"}),time:wn({formats:si,defaultWidth:"full"}),dateTime:wn({formats:ri,defaultWidth:"full"})},ai={lastWeek:"'last' eeee 'at' p",yesterday:"'yesterday at' p",today:"'today at' p",tomorrow:"'tomorrow at' p",nextWeek:"eeee 'at' p",other:"P"},ii=(t,e,n,s)=>ai[t];function jt(t){return(e,n)=>{const s=n?.context?String(n.context):"standalone";let r;if(s==="formatting"&&t.formattingValues){const a=t.defaultFormattingWidth||t.defaultWidth,i=n?.width?String(n.width):a;r=t.formattingValues[i]||t.formattingValues[a]}else{const a=t.defaultWidth,i=n?.width?String(n.width):t.defaultWidth;r=t.values[i]||t.values[a]}const o=t.argumentCallback?t.argumentCallback(e):e;return r[o]}}const li={narrow:["B","A"],abbreviated:["BC","AD"],wide:["Before Christ","Anno Domini"]},ci={narrow:["1","2","3","4"],abbreviated:["Q1","Q2","Q3","Q4"],wide:["1st quarter","2nd quarter","3rd quarter","4th quarter"]},ui={narrow:["J","F","M","A","M","J","J","A","S","O","N","D"],abbreviated:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],wide:["January","February","March","April","May","June","July","August","September","October","November","December"]},di={narrow:["S","M","T","W","T","F","S"],short:["Su","Mo","Tu","We","Th","Fr","Sa"],abbreviated:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],wide:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]},fi={narrow:{am:"a",pm:"p",midnight:"mi",noon:"n",morning:"morning",afternoon:"afternoon",evening:"evening",night:"night"},abbreviated:{am:"AM",pm:"PM",midnight:"midnight",noon:"noon",morning:"morning",afternoon:"afternoon",evening:"evening",night:"night"},wide:{am:"a.m.",pm:"p.m.",midnight:"midnight",noon:"noon",morning:"morning",afternoon:"afternoon",evening:"evening",night:"night"}},hi={narrow:{am:"a",pm:"p",midnight:"mi",noon:"n",morning:"in the morning",afternoon:"in the afternoon",evening:"in the evening",night:"at night"},abbreviated:{am:"AM",pm:"PM",midnight:"midnight",noon:"noon",morning:"in the morning",afternoon:"in the afternoon",evening:"in the evening",night:"at night"},wide:{am:"a.m.",pm:"p.m.",midnight:"midnight",noon:"noon",morning:"in the morning",afternoon:"in the afternoon",evening:"in the evening",night:"at night"}},mi=(t,e)=>{const n=Number(t),s=n%100;if(s>20||s<10)switch(s%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd"}return n+"th"},xi={ordinalNumber:mi,era:jt({values:li,defaultWidth:"wide"}),quarter:jt({values:ci,defaultWidth:"wide",argumentCallback:t=>t-1}),month:jt({values:ui,defaultWidth:"wide"}),day:jt({values:di,defaultWidth:"wide"}),dayPeriod:jt({values:fi,defaultWidth:"wide",formattingValues:hi,defaultFormattingWidth:"wide"})};function Mt(t){return(e,n={})=>{const s=n.width,r=s&&t.matchPatterns[s]||t.matchPatterns[t.defaultMatchWidth],o=e.match(r);if(!o)return null;const a=o[0],i=s&&t.parsePatterns[s]||t.parsePatterns[t.defaultParseWidth],l=Array.isArray(i)?gi(i,f=>f.test(a)):pi(i,f=>f.test(a));let u;u=t.valueCallback?t.valueCallback(l):l,u=n.valueCallback?n.valueCallback(u):u;const d=e.slice(a.length);return{value:u,rest:d}}}function pi(t,e){for(const n in t)if(Object.prototype.hasOwnProperty.call(t,n)&&e(t[n]))return n}function gi(t,e){for(let n=0;n<t.length;n++)if(e(t[n]))return n}function wi(t){return(e,n={})=>{const s=e.match(t.matchPattern);if(!s)return null;const r=s[0],o=e.match(t.parsePattern);if(!o)return null;let a=t.valueCallback?t.valueCallback(o[0]):o[0];a=n.valueCallback?n.valueCallback(a):a;const i=e.slice(r.length);return{value:a,rest:i}}}const yi=/^(\d+)(th|st|nd|rd)?/i,bi=/\d+/i,vi={narrow:/^(b|a)/i,abbreviated:/^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,wide:/^(before christ|before common era|anno domini|common era)/i},ki={any:[/^b/i,/^(a|c)/i]},Si={narrow:/^[1234]/i,abbreviated:/^q[1234]/i,wide:/^[1234](th|st|nd|rd)? quarter/i},Ci={any:[/1/i,/2/i,/3/i,/4/i]},ji={narrow:/^[jfmasond]/i,abbreviated:/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,wide:/^(january|february|march|april|may|june|july|august|september|october|november|december)/i},Mi={narrow:[/^j/i,/^f/i,/^m/i,/^a/i,/^m/i,/^j/i,/^j/i,/^a/i,/^s/i,/^o/i,/^n/i,/^d/i],any:[/^ja/i,/^f/i,/^mar/i,/^ap/i,/^may/i,/^jun/i,/^jul/i,/^au/i,/^s/i,/^o/i,/^n/i,/^d/i]},$i={narrow:/^[smtwf]/i,short:/^(su|mo|tu|we|th|fr|sa)/i,abbreviated:/^(sun|mon|tue|wed|thu|fri|sat)/i,wide:/^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i},_i={narrow:[/^s/i,/^m/i,/^t/i,/^w/i,/^t/i,/^f/i,/^s/i],any:[/^su/i,/^m/i,/^tu/i,/^w/i,/^th/i,/^f/i,/^sa/i]},Ni={narrow:/^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,any:/^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i},Ei={any:{am:/^a/i,pm:/^p/i,midnight:/^mi/i,noon:/^no/i,morning:/morning/i,afternoon:/afternoon/i,evening:/evening/i,night:/night/i}},Ti={ordinalNumber:wi({matchPattern:yi,parsePattern:bi,valueCallback:t=>parseInt(t,10)}),era:Mt({matchPatterns:vi,defaultMatchWidth:"wide",parsePatterns:ki,defaultParseWidth:"any"}),quarter:Mt({matchPatterns:Si,defaultMatchWidth:"wide",parsePatterns:Ci,defaultParseWidth:"any",valueCallback:t=>t+1}),month:Mt({matchPatterns:ji,defaultMatchWidth:"wide",parsePatterns:Mi,defaultParseWidth:"any"}),day:Mt({matchPatterns:$i,defaultMatchWidth:"wide",parsePatterns:_i,defaultParseWidth:"any"}),dayPeriod:Mt({matchPatterns:Ni,defaultMatchWidth:"any",parsePatterns:Ei,defaultParseWidth:"any"})},Di={code:"en-US",formatDistance:ti,formatLong:oi,formatRelative:ii,localize:xi,match:Ti,options:{weekStartsOn:0,firstWeekContainsDate:1}};function Ri(t){const e=re(t);return Gn(e,Er(e))+1}function Ai(t){const e=re(t),n=+pt(e)-+_n(e);return Math.round(n/dn)+1}function Tr(t,e){const n=re(t),s=n.getFullYear(),r=fn(),o=e?.firstWeekContainsDate??e?.locale?.options?.firstWeekContainsDate??r.firstWeekContainsDate??r.locale?.options?.firstWeekContainsDate??1,a=Ie(t,0);a.setFullYear(s+1,0,o),a.setHours(0,0,0,0);const i=Xe(a,e),l=Ie(t,0);l.setFullYear(s,0,o),l.setHours(0,0,0,0);const u=Xe(l,e);return n.getTime()>=i.getTime()?s+1:n.getTime()>=u.getTime()?s:s-1}function Ii(t,e){const n=fn(),s=e?.firstWeekContainsDate??e?.locale?.options?.firstWeekContainsDate??n.firstWeekContainsDate??n.locale?.options?.firstWeekContainsDate??1,r=Tr(t,e),o=Ie(t,0);return o.setFullYear(r,0,s),o.setHours(0,0,0,0),Xe(o,e)}function Li(t,e){const n=re(t),s=+Xe(n,e)-+Ii(n,e);return Math.round(s/dn)+1}function xe(t,e){const n=t<0?"-":"",s=Math.abs(t).toString().padStart(e,"0");return n+s}const Qe={y(t,e){const n=t.getFullYear(),s=n>0?n:1-n;return xe(e==="yy"?s%100:s,e.length)},M(t,e){const n=t.getMonth();return e==="M"?String(n+1):xe(n+1,2)},d(t,e){return xe(t.getDate(),e.length)},a(t,e){const n=t.getHours()/12>=1?"pm":"am";switch(e){case"a":case"aa":return n.toUpperCase();case"aaa":return n;case"aaaaa":return n[0];case"aaaa":default:return n==="am"?"a.m.":"p.m."}},h(t,e){return xe(t.getHours()%12||12,e.length)},H(t,e){return xe(t.getHours(),e.length)},m(t,e){return xe(t.getMinutes(),e.length)},s(t,e){return xe(t.getSeconds(),e.length)},S(t,e){const n=e.length,s=t.getMilliseconds(),r=Math.trunc(s*Math.pow(10,n-3));return xe(r,e.length)}},ut={midnight:"midnight",noon:"noon",morning:"morning",afternoon:"afternoon",evening:"evening",night:"night"},Ms={G:function(t,e,n){const s=t.getFullYear()>0?1:0;switch(e){case"G":case"GG":case"GGG":return n.era(s,{width:"abbreviated"});case"GGGGG":return n.era(s,{width:"narrow"});case"GGGG":default:return n.era(s,{width:"wide"})}},y:function(t,e,n){if(e==="yo"){const s=t.getFullYear(),r=s>0?s:1-s;return n.ordinalNumber(r,{unit:"year"})}return Qe.y(t,e)},Y:function(t,e,n,s){const r=Tr(t,s),o=r>0?r:1-r;if(e==="YY"){const a=o%100;return xe(a,2)}return e==="Yo"?n.ordinalNumber(o,{unit:"year"}):xe(o,e.length)},R:function(t,e){const n=Cr(t);return xe(n,e.length)},u:function(t,e){const n=t.getFullYear();return xe(n,e.length)},Q:function(t,e,n){const s=Math.ceil((t.getMonth()+1)/3);switch(e){case"Q":return String(s);case"QQ":return xe(s,2);case"Qo":return n.ordinalNumber(s,{unit:"quarter"});case"QQQ":return n.quarter(s,{width:"abbreviated",context:"formatting"});case"QQQQQ":return n.quarter(s,{width:"narrow",context:"formatting"});case"QQQQ":default:return n.quarter(s,{width:"wide",context:"formatting"})}},q:function(t,e,n){const s=Math.ceil((t.getMonth()+1)/3);switch(e){case"q":return String(s);case"qq":return xe(s,2);case"qo":return n.ordinalNumber(s,{unit:"quarter"});case"qqq":return n.quarter(s,{width:"abbreviated",context:"standalone"});case"qqqqq":return n.quarter(s,{width:"narrow",context:"standalone"});case"qqqq":default:return n.quarter(s,{width:"wide",context:"standalone"})}},M:function(t,e,n){const s=t.getMonth();switch(e){case"M":case"MM":return Qe.M(t,e);case"Mo":return n.ordinalNumber(s+1,{unit:"month"});case"MMM":return n.month(s,{width:"abbreviated",context:"formatting"});case"MMMMM":return n.month(s,{width:"narrow",context:"formatting"});case"MMMM":default:return n.month(s,{width:"wide",context:"formatting"})}},L:function(t,e,n){const s=t.getMonth();switch(e){case"L":return String(s+1);case"LL":return xe(s+1,2);case"Lo":return n.ordinalNumber(s+1,{unit:"month"});case"LLL":return n.month(s,{width:"abbreviated",context:"standalone"});case"LLLLL":return n.month(s,{width:"narrow",context:"standalone"});case"LLLL":default:return n.month(s,{width:"wide",context:"standalone"})}},w:function(t,e,n,s){const r=Li(t,s);return e==="wo"?n.ordinalNumber(r,{unit:"week"}):xe(r,e.length)},I:function(t,e,n){const s=Ai(t);return e==="Io"?n.ordinalNumber(s,{unit:"week"}):xe(s,e.length)},d:function(t,e,n){return e==="do"?n.ordinalNumber(t.getDate(),{unit:"date"}):Qe.d(t,e)},D:function(t,e,n){const s=Ri(t);return e==="Do"?n.ordinalNumber(s,{unit:"dayOfYear"}):xe(s,e.length)},E:function(t,e,n){const s=t.getDay();switch(e){case"E":case"EE":case"EEE":return n.day(s,{width:"abbreviated",context:"formatting"});case"EEEEE":return n.day(s,{width:"narrow",context:"formatting"});case"EEEEEE":return n.day(s,{width:"short",context:"formatting"});case"EEEE":default:return n.day(s,{width:"wide",context:"formatting"})}},e:function(t,e,n,s){const r=t.getDay(),o=(r-s.weekStartsOn+8)%7||7;switch(e){case"e":return String(o);case"ee":return xe(o,2);case"eo":return n.ordinalNumber(o,{unit:"day"});case"eee":return n.day(r,{width:"abbreviated",context:"formatting"});case"eeeee":return n.day(r,{width:"narrow",context:"formatting"});case"eeeeee":return n.day(r,{width:"short",context:"formatting"});case"eeee":default:return n.day(r,{width:"wide",context:"formatting"})}},c:function(t,e,n,s){const r=t.getDay(),o=(r-s.weekStartsOn+8)%7||7;switch(e){case"c":return String(o);case"cc":return xe(o,e.length);case"co":return n.ordinalNumber(o,{unit:"day"});case"ccc":return n.day(r,{width:"abbreviated",context:"standalone"});case"ccccc":return n.day(r,{width:"narrow",context:"standalone"});case"cccccc":return n.day(r,{width:"short",context:"standalone"});case"cccc":default:return n.day(r,{width:"wide",context:"standalone"})}},i:function(t,e,n){const s=t.getDay(),r=s===0?7:s;switch(e){case"i":return String(r);case"ii":return xe(r,e.length);case"io":return n.ordinalNumber(r,{unit:"day"});case"iii":return n.day(s,{width:"abbreviated",context:"formatting"});case"iiiii":return n.day(s,{width:"narrow",context:"formatting"});case"iiiiii":return n.day(s,{width:"short",context:"formatting"});case"iiii":default:return n.day(s,{width:"wide",context:"formatting"})}},a:function(t,e,n){const s=t.getHours()/12>=1?"pm":"am";switch(e){case"a":case"aa":return n.dayPeriod(s,{width:"abbreviated",context:"formatting"});case"aaa":return n.dayPeriod(s,{width:"abbreviated",context:"formatting"}).toLowerCase();case"aaaaa":return n.dayPeriod(s,{width:"narrow",context:"formatting"});case"aaaa":default:return n.dayPeriod(s,{width:"wide",context:"formatting"})}},b:function(t,e,n){const s=t.getHours();let r;switch(s===12?r=ut.noon:s===0?r=ut.midnight:r=s/12>=1?"pm":"am",e){case"b":case"bb":return n.dayPeriod(r,{width:"abbreviated",context:"formatting"});case"bbb":return n.dayPeriod(r,{width:"abbreviated",context:"formatting"}).toLowerCase();case"bbbbb":return n.dayPeriod(r,{width:"narrow",context:"formatting"});case"bbbb":default:return n.dayPeriod(r,{width:"wide",context:"formatting"})}},B:function(t,e,n){const s=t.getHours();let r;switch(s>=17?r=ut.evening:s>=12?r=ut.afternoon:s>=4?r=ut.morning:r=ut.night,e){case"B":case"BB":case"BBB":return n.dayPeriod(r,{width:"abbreviated",context:"formatting"});case"BBBBB":return n.dayPeriod(r,{width:"narrow",context:"formatting"});case"BBBB":default:return n.dayPeriod(r,{width:"wide",context:"formatting"})}},h:function(t,e,n){if(e==="ho"){let s=t.getHours()%12;return s===0&&(s=12),n.ordinalNumber(s,{unit:"hour"})}return Qe.h(t,e)},H:function(t,e,n){return e==="Ho"?n.ordinalNumber(t.getHours(),{unit:"hour"}):Qe.H(t,e)},K:function(t,e,n){const s=t.getHours()%12;return e==="Ko"?n.ordinalNumber(s,{unit:"hour"}):xe(s,e.length)},k:function(t,e,n){let s=t.getHours();return s===0&&(s=24),e==="ko"?n.ordinalNumber(s,{unit:"hour"}):xe(s,e.length)},m:function(t,e,n){return e==="mo"?n.ordinalNumber(t.getMinutes(),{unit:"minute"}):Qe.m(t,e)},s:function(t,e,n){return e==="so"?n.ordinalNumber(t.getSeconds(),{unit:"second"}):Qe.s(t,e)},S:function(t,e){return Qe.S(t,e)},X:function(t,e,n){const s=t.getTimezoneOffset();if(s===0)return"Z";switch(e){case"X":return _s(s);case"XXXX":case"XX":return tt(s);case"XXXXX":case"XXX":default:return tt(s,":")}},x:function(t,e,n){const s=t.getTimezoneOffset();switch(e){case"x":return _s(s);case"xxxx":case"xx":return tt(s);case"xxxxx":case"xxx":default:return tt(s,":")}},O:function(t,e,n){const s=t.getTimezoneOffset();switch(e){case"O":case"OO":case"OOO":return"GMT"+$s(s,":");case"OOOO":default:return"GMT"+tt(s,":")}},z:function(t,e,n){const s=t.getTimezoneOffset();switch(e){case"z":case"zz":case"zzz":return"GMT"+$s(s,":");case"zzzz":default:return"GMT"+tt(s,":")}},t:function(t,e,n){const s=Math.trunc(t.getTime()/1e3);return xe(s,e.length)},T:function(t,e,n){const s=t.getTime();return xe(s,e.length)}};function $s(t,e=""){const n=t>0?"-":"+",s=Math.abs(t),r=Math.trunc(s/60),o=s%60;return o===0?n+String(r):n+String(r)+e+xe(o,2)}function _s(t,e){return t%60===0?(t>0?"-":"+")+xe(Math.abs(t)/60,2):tt(t,e)}function tt(t,e=""){const n=t>0?"-":"+",s=Math.abs(t),r=xe(Math.trunc(s/60),2),o=xe(s%60,2);return n+r+e+o}const Ns=(t,e)=>{switch(t){case"P":return e.date({width:"short"});case"PP":return e.date({width:"medium"});case"PPP":return e.date({width:"long"});case"PPPP":default:return e.date({width:"full"})}},Dr=(t,e)=>{switch(t){case"p":return e.time({width:"short"});case"pp":return e.time({width:"medium"});case"ppp":return e.time({width:"long"});case"pppp":default:return e.time({width:"full"})}},Hi=(t,e)=>{const n=t.match(/(P+)(p+)?/)||[],s=n[1],r=n[2];if(!r)return Ns(t,e);let o;switch(s){case"P":o=e.dateTime({width:"short"});break;case"PP":o=e.dateTime({width:"medium"});break;case"PPP":o=e.dateTime({width:"long"});break;case"PPPP":default:o=e.dateTime({width:"full"});break}return o.replace("{{date}}",Ns(s,e)).replace("{{time}}",Dr(r,e))},Fi={p:Dr,P:Hi},Wi=/^D+$/,Oi=/^Y+$/,Pi=["D","DD","YY","YYYY"];function zi(t){return Wi.test(t)}function Vi(t){return Oi.test(t)}function Yi(t,e,n){const s=Gi(t,e,n);if(console.warn(s),Pi.includes(t))throw new RangeError(s)}function Gi(t,e,n){const s=t[0]==="Y"?"years":"days of the month";return`Use \`${t.toLowerCase()}\` instead of \`${t}\` (in \`${e}\`) for formatting ${s} to the input \`${n}\`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md`}const Bi=/[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g,Ki=/P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,qi=/^'([^]*?)'?$/,Ui=/''/g,Qi=/[a-zA-Z]/;function Nn(t,e,n){const s=fn(),r=n?.locale??s.locale??Di,o=n?.firstWeekContainsDate??n?.locale?.options?.firstWeekContainsDate??s.firstWeekContainsDate??s.locale?.options?.firstWeekContainsDate??1,a=n?.weekStartsOn??n?.locale?.options?.weekStartsOn??s.weekStartsOn??s.locale?.options?.weekStartsOn??0,i=re(t);if(!Va(i))throw new RangeError("Invalid time value");let l=e.match(Ki).map(d=>{const f=d[0];if(f==="p"||f==="P"){const m=Fi[f];return m(d,r.formatLong)}return d}).join("").match(Bi).map(d=>{if(d==="''")return{isToken:!1,value:"'"};const f=d[0];if(f==="'")return{isToken:!1,value:Xi(d)};if(Ms[f])return{isToken:!0,value:d};if(f.match(Qi))throw new RangeError("Format string contains an unescaped latin alphabet character `"+f+"`");return{isToken:!1,value:d}});r.localize.preprocessor&&(l=r.localize.preprocessor(i,l));const u={firstWeekContainsDate:o,weekStartsOn:a,locale:r};return l.map(d=>{if(!d.isToken)return d.value;const f=d.value;(!n?.useAdditionalWeekYearTokens&&Vi(f)||!n?.useAdditionalDayOfYearTokens&&zi(f))&&Yi(f,e,String(t));const m=Ms[f[0]];return m(i,f,r.localize,u)}).join("")}function Xi(t){const e=t.match(qi);return e?e[1].replace(Ui,"'"):t}function Rr(t){const e=re(t),n=e.getFullYear(),s=e.getMonth(),r=Ie(t,0);return r.setFullYear(n,s+1,0),r.setHours(0,0,0,0),r.getDate()}function Ji(t){const e=re(t).getFullYear();return e%400===0||e%4===0&&e%100!==0}function Ar(t){const e=re(t);return String(new Date(e))==="Invalid Date"?NaN:Ji(e)?366:365}function Zi(t){const e=_n(t),n=+_n(jr(e,60))-+e;return Math.round(n/dn)}function dt(t,e){const n=re(t),s=re(e);return+n==+s}function el(t){const e=re(t);return e.setMinutes(0,0,0),e}function tl(t,e,n){const s=Xe(t,n),r=Xe(e,n);return+s==+r}function nl(t,e){const n=re(t),s=re(e);return n.getFullYear()===s.getFullYear()&&n.getMonth()===s.getMonth()}function sl(t,e){const n=Rt(t),s=Rt(e);return+n==+s}function rl(t,e){const n=re(t),s=re(e);return n.getFullYear()===s.getFullYear()}const En=8,Ir=4,ol=3,Es=7,al=En+Ir;function Lr(t,e){(t.open||t.type!="summary")&&t.data?.forEach(n=>{n.$x+=e,Lr(n,e)})}function Tn(t,e,n,s){const r=t.getSummaryId(e.id);if(r){const o=t.byId(r),a={xMin:1/0,xMax:0};Hr(o,a,n,s),o.$x=a.xMin,o.$w=a.xMax-a.xMin,Tn(t,o,n,s)}}function Hr(t,e,n,s){const{lengthUnit:r,start:o}=n;t.data?.forEach(a=>{if(!a.unscheduled){typeof a.$x>"u"&&(a.$x=Math.round(n.diff(a.start,o,r)*s),a.$w=Math.round(n.diff(a.end,a.start,r,!0)*s));const i=a.type==="milestone"&&a.$h?a.$h/2:0;e.xMin>a.$x&&(e.xMin=a.$x+i);const l=a.$x+a.$w-i;e.xMax<l&&(e.xMax=l)}a.type!=="summary"&&Hr(a,e,n,s)})}function Qn(t,e){let n;e&&(n=e.filter(r=>r.parent==t.id));const s={data:n,...t};if(s.data?.length)s.data.forEach(r=>{if(r.unscheduled&&!r.data)return;(e||r.type!="summary"&&r.data)&&(r.unscheduled&&(r={...r,start:void 0,end:void 0}),r=Qn(r,e)),r.start&&(!s.start||s.start>r.start)&&(s.start=new Date(r.start));const o=r.type==="milestone"?r.start:r.end;o&&(!s.end||s.end<o)&&(s.end=new Date(o))});else if(t.type==="summary")throw Error("Summary tasks must have start and end dates if they have no subtasks");return s}function il(t,e,n,s,r,o){return Ts(t,e,n,s,r,o,!1),o&&Ts(t,e,n,s,r,o,!0),t}function Ts(t,e,n,s,r,o,a){const{start:i,end:l,lengthUnit:u,diff:d}=r,f=(a?"base_":"")+"start",m=(a?"base_":"")+"end",x="$x"+(a?"_base":""),g="$y"+(a?"_base":""),p="$w"+(a?"_base":""),y="$h"+(a?"_base":""),w="$skip"+(a?"_baseline":"");let b=t[f],k=t[m];if(a&&!b){t[w]=!0;return}t[f]<i&&(t[m]<i||dt(t[m],i))?b=k=i:t[f]>l&&(b=k=l),t[x]=Math.round(d(b,i,u)*n),t[g]=a?t.$y+t.$h+Ir:s*e+ol,t[p]=Math.round(d(k,b,u,!0)*n),t[y]=a?En:o?s-Es-al:s-Es,t.type==="milestone"&&(t[x]=t[x]-t.$h/2,t[p]=t.$h,a&&(t[g]=t.$y+En,t[p]=t[y]=t.$h)),t.unscheduled&&!a?t.$skip=!0:t[w]=dt(b,k)}class ll extends ja{_sort;constructor(e){super(),this.parse(e,0)}parse(e,n){if(!e||!e.length)return;const s=e.map(r=>this.normalizeTask(r,e));super.parse(s,n),this._sort&&this.sortBranch(this._sort,n)}getBranch(e){const n=this._pool.get(e);return this._pool.get(n.parent||0).data}contains(e,n){const s=this._pool.get(e).data;let r=!1;if(s)for(let o=0;o<s.length;o++){if(s[o].id===n){r=!0;break}if(s[o].data&&(r=this.contains(s[o].id,n),r))break}return r}getIndexById(e){return this.getBranch(e).findIndex(n=>n.id===e)}add(e,n){const s=this.normalizeTask(e);return super.add(s,n),s}copy(e,n,s){const r=this.add({...e,id:null,data:null,parent:n},s);let o=[[e.id,r.id]];return e.data?.forEach((a,i)=>{const l=this.copy(a,r.id,i);o=o.concat(l)}),o}normalizeTask(e,n){const s=e.id||gr(),r=e.parent||0,o=e.text||"",a=e.type||"task",i=e.progress||0,l=e.details||"",u={...e,id:s,text:o,parent:r,progress:i,type:a,details:l};if(u.type==="summary"&&!(u.start&&u.end)){const{start:d,end:f}=Qn({...u},n);u.start=d,u.end=f}return u}getSummaryId(e){const n=this._pool.get(e);if(!n.parent)return null;const s=this._pool.get(n.parent);return s.type==="summary"?s.id:this.getSummaryId(s.id)}sort(e){this._sort=e,e&&this.sortBranch(e,0)}sortBranch(e,n){const s=this._pool.get(n||0).data;s&&(Aa(s,e),s.forEach(r=>{this.sortBranch(e,r.id)}))}serialize(){const e=[],n=this._pool.get(0).data;return n&&Fr(n,e),e}}function Fr(t,e){t.forEach(n=>{e.push(n),n.data&&Fr(n.data,e)})}const Dn={year:Qa,quarter:Ua,month:_r,week:Bn,day:Gn,hour:Ba,minute:Ka},Je={year:{quarter:4,month:12,week:Zi,day:cl,hour:ul},quarter:{month:3,week:dl,day:Wr,hour:fl},month:{week:hl,day:ml,hour:xl},week:{day:7,hour:168},day:{hour:24},hour:{minute:60}};function cl(t){return t?Ar(t):365}function ul(t){return Ar(t)*24}function dl(t){const e=Rt(t),n=un(ot(Un(t)),1);return Bn(n,e)}function Wr(t){if(t){const e=Rt(t),n=Un(t);return Gn(n,e)+1}return 91}function fl(t){return Wr(t)*24}function hl(t){if(t){const e=Nr(t),n=un(ot(qn(t)),1);return Bn(n,e)}return 5}function ml(t){return t?Rr(t):30}function xl(t){return Rr(t)*24}function tn(t,e,n){const s=Je[t][e];return s?typeof s=="number"?s:s(n):1}function pl(t,e){return t===e||!!(Je[t]&&Je[t][e])}const nn={year:Oa,quarter:Wa,month:Yn,week:jr,day:un,hour:La,minute:Fa};function Xn(t){return(e,n,s,r)=>!Je[t][s]||typeof Je[t][s]=="number"||zr(t,e,n)?_t(t,e,n,s,r):gl(e,n,t,s,r)}function _t(t,e,n,s,r){const o=s||t;let a=n,i=e;if(r&&(a=Ke(o,n),i=Ke(o,e),i<e&&(i=Ye(o)(i,1))),t!==o){const l=Dn[o](i,a),u=tn(t,o,n);return l/u}else return Dn[o](i,a)}function gl(t,e,n,s,r){let o=0;const a=Ke(n,e);if(e>a){const l=nn[n](a,1);o=_t(n,l,e,s),e=l}let i=0;return zr(n,e,t)||(i=_t(n,Ke(n,t),e),e=nn[n](e,i)),i+=o+_t(n,t,e,s),!i&&r&&(i=_t(n,t,e,s,r)),i}function Ye(t){return nn[t]}const Or={year:Er,quarter:Rt,month:Nr,week:t=>Xe(t,{weekStartsOn:1}),day:ot,hour:el};function Ke(t,e){const n=Or[t];return n?n(e):new Date(e)}const wl={year:Xa,quarter:Un,month:qn,week:t=>Za(t,{weekStartsOn:1}),day:$r,hour:Ja},Pr={year:rl,quarter:sl,month:nl,week:(t,e)=>tl(t,e,{weekStartsOn:1}),day:Pa};function zr(t,e,n){const s=Pr[t];return s?s(e,n):!1}const yl={start:Or,end:wl,add:nn,isSame:Pr,diff:Dn,smallerCount:Je},Ds=t=>typeof t=="function"?t(new Date):t;function bl(t,e){for(const n in e){if(n==="smallerCount"){const s=Object.keys(e[n]).sort((i,l)=>We.indexOf(i)-We.indexOf(l)).shift();let r=We.indexOf(s);const o=e[n][s],a=Ds(o);for(let i=r-1;i>=0;i--){const l=We[i],u=Ds(Je[l][s]);if(a<=u)break;r=i}We.splice(r,0,t)}if(n==="biggerCount")for(const s in e[n])Je[s][t]=e[n][s];else yl[n][t]=e[n]}}function gt(t){const e=new Date;return t.map(n=>({item:n,len:Ye(n.unit)(e,1)})).sort((n,s)=>n.len<s.len?-1:1)[0].item}const We=["year","quarter","month","week","day","hour"],Kt={year:"yyyy",quarter:"QQQ",month:"MMM",week:"w",day:"MMM d",hour:"HH:mm"},Rn=50,An=300;function vl(t,e,n,s,r){let o=t,a=e,i=!1,l=!1;r&&r.forEach(d=>{(!t||n)&&(!o||d.start<=o)&&(o=d.start,i=!0);const f=d.type==="milestone"?d.start:d.end;(!e||n)&&(!a||f>=a)&&(a=f,l=!0)});const u=Ye(s||"day");return o?i&&(o=u(o,-1)):a?o=u(a,-30):o=new Date,a?l&&(a=u(a,1)):a=u(o,30),{_start:o,_end:a}}function kl(t,e,n,s,r,o){const a=gt(o).unit,i=Xn(a),l=i(e,t,"",!0),u=Ke(a,e);t=Ke(a,t),e=u<e?Ye(a)(u,1):u;const d=l*s,f=r*o.length,m=o.map(g=>{const p=[],y=Ye(g.unit);let w=Ke(g.unit,t);for(;w<e;){let b=y(w,g.step);w<t&&(w=t),b>e&&(b=e);const k=i(b,w,"",!0)*s,v=typeof g.format=="function"?g.format(w,b):Nn(w,g.format,{firstWeekContainsDate:4,weekStartsOn:1});let C="";g.css&&(C+=typeof g.css=="function"?g.css(w):g.css),p.push({width:k,value:v,date:w,css:C,unit:g.unit}),w=b}return{cells:p,add:y,height:r}});let x=s;return a!==n&&(x=Math.round(x/tn(a,n))||1),{rows:m,width:d,height:f,diff:i,start:t,end:e,lengthUnit:n,minUnit:a,lengthUnitWidth:x}}function Sl(t,e,n){const s=typeof t=="boolean"?{}:t,r=We.indexOf(gt(e).unit);if(typeof s.level>"u"&&(s.level=r),s.levels)s.levels.forEach(i=>{i.minCellWidth||(i.minCellWidth=qt(s.minCellWidth,Rn)),i.maxCellWidth||(i.maxCellWidth=qt(s.maxCellWidth,An))});else{const i=[],l=e.length||1,u=qt(s.minCellWidth,Rn),d=qt(s.maxCellWidth,An);e.forEach(f=>{f.format&&!Kt[f.unit]&&(Kt[f.unit]=f.format)}),We.forEach((f,m)=>{if(m===r)i.push({minCellWidth:u,maxCellWidth:d,scales:e});else{const x=[];if(m)for(let g=l-1;g>0;g--){const p=We[m-g];p&&x.push({unit:p,step:1,format:Kt[p]})}x.push({unit:f,step:1,format:Kt[f]}),i.push({minCellWidth:u,maxCellWidth:d,scales:x})}}),s.levels=i}s.levels[s.level]||(s.level=0);const o=s.levels[s.level],a=Math.min(Math.max(n,o.minCellWidth),o.maxCellWidth);return{_zoom:s,scales:o.scales,cellWidth:a}}function Cl(t,e,n,s,r,o,a){t.level=n;let i;const l=s.scales||s,u=gt(l).unit,d=jl(u,r);if(e===-1){const x=tn(u,r);i=a*x}else{const x=tn(gt(o).unit,u);i=Math.round(a/x)}const f=s.minCellWidth??Rn,m=s.maxCellWidth??An;return{scales:l,cellWidth:Math.min(m,Math.max(f,i)),lengthUnit:d,zoom:t}}function jl(t,e){const n=We.indexOf(t),s=We.indexOf(e);return s>=n?t==="hour"?"hour":"day":We[s]}function qt(t,e){return t??e}const yn=20,Ml=function(t,e,n,s,r){const o=Math.round(s/2)-3;if(!e||!n||!e.$y||!n.$y||e.$skip||n.$skip)return t.$p="",t;let a=!1,i=!1;switch(t.type){case"e2s":i=!0;break;case"s2s":a=!0,i=!0;break;case"s2e":a=!0;break}const l=a?e.$x:e.$x+e.$w,u=r?e.$y-7:e.$y,d=i?n.$x:n.$x+n.$w,f=r?n.$y-7:n.$y;if(l!==d||u!==f){const m=$l(l,u+o,d,f+o,a,i,s/2,r),x=_l(d,f+o,i);t.$p=`${m},${x}`}return t};function $l(t,e,n,s,r,o,a,i){const l=yn*(r?-1:1),u=yn*(o?-1:1),d=t+l,f=n+u,m=[t,e,d,e,0,0,0,0,f,s,n,s],x=f-d;let g=s-e;const p=o===r;return p||(f<=t+yn-2&&o||f>t&&!o)&&(g=i?g-a+6:g-a),p&&o&&d>f||p&&!o&&d<f?(m[4]=m[2]+x,m[5]=m[3],m[6]=m[4],m[7]=m[5]+g):(m[4]=m[2],m[5]=m[3]+g,m[6]=m[4]+x,m[7]=m[5]),m.join(",")}function _l(t,e,n){return n?`${t-5},${e-3},${t-5},${e+3},${t},${e}`:`${t+5},${e+3},${t+5},${e-3},${t},${e}`}const Vr=["start","end","duration"];function Nl(t,e){const{type:n,unscheduled:s}=t;return s||n==="summary"?!Vr.includes(e):n==="milestone"?!["end","duration"].includes(e):!0}function El(t,e){return typeof e=="function"?e:Vr.includes(t)?(typeof e=="string"&&(e={type:e,config:{}}),e.config||(e.config={}),e.type==="datepicker"&&(e.config.buttons=["today"]),(n,s)=>Nl(n,s.id)?e:null):e}function Tl(t){return!t||!t.length?[]:t.map(e=>{const n=e.align||"left",s=e.id==="add-task",r=!s&&e.flexgrow?e.flexgrow:null,o=r?1:e.width||(s?50:120);let a=e.template;if(!a)switch(e.id){case"start":a=l=>Nn(l,"dd-MM-yyyy");break;case"end":a=l=>l?Nn(l,"dd-MM-yyyy"):"-";break}const i=e.editor&&El(e.id,e.editor);return{width:o,align:n,header:e.header,id:e.id,template:a,...r&&{flexgrow:r},cell:e.cell,resize:e.resize??!0,sort:e.sort??!s,...i&&{editor:i},...e.options&&{options:e.options}}})}const Yr=[{id:"text",header:"Task name",flexgrow:1,sort:!0},{id:"start",header:"Start date",align:"center",sort:!0},{id:"duration",header:"Duration",width:100,align:"center",sort:!0},{id:"add-task",header:"Add task",width:50,align:"center",sort:!1,resize:!1}];function Dl(){let t=!0;return t=!1,t}function ft(t,e,n,s){const{selected:r,tasks:o}=t.getState(),a=r.length,i=!a&&e==="add-task",l=["edit-task","paste-task"],u=["copy-task","cut-task"],d=["copy-task","cut-task","delete-task","indent-task:remove","move-task:down"],f=["indent-task:add","move-task:down","move-task:up"],m={"indent-task:remove":2},x={parent:f.includes(e),level:m[e]};if(n=n||(a?r[r.length-1]:null),!(!n&&!i)){if(e!=="paste-task"&&(t._temp=null),l.includes(e)||i||r.length===1)Rs(t,e,n,s);else if(a){const g=u.includes(e)?r:Rl(r,o,x);d.includes(e)&&g.reverse(),g.forEach(p=>Rs(t,e,p,s))}}}function Rl(t,e,n){let s=t.map(r=>{const o=e.byId(r);return{id:r,level:o.$level,parent:o.parent,index:e.getIndexById(r)}});return(n.parent||n.level)&&(s=s.filter(r=>n.level&&r.level<=n.level||!t.includes(r.parent))),s.sort((r,o)=>r.level-o.level||r.index-o.index),s.map(r=>r.id)}function Rs(t,e,n,s){const r=t.exec?t.exec:t.in.exec;let o=e.split(":")[0],a=e.split(":")[1],i={id:n},l={};if(o=="copy-task"||o=="cut-task"){t._temp||(t._temp=[]),t._temp.push({id:n,cut:o=="cut-task"});return}else if(o=="paste-task"){t._temp&&t._temp.length&&(t._temp.forEach(u=>{r(u.cut?"move-task":"copy-task",{id:u.id,target:n,mode:"after"})}),t._temp=null);return}else o==="add-task"?(l={task:{type:"task",text:s("New Task")},target:n},i={}):o==="edit-task"?o="show-editor":o==="convert-task"?(o="update-task",l={task:{type:a}},a=void 0):o==="indent-task"&&(a=a==="add");typeof a<"u"&&(l={mode:a,...l}),i={...i,...l},r(o,i)}function Jn(t,e){return t.some(n=>n.data?Jn(n.data,e):n.id===e)}const Al=t=>Ye(t),Il=t=>Xn(t);function As(t,e,n){Is(t,e),t.base_start&&Is(t,e,!0),At(e,n)}function At(t,e,n,s){t.unscheduled||(n&&Ll(t,s),Ls(t,e)),t.base_start&&Ls(t,e,!0)}function Is(t,e,n=!1){e.type=e.type||t.type;const[s,r,o]=Gr(n);e.type!=="milestone"?(t[r]&&e[s]||(e[s]=t[s]),e[s]&&!(e[o]||e[r])?(e[r]=t[r]>e[s]?t[r]:null,e[r]||(e[o]=1)):e[r]&&!(e[o]||e[s])?(e[s]=t[s]<e[r]?t[s]:e[r],e[s]===e[r]&&(e[o]=1,delete e[r])):e[o]&&!(e[s]||e[r])&&(e[s]=t[s])):(e[r]&&delete e[r],t[r]&&delete t[r])}function Ls(t,e="day",n){const[s,r,o]=Gr(n);t.type==="milestone"?t[o]=0:t[s]&&(t[o]?t[r]||(t[r]=Al(e)(t[s],t[o])):t[r]?t[o]=Il(e)(t[r],t[s]):(t[r]=t[s],t[o]=0))}function Gr(t){return t?["base_start","base_end","base_duration"]:["start","end","duration"]}function Ll(t,e){e==="duration"&&(t.end=null),t.start&&t.end&&(t.start>=t.end?t.end=null:t.duration=null),t.base_start&&t.base_end&&(t.base_start>=t.base_end?t.base_end=null:t.base_duration=null)}class Hl extends $a{in;_router;constructor(e){super({writable:e,async:!1}),this._router=new _a(super.setState.bind(this),[{in:["tasks","start","end","scales","autoScale"],out:["_start","_end"],exec:r=>{const{_end:o,_start:a,start:i,end:l,tasks:u,scales:d,autoScale:f}=this.getState();if(!i||!l||f){const m=gt(d).unit,x=vl(i,l,f,m,u);(x._end!=o||x._start!=a)&&this.setState(x,r)}else this.setState({_start:i,_end:l},r)}},{in:["_start","_end","cellWidth","scaleHeight","scales","lengthUnit"],out:["_scales"],exec:r=>{const o=this.getState();let{lengthUnit:a}=o;const{_start:i,_end:l,cellWidth:u,scaleHeight:d,scales:f}=o,m=gt(f).unit;pl(m,a)||(a=m);const x=kl(i,l,a,u,d,f);this.setState({_scales:x},r)}},{in:["_scales","tasks","cellHeight","baselines"],out:["_tasks"],exec:r=>{const{cellWidth:o,cellHeight:a,tasks:i,_scales:l,baselines:u}=this.getState(),d=i.toArray().map((f,m)=>il(f,m,o,a,l,u));this.setState({_tasks:d},r)}},{in:["_tasks","links","cellHeight"],out:["_links"],exec:r=>{const{tasks:o,links:a,cellHeight:i,baselines:l}=this.getState(),u=a.map(d=>{const f=o.byId(d.source),m=o.byId(d.target);return Ml(d,f,m,i,l)}).filter(d=>d!==null);this.setState({_links:u},r)}},{in:["tasks","activeTask"],out:["_activeTask"],exec:r=>{const{tasks:o,activeTask:a}=this.getState();this.setState({_activeTask:o.byId(a)||null},r)}},{in:["tasks","selected"],out:["_selected"],exec:r=>{const{tasks:o,selected:a}=this.getState(),i=a.map(l=>o.byId(l)).filter(l=>!!l);this.setState({_selected:i},r)}},{in:["start","end"],out:["cellWidth"],exec:r=>{const{_cellWidth:o,cellWidth:a}=this.getState();o!=a&&this.setState({cellWidth:o},r)}},{in:["markers","_scales","cellWidth"],out:["_markers"],exec:r=>{const{markers:o,_scales:a,cellWidth:i}=this.getState(),{start:l,diff:u}=a,d=o.map(f=>(f.left=u(f.start,l)*i,f));this.setState({_markers:d},r)}}],{tasks:r=>new ll(r),links:r=>new Cs(r),columns:r=>Tl(r)});const n=this.in=new Na;n.on("show-editor",({id:r})=>{this.setStateAsync({activeTask:r})}),n.on("select-task",({id:r,toggle:o,range:a,show:i})=>{const{selected:l,_tasks:u,activeTask:d}=this.getState();let f=!1,m;if(l.length&&(o||a)){const g=[...l];if(a){const p=g[g.length-1],y=u.findIndex(C=>C.id==p),w=u.findIndex(C=>C.id==r),b=Math.min(y,w),k=Math.max(y,w)+1,v=u.slice(b,k).map(C=>C.id);y>w&&v.reverse(),v.forEach(C=>{g.includes(C)||g.push(C)})}else if(o){const p=g.findIndex(y=>y==r);p===-1?g.push(r):(f=!0,g.splice(p,1))}m=g}else m=[r];const x={selected:m};i&&m.length&&(x._scrollTask={id:m[0],mode:i}),this.setStateAsync(x),!f&&d&&d!=r&&n.exec("show-editor",{id:r})}),n.on("delete-link",({id:r})=>{const{links:o}=this.getState();o.remove(r),this.setStateAsync({links:o})}),n.on("update-link",r=>{const{links:o}=this.getState(),{id:a,link:i}=r;o.update(a,i),this.setStateAsync({links:o}),r.link=o.byId(a)}),n.on("add-link",r=>{const{link:o}=r,{links:a}=this.getState();!o.source||!o.target||(o.type||(o.type="e2s"),o.id=o.id||gr(),a.add(o),this.setStateAsync({links:a}),r.id=o.id,r.link=a.byId(o.id))});let s=null;n.on("move-task",r=>{const{tasks:o}=this.getState();let{mode:a,target:i}=r;const{id:l,inProgress:u}=r,d=o.byId(l);if(typeof u>"u"?r.source=d.parent:r.source=s=s??d.parent,u===!1){o.update(d.id,{$reorder:!1}),this.setState({tasks:o}),s=null;return}if(i===l||o.contains(l,i)){r.skipProvider=!0;return}if(a==="up"||a==="down"){const f=o.getBranch(l);let m=o.getIndexById(l);if(a==="up"){const x=d.parent===0;if(m===0&&x){r.skipProvider=!0;return}m-=1,a="before"}else if(a==="down"){const x=m===f.length-1,g=d.parent===0;if(x&&g){r.skipProvider=!0;return}m+=1,a="after"}if(i=f[m]&&f[m].id||d.parent,i){const x=o.getBranch(i);let g=o.getIndexById(i),p=x[g];if(p.data){if(a==="before"){if(p.parent===d.parent){for(;p.data;)p.open||n.exec("open-task",{id:p.id,mode:!0}),p=p.data[p.data.length-1];i=p.id}}else if(a==="after"){let b;p.parent===d.parent?(b=p,p=p.data[0],i=p.id,a="before"):x.length-1!==g&&(b=p,g+=1,p=x[g],d.$level>p.$level&&p.data?(b=p,p=p.data[0],i=p.id,a="before"):i=p.id),b&&!b.open&&n.exec("open-task",{id:b.id,mode:!0})}}const y=o.getSummaryId(d.id);o.move(l,a,i);const w=o.getSummaryId(l);y!=w&&(y&&this.resetSummaryDates(y,"move-task"),w&&this.resetSummaryDates(w,"move-task"))}}else{const f=o.byId(i);let m=f,x=!1;for(;m.$level>d.$level;)m=o.byId(m.parent),m.id===l&&(x=!0);if(x)return;const g=o.getSummaryId(d.id);if(o.move(l,a,i),a=="child"){let y=f;for(;y.id!==0&&!y.open;)n.exec("open-task",{id:y.id,mode:!0}),y=o.byId(y.parent)}const p=o.getSummaryId(l);g!=p&&(g&&this.resetSummaryDates(g,"move-task"),p&&this.resetSummaryDates(p,"move-task"))}u?this.setState({tasks:o}):this.setStateAsync({tasks:o}),r.target=i,r.mode=a}),n.on("drag-task",r=>{const{id:o,width:a,left:i,top:l,inProgress:u}=r,d=this.getState(),{tasks:f,_tasks:m,_selected:x,_scales:g,cellWidth:p}=d,y={_tasks:m,_selected:x},w=f.byId(o);typeof a<"u"&&(w.$w=a,Tn(f,w,g,p)),typeof i<"u"&&(w.type==="summary"&&Lr(w,i-w.$x),w.$x=i,Tn(f,w,g,p)),typeof l<"u"&&(w.$y=l+4,w.$reorder=u),typeof a<"u"&&(w.$w=a),typeof i<"u"&&(w.$x=i),typeof l<"u"&&(w.$y=l+4,w.$reorder=u),this.setState(y)}),n.on("update-task",r=>{const{id:o,task:a,eventSource:i}=r;let l=r.diff;const{tasks:u,_scales:d,durationUnit:f}=this.getState(),m=u.byId(o);if(i==="add-task"||i==="copy-task"||i==="move-task"||i==="update-task"||i==="delete-task"){As(m,a,f),u.update(o,a);return}const x=d.lengthUnit,g=Ye(x),p=Xn(x);if(l&&(a.start&&(a.start=g(a.start,l)),a.end&&(a.end=g(a.end,l))),a.start&&a.end){if((!dt(a.start,m.start)||!dt(a.end,m.end))&&m.type==="summary"&&(!a.type||a.type==="summary")&&m.data?.length){if(!l&&(l=p(a.start,m.start),p(a.end,m.end)!==l))return;this.moveSummaryKids(m,w=>g(w,l),"update-task")}}else if(m.type=="summary"&&(a.start&&!a.end||a.end&&!a.start||a.duration))return;As(m,a,f),u.update(o,a),a.type==="summary"&&m.type!=="summary"&&this.resetSummaryDates(o,"update-task");const y=u.getSummaryId(o);y&&this.resetSummaryDates(y,"update-task"),this.setStateAsync({tasks:u}),r.task=u.byId(o)}),n.on("add-task",r=>{const{tasks:o,_scales:a,baselines:i,unscheduledTasks:l,durationUnit:u}=this.getState(),{target:d,mode:f,task:m,show:x}=r;m.unscheduled=l;let g=-1,p,y;if(d?(y=o.byId(d),f=="child"?(p=y,m.parent=p.id):(y.parent!==null&&(p=o.byId(y.parent),m.parent=p.id),g=o.getIndexById(d),f=="after"&&(g+=1))):m.parent&&(p=o.byId(m.parent)),!m.start){if(p?.start)m.start=new Date(p.start.valueOf());else if(y)m.start=new Date(y.start.valueOf());else{const k=o.getBranch(0);let v;if(k?.length){const C=k[k.length-1];if(!C.$skip){const S=new Date(C.start.valueOf());a.start<=S&&(v=S)}}m.start=v||Ye(u)(a.start,1)}m.duration=1,i&&(m.base_start=m.start,m.base_duration=m.duration)}At(m,u);const w=o.add(m,g);if(p)for(;p&&p.id;)n.exec("open-task",{id:p.id,mode:!0}),p=o.byId(p.parent);r.id=w.id;const b=o.getSummaryId(w.id);b&&this.resetSummaryDates(b,"add-task"),this.setStateAsync({tasks:o}),n.exec("select-task",{id:w.id,show:x||!1}),r.id=w.id,r.task=w}),n.on("delete-task",r=>{const{id:o}=r,{tasks:a,links:i,selected:l}=this.getState();r.source=a.byId(o).parent;const u=a.getSummaryId(o),d=[o];a.eachChild(m=>d.push(m.id),o),i.filter(m=>!(d.includes(m.source)||d.includes(m.target)));const f={tasks:a,links:i};l.includes(o)&&(f.selected=l.filter(m=>m!==o)),a.remove(o),u&&this.resetSummaryDates(u,"delete-task"),this.setStateAsync(f)}),n.on("indent-task",({id:r,mode:o})=>{const{tasks:a}=this.getState();if(o){const i=a.getBranch(r)[a.getIndexById(r)-1];i&&n.exec("move-task",{id:r,mode:"child",target:i.id})}else{const i=a.byId(r),l=a.byId(i.parent);l&&l.parent!==null&&n.exec("move-task",{id:r,mode:"after",target:i.parent})}}),n.on("copy-task",r=>{const{id:o,target:a,mode:i,eventSource:l}=r;if(l==="copy-task")return;const{tasks:u,links:d}=this.getState();if(u.contains(o,a)){r.skipProvider=!0;return}const f=u.getSummaryId(o),m=u.getSummaryId(a);let x=u.getIndexById(a);i=="before"&&(x-=1);const g=u.byId(o),p=u.copy(g,u.byId(a).parent,x+1);r.source=r.id,r.id=p[0][1],g.lazy&&(r.lazy=!0),f!=m&&m&&this.resetSummaryDates(m,"copy-task");let y=[];for(let w=1;w<p.length;w++){const[b,k]=p[w];d.forEach(v=>{if(v.source===b){const C={...v};delete C.target,y.push({...C,source:k})}else if(v.target===b){const C={...v};delete C.source,y.push({...C,target:k})}})}y=y.reduce((w,b)=>{const k=w.findIndex(v=>v.id===b.id);return k>-1?w[k]={...w[k],...b}:w.push(b),w},[]);for(let w=1;w<p.length;w++){const[b,k]=p[w],v=u.byId(k);n.exec("copy-task",{source:b,id:k,lazy:!!v.lazy,eventSource:"copy-task",target:v.parent,mode:"child"})}y.forEach(w=>{n.exec("add-link",{link:{source:w.source,target:w.target,type:w.type}})}),this.setStateAsync({tasks:u})}),n.on("open-task",({id:r,mode:o})=>{const{tasks:a}=this.getState(),i=a.byId(r);i.lazy?n.exec("request-data",{id:i.id}):(a.toArray().forEach(l=>l.$y=0),a.update(r,{open:o}),this.setState({tasks:a}))}),n.on("scroll-chart",({left:r,top:o})=>{if(!isNaN(r)){const a=this.calcScaleDate(r);this.setState({scrollLeft:r,_scaleDate:a})}isNaN(o)||this.setState({scrollTop:o})}),n.on("render-data",r=>{this.setState({area:r})}),n.on("provide-data",r=>{const{tasks:o,links:a}=this.getState(),i=o.byId(r.id);i.lazy?(i.lazy=!1,i.open=!0):i.data=[],o.parse(r.data.tasks,r.id),this.setStateAsync({tasks:o,links:new Cs(a.map(l=>l).concat(r.data.links))})}),n.on("zoom-scale",({dir:r,offset:o})=>{const{zoom:a,cellWidth:i,_cellWidth:l,scrollLeft:u}=this.getState(),d=o+u,f=this.calcScaleDate(d);let m=i;r<0&&(m=l||i);const x=m+r*50,g=a.levels[a.level],p=r<0&&i>g.maxCellWidth;if(x<g.minCellWidth||x>g.maxCellWidth||p){if(!this.changeScale(a,r))return}else this.setState({cellWidth:x,_cellWidth:x});const{_scales:y,_start:w,cellWidth:b}=this.getState(),k=Ke(y.minUnit,w),v=y.diff(f,k,"hour");typeof o>"u"&&(o=b);let C=Math.round(v*b)-o;C<0&&(C=0),this.setState({scrollLeft:C,_scaleDate:f,_zoomOffset:o})}),n.on("expand-scale",({minWidth:r})=>{const{_start:o,_scales:a,start:i,end:l,_end:u,cellWidth:d,_scaleDate:f,_zoomOffset:m}=this.getState(),x=Ye(a.minUnit);let g=a.width;if(i&&l){if(g<r&&g){const k=r/g;this.setState({cellWidth:d*k})}return!0}let p=0;for(;g<r;)g+=d,p++;const y=p?l?-p:-1:0,w=i||x(o,y);let b=0;if(f){const k=a.diff(f,w,"hour");b=Math.max(0,Math.round(k*d)-(m||0))}this.setState({_start:w,_end:l||x(u,p),scrollLeft:b})}),n.on("sort-tasks",({key:r,order:o,add:a})=>{const i=this.getState(),{tasks:l}=i;let u=i._sort;const d={key:r,order:o};let f=u?.length||0;f&&a?(u.forEach((m,x)=>{m.key===r&&(f=x)}),u[f]=d):u=[d],l.sort(u),this.setState({_sort:u,tasks:l})}),n.on("hotkey",({key:r,event:o,eventSource:a})=>{switch(r){case"arrowup":case"arrowdown":{const{selected:i,_tasks:l}=this.getState();o.preventDefault();const u=i.length;let d;if(r==="arrowup"?d=u?this.getPrevRow(i[u-1])?.id:l[l.length-1]?.id:d=u?this.getNextRow(i[u-1])?.id:l[0]?.id,d){const f=a==="chart"?"xy":!0;this.in.exec("select-task",{id:d,show:f})}break}case"ctrl+c":{ft(this,"copy-task",null,null);break}case"ctrl+x":{ft(this,"cut-task",null,null);break}case"ctrl+v":{ft(this,"paste-task",null,null);break}case"ctrl+d":case"backspace":{o.preventDefault(),ft(this,"delete-task",null,null);break}}})}init(e){const n=this.getState().area?{}:{scrollLeft:0,scrollTop:0,area:{from:0,start:0,end:0}};if(e.cellWidth&&(e._cellWidth=e.cellWidth),e._sort=null,Dl()&&(e.unscheduledTasks=!1,e.baselines=!1,e.markers=[]),Array.isArray(e.tasks)&&e.tasks.forEach(s=>At(s,e.durationUnit)),this._router.init({_scrollTask:null,selected:[],markers:[],autoScale:!0,durationUnit:"day",...n,...e}),e.zoom){const s=Sl(e.zoom,e.scales,e.cellWidth);this.setState({zoom:s._zoom,cellWidth:s.cellWidth,_cellWidth:s.cellWidth,scales:s.scales})}}setState(e,n){return this._router.setState(e,n)}setStateAsync(e){this._router.setStateAsync(e)}getTask(e){const{tasks:n}=this.getState();return n.byId(e)}serialize(){const{tasks:e}=this.getState();return e.serialize()}changeScale(e,n){const s=e.level+n,r=e.levels[s];if(r){const{cellWidth:o,scales:a,_scales:i}=this.getState(),l=Cl(e,n,s,r,i.lengthUnit,a,o);return l._cellWidth=l.cellWidth,this.setState(l),!0}return!1}isScheduled(e){return this.getState().unscheduledTasks?e.some(n=>!n.unscheduled||n.data&&this.isScheduled(n.data)):!0}resetSummaryDates(e,n){const{tasks:s}=this.getState(),r=s.byId(e),o=r.data;if(o?.length&&this.isScheduled(o)){const a=Qn({...r,start:void 0,end:void 0,duration:void 0});if(!dt(r.start,a.start)||!dt(r.end,a.end)){this.in.exec("update-task",{id:e,task:a,eventSource:n});const i=s.getSummaryId(e);i&&this.resetSummaryDates(i,n)}}}moveSummaryKids(e,n,s){const{tasks:r}=this.getState();e.data.forEach(o=>{const a={...r.byId(o.id),start:n(o.start)};a.type!=="milestone"&&(a.end=n(o.end)),delete a.id,this.in.exec("update-task",{id:o.id,task:a,eventSource:s}),o.data?.length&&this.moveSummaryKids(o,n,s)})}calcScaleDate(e){const{_scales:n,_start:s}=this.getState(),r=n.lengthUnit==="day"?n.lengthUnitWidth/24:n.lengthUnitWidth;return Ye("hour")(Ke(n.minUnit,s),Math.floor(e/r))}getNextRow(e){const n=this.getState()._tasks,s=n.findIndex(r=>r.id==e);return n[s+1]}getPrevRow(e){const n=this.getState()._tasks,s=n.findIndex(r=>r.id==e);return n[s-1]}}function Fl(t,e,n,s){if(typeof document>"u")return"";const r=document.createElement("canvas");{const o=Wl(r,t,e,1,n);Ol(o,s,0,t,0,e)}return r.toDataURL()}function Wl(t,e,n,s,r){t.setAttribute("width",(e*s).toString()),t.setAttribute("height",(n*s).toString());const o=t.getContext("2d");return o.translate(-.5,-.5),o.strokeStyle=r,o}function Ol(t,e,n,s,r,o){t.beginPath(),t.moveTo(s,r),t.lineTo(s,o),e==="full"&&t.lineTo(n,o),t.stroke()}function Zn(t){return t.map(e=>{switch(e.data&&Zn(e.data),e.id){case"add-task:before":case"move-task:up":e.check=(n,s)=>!zl(n,s);break;case"move-task:down":e.check=(n,s)=>!Vl(n,s);break;case"indent-task:add":e.check=(n,s)=>Yl(n,s)!==n.parent;break;case"indent-task:remove":e.check=n=>!Pl(n);break}return e})}function Pl(t){return t.parent===0}function zl(t,e){return e[0]?.id===t.id}function Vl(t,e){return e[e.length-1]?.id===t.id}function Yl(t,e){const n=e.findIndex(s=>s.id===t.id);return e[n-1]?.id??t.parent}const Gl=t=>e=>e.type!==t,In=Zn([{id:"add-task",text:"Add",icon:"wxi-plus",data:[{id:"add-task:child",text:"Child task"},{id:"add-task:before",text:"Task above"},{id:"add-task:after",text:"Task below"}]},{type:"separator"},{id:"convert-task",text:"Convert to",icon:"wxi-swap-horizontal",dataFactory:t=>({id:`convert-task:${t.id}`,text:`${t.label}`,check:Gl(t.id)})},{id:"edit-task",text:"Edit",icon:"wxi-edit",subtext:"Ctrl+E"},{id:"cut-task",text:"Cut",icon:"wxi-content-cut",subtext:"Ctrl+X"},{id:"copy-task",text:"Copy",icon:"wxi-content-copy",subtext:"Ctrl+C"},{id:"paste-task",text:"Paste",icon:"wxi-content-paste",subtext:"Ctrl+V"},{id:"move-task",text:"Move",icon:"wxi-swap-vertical",data:[{id:"move-task:up",text:"Up"},{id:"move-task:down",text:"Down"}]},{type:"separator"},{id:"indent-task:add",text:"Indent",icon:"wxi-indent"},{id:"indent-task:remove",text:"Outdent",icon:"wxi-unindent"},{type:"separator"},{id:"delete-task",icon:"wxi-delete",text:"Delete",subtext:"Ctrl+D / BS"}]),Ln=Zn([{id:"add-task",comp:"button",icon:"wxi-plus",text:"New task",type:"primary"},{id:"edit-task",comp:"icon",icon:"wxi-edit",menuText:"Edit",text:"Ctrl+E"},{id:"delete-task",comp:"icon",icon:"wxi-delete",menuText:"Delete",text:"Ctrl+D, Backspace"},{comp:"separator"},{id:"move-task:up",comp:"icon",icon:"wxi-angle-up",menuText:"Move up"},{id:"move-task:down",comp:"icon",icon:"wxi-angle-down",menuText:"Move down"},{comp:"separator"},{id:"copy-task",comp:"icon",icon:"wxi-content-copy",menuText:"Copy",text:"Ctrl+V"},{id:"cut-task",comp:"icon",icon:"wxi-content-cut",menuText:"Cut",text:"Ctrl+X"},{id:"paste-task",comp:"icon",icon:"wxi-content-paste",menuText:"Paste",text:"Ctrl+V"},{comp:"separator"},{id:"indent-task:add",comp:"icon",icon:"wxi-indent",menuText:"Indent"},{id:"indent-task:remove",comp:"icon",icon:"wxi-unindent",menuText:"Outdent"}]),Br=[{key:"text",comp:"text",label:"Name",config:{placeholder:"Add task name"}},{key:"details",comp:"textarea",label:"Description",config:{placeholder:"Add description"}},{key:"type",comp:"select",label:"Type"},{key:"start",comp:"date",label:"Start date"},{key:"end",comp:"date",label:"End date"},{key:"duration",comp:"counter",label:"Duration",config:{min:1}},{key:"unscheduled",comp:"twostate",label:"",config:{value:!0,text:"Unschedule",textActive:"Schedule"}},{key:"progress",comp:"slider",label:"Progress",config:{min:1,max:100}},{key:"links",comp:"links",label:""}],Kr=[{id:"task",label:"Task"},{id:"summary",label:"Summary task"},{id:"milestone",label:"Milestone"}],Ze=c.createContext(null);new Date().valueOf();function Bl(t,e){if(Object.keys(t).length!==Object.keys(e).length)return!1;for(const n in e){const s=t[n],r=e[n];if(!Wt(s,r))return!1}return!0}function Wt(t,e){if(typeof t=="number"||typeof t=="string"||typeof t=="boolean"||t===null)return t===e;if(typeof t!=typeof e||(t===null||e===null)&&t!==e||t instanceof Date&&e instanceof Date&&t.getTime()!==e.getTime())return!1;if(typeof t=="object")if(Array.isArray(t)&&Array.isArray(e)){if(t.length!==e.length)return!1;for(let n=t.length-1;n>=0;n--)if(!Wt(t[n],e[n]))return!1;return!0}else return Bl(t,e);return t===e}function Hn(t){if(typeof t!="object"||t===null)return t;if(t instanceof Date)return new Date(t);if(t instanceof Array)return t.map(Hn);const e={};for(const n in t)e[n]=Hn(t[n]);return e}var qr=2,Kl=class{constructor(e){e&&(this._writable=e.writable,this._async=e.async),this._values={},this._state={}}setState(e,n=0){const s={};return this._wrapProperties(e,this._state,this._values,"",s,n),s}getState(){return this._values}getReactive(){return this._state}_wrapProperties(e,n,s,r,o,a){for(const i in e){const l=n[i],u=s[i],d=e[i];if(l&&(u===d&&typeof d!="object"||d instanceof Date&&u instanceof Date&&u.getTime()===d.getTime()))continue;const f=r+(r?".":"")+i;l?(l.__parse(d,f,o,a)&&(s[i]=d),a&qr?o[f]=l.__trigger:l.__trigger()):(d&&d.__reactive?n[i]=this._wrapNested(d,d,f,o):n[i]=this._wrapWritable(d),s[i]=d),o[f]=o[f]||null}}_wrapNested(e,n,s,r){const o=this._wrapWritable(e);return this._wrapProperties(e,o,n,s,r,0),o.__parse=(a,i,l,u)=>(this._wrapProperties(a,o,n,i,l,u),!1),o}_wrapWritable(e){const n=[],s=function(){for(let r=0;r<n.length;r++)n[r](e)};return{subscribe:r=>(n.push(r),this._async?setTimeout(r,1,e):r(e),()=>{const o=n.indexOf(r);o>=0&&n.splice(o,1)}),__trigger:()=>{n.length&&(this._async?setTimeout(s,1):s())},__parse:function(r){return e=r,!0}}}},ql=class{constructor(t,e,n,s){typeof t=="function"?this._setter=t:this._setter=t.setState.bind(t),this._routes=e,this._parsers=n,this._prev={},this._triggers=new Map,this._sources=new Map,this._routes.forEach(r=>{r.in.forEach(o=>{const a=this._triggers.get(o)||[];a.push(r),this._triggers.set(o,a)}),r.out.forEach(o=>{const a=this._sources.get(o)||{};r.in.forEach(i=>a[i]=!0),this._sources.set(o,a)})}),this._routes.forEach(r=>{r.length=Math.max(...r.in.map(o=>Ur(o,this._sources,1)))}),this._bus=s}init(t){const e={};for(const n in t)if(this._prev[n]!==t[n]){const s=this._parsers[n];e[n]=s?s(t[n]):t[n]}this._prev=this._prev?{...this._prev,...t}:{...t},this.setState(e),this._bus&&this._bus.exec("init-state",e)}setStateAsync(t){const e=this._setter(t,qr);return this._async?Object.assign(this._async.signals,e):this._async={signals:e,timer:setTimeout(this._applyState.bind(this),1)},e}_applyState(){const t=this._async;if(t){this._async=null,this._triggerUpdates(t.signals,[]);for(const e in t.signals){const n=t.signals[e];n&&n()}}}setState(t,e=[]){const n=this._setter(t);return this._triggerUpdates(n,e),n}_triggerUpdates(t,e){const n=Object.keys(t),s=!e.length;e=e||[];for(let r=0;r<n.length;r++){const o=n[r],a=this._triggers.get(o);a&&a.forEach(i=>{e.indexOf(i)==-1&&e.push(i)})}s&&this._execNext(e)}_execNext(t){for(;t.length;){t.sort((n,s)=>n.length<s.length?1:-1);const e=t[t.length-1];t.splice(t.length-1),e.exec(t)}}};function Ur(t,e,n){const s=e.get(t);if(!s)return n;const r=Object.keys(s).map(o=>Ur(o,e,n+1));return Math.max(...r)}var Ul=class{constructor(){this._nextHandler=null,this._handlers={},this._tag=new WeakMap,this.exec=this.exec.bind(this)}on(e,n,s){let r=this._handlers[e];r?s&&s.intercept?r.unshift(n):r.push(n):r=this._handlers[e]=[n],s&&s.tag&&this._tag.set(n,s.tag)}intercept(e,n,s){this.on(e,n,{...s,intercept:!0})}detach(e){for(const n in this._handlers){const s=this._handlers[n];for(let r=s.length-1;r>=0;r--)this._tag.get(s[r])===e&&s.splice(r,1)}}async exec(e,n){const s=this._handlers[e];if(s)for(let r=0;r<s.length;r++){const o=s[r](n);if(o===!1||o&&o.then&&await o===!1)return}return this._nextHandler&&await this._nextHandler.exec(e,n),n}setNext(e){return this._nextHandler=e}};function Ql(t){return e=>e[t]}function Xl(t){return(e,n)=>e[t]=n}function at(t,e){return(e.getter||Ql(e.id))(t)}function Hs(t,e,n){return(e.setter||Xl(e.id))(t,n)}function Fs(t,e){const n=document.createElement("a");n.href=URL.createObjectURL(t),n.download=e,document.body.appendChild(n),n.click(),document.body.removeChild(n)}function vt(t,e){let n=at(t,e)??"";return e.template&&(n=e.template(n,t,e)),e.optionsMap&&(Array.isArray(n)?n=n.map(s=>e.optionsMap.get(s)):n=e.optionsMap.get(n)),typeof n>"u"?"":n+""}function Jl(t,e){const n=/\n|"|;|,/;let s="";const r=e.rows||`
-`,o=e.cols||"	",a=t._columns,i=t.flatData;e.header!==!1&&a[0].header&&(s=Ws("header",a,s,o,r));for(let l=0;l<i.length;l++){const u=[];for(let d=0;d<a.length;d++){let f=vt(i[l],a[d]);n.test(f)&&(f='"'+f.replace(/"/g,'""')+'"'),u.push(f)}s+=(s?r:"")+u.join(o)}return e.footer!==!1&&a[0].footer&&(s=Ws("footer",a,s,o,r)),s}function Ws(t,e,n,s,r){const o=/\n|"|;|,/;for(let a=0;a<e[0][t].length;a++){const i=[];for(let l=0;l<e.length;l++){let u=(e[l][t][a].text||"")+"";o.test(u)&&(u='"'+u.replace(/"/g,'""')+'"'),i.push(u)}n+=(n?r:"")+i.join(s)}return n}function Zl(t,e,n){const s=[],r=[],o=[];let a=[];const i=t._columns,l=t.flatData,u=t._sizes;for(const f of i)o.push({width:f.flexgrow?u.columnWidth:f.width});let d=0;e.header!==!1&&i[0].header&&(Os("header",i,s,r,d,e,n),a=a.concat(u.headerRowHeights.map(f=>({height:f}))),d+=i[0].header.length);for(let f=0;f<l.length;f++){const m=[];for(let x=0;x<i.length;x++){const g=l[f],p=i[x],y=at(g,p)??"";let w=vt(g,p),b;e.cellStyle&&(b=e.cellStyle(y,g,p)),e.cellTemplate&&(w=e.cellTemplate(y,g,p)??w);const k=Qr(w,2,b,n);m.push(k)}s.push(m),a.push({height:u.rowHeight})}return d+=l.length,e.footer!==!1&&i[0].footer&&(Os("footer",i,s,r,d,e,n),a=a.concat(u.footerRowHeights.map(f=>({height:f})))),{cells:s,merged:r,rowSizes:a,colSizes:o,styles:n}}function Os(t,e,n,s,r,o,a){for(let i=0;i<e[0][t].length;i++){const l=[];for(let u=0;u<e.length;u++){const d=e[u][t][i],f=d.colspan?d.colspan-1:0,m=d.rowspan?d.rowspan-1:0;(f||m)&&s.push({from:{row:i+r,column:u},to:{row:i+r+m,column:u+f}});let x=d.text??"",g;o.headerCellStyle&&(g=o.headerCellStyle(x,d,e[u],t)),o.headerCellTemplate&&(x=o.headerCellTemplate(x,d,e[u],t)??x);let p;t=="header"?i==e[0][t].length-1?p=1:p=0:i?p=4:p=3;const y=Qr(x,p,g,a);l.push(y)}n.push(l)}}function Qr(t,e,n,s){let r=e;if(t&&t instanceof Date&&(t=tc(t),n=n||{},n.format=n.format||"dd/mm/yyyy"),n){n={...s[e],...n};const o=s.findIndex(a=>Wt(a,n));o<0?(s.push(n),r=s.length-1):r=o}return{v:t+"",s:r}}function ec(t){const e={material:"#000000",willow:"#000000","willow-dark":"#ffffff"},n={material:"none",willow:"none","willow-dark":"#2a2b2d"},s={material:"#fafafb",willow:"#f2f3f7","willow-dark":"#20262b"},r={material:"0.5px solid #dfdfdf",willow:"0.5px solid #e6e6e6","willow-dark":"0.5px solid #384047"},o={material:"#dfdfdf",willow:"#e6e6e6","willow-dark":"#384047"},a=e[t],i="0.5px solid "+o[t],l={verticalAlign:"center",align:"left"},u={fontWeight:"bold",color:a,background:s[t],...l,borderBottom:i,borderRight:i};return{cell:{color:a,background:n[t],borderBottom:r[t],borderRight:r[t],...l},header:{...u},footer:{...u}}}function tc(t){return t?25569+(t.getTime()-t.getTimezoneOffset()*6e4)/(86400*1e3):null}const nc="portrait",sc=100,rc="a4",oc={a3:{width:11.7,height:16.5},a4:{width:8.27,height:11.7},letter:{width:8.5,height:11}};function ac(t,e){const n=[];let s=[],r=0;const o=t.filter(i=>!i.hidden),a=ic(e);return o.forEach((i,l)=>{r+i.width<=a?(r+=i.width,s.push(i)):(s.length&&n.push(s),s=[i],r=i.width),l===o.length-1&&s.length&&n.push(s)}),n}function Ps(t,e,n){const s=[];return t.forEach((r,o)=>{const a=r[e];for(let i=0;i<n.length;i++){s[i]||(s[i]=[]);const l={...a[i]};if(s[i][o]!==null){if(!o&&!l.rowspan&&!l.colspan){let u=1,d=t[o+u][e][i],f=l.width;for(;!d.rowspan&&!d.colspan;)u++,d=t[o+u][e][i],f+=d.width;l.colspan=u,l.width=f,l.height=n[i]}if(s[i].push(l),!l.collapsed&&l.colspan>1){let u=l.colspan-1;if(l.colspan+o>t.length){const d=l.colspan-(l.colspan+o-t.length);l.colspan=d,l.width=t.slice(o,o+u+1).reduce((f,m)=>f+m.width,0),d>1&&(u=d-1)}for(let d=0;d<u;d++)s[i].push(null)}if(l.rowspan>1){const u=l.rowspan;for(let d=1;d<u;d++)s[i+d]||(s[i+d]=[]),s[i+d].push(null)}}}if(r.collapsed)for(let i=0;i<s.length;i++){const l=s[i],u=l[o];if(u&&u.collapsed){if(l[o]=null,!i)break}else{const d=u||l.findLast(f=>f?.colspan>=1);d&&(d.colspan=d.colspan-1,d.width=d.width-r.width)}}}),s.map(r=>r.filter(o=>o&&o.colspan!==0))}function ic(t){const{mode:e,ppi:n,paper:s}=t,{width:r,height:o}=oc[s];return lc(e==="portrait"?r:o,n)}function lc(t,e){return t*e}function cc(t={}){const{mode:e,ppi:n,paper:s}=t;return{mode:e||nc,ppi:n||sc,paper:s||rc}}function Xr(t,e){return t.flexgrow?`min-width:${e}px;width:auto`:`width:${t.width}px; max-width:${t.width}px; height:${t.height}px`}function uc(t,e,n){let s=t[n.id];if(n.filter.type==="richselect"&&s){const r=n.filter.config?.options||e.find(({id:o})=>o==n.id).options;r&&(s=r.find(({id:o})=>o==s).label)}return s??""}const zs=["resize-column","hide-column","update-cell"],dc=["delete-row","update-row","update-cell"],fc=["move-item"],hc=["resize-column","move-item"];class mc{undo=[];redo=[];progress={};in;getState;setState;_previousValues={};constructor(e,n,s){this.in=e,this.getState=n,this.setState=s,this.setHandlers(),this.resetStateHistory()}getHandlers(){return{"add-row":{handler:e=>({action:"delete-row",data:{id:e.id},source:{action:"add-row",data:e}})},"delete-row":{handler:e=>{const{id:n}=e,{data:s}=this.getPrev(),r=s.findIndex(o=>o.id==n);return{action:"add-row",data:{id:n,row:s[r],before:r<s.length-1?s[r+1].id:void 0},source:{action:"delete-row",data:e}}}},"update-cell":{handler:e=>{const{id:n,column:s}=e,r=this.getRow(n),o=this.getColumn(s),a=at(r,o);return Wt(a,e.value)?null:{action:"update-cell",data:{id:n,column:s,value:a},source:{action:"update-cell",data:e}}}},"update-row":{handler:e=>{const{id:n}=e,s=this.getRow(n);return{action:"update-row",data:{id:n,row:s},source:{action:"update-row",data:e}}}},"resize-column":{handler:e=>{const{id:n,width:s}=e,r=this.getColumn(n),{_sizes:o}=this.getState();return{action:"resize-column",data:{id:n,width:r.width??o.columnWidth},source:{action:"resize-column",data:{id:n,width:s}}}}},"hide-column":{handler:e=>{const{id:n}=e,s=this.getColumn(n);return{action:"hide-column",data:{id:n,mode:s.hidden},source:{action:"hide-column",data:e}}}},"collapse-column":{handler:e=>{const{id:n,row:s,mode:r}=e;return{action:"collapse-column",data:{id:n,row:s,mode:typeof r=="boolean"?!r:r},source:{action:"collapse-column",data:e}}}},"move-item":{handler:e=>{const{id:n,target:s,mode:r}=e,{flatData:o}=this.getPrev(),a=o.findIndex(i=>i.id==n);return{action:"move-item",data:{id:n,target:o[a+(a?-1:1)].id,mode:a?"after":"before"},source:{action:"move-item",data:{id:n,target:s,mode:r}}}}},"open-row":{handler:e=>{const{id:n,nested:s}=e;return{action:"close-row",data:{id:n,nested:s},source:{action:"open-row",data:e}}}},"close-row":{handler:e=>{const{id:n,nested:s}=e;return{action:"open-row",data:{id:n,nested:s},source:{action:"close-row",data:e}}}}}}resetHistory(){this.undo=[],this.redo=[],this.progress={},this.resetStateHistory()}getPrev(){return this._previousValues}setHandlers(){const e=this.getHandlers();for(const n in e)this.in.intercept(n,s=>{if(!(s.eventSource==="undo"||s.eventSource==="redo"||s.skipUndo)){if(hc.includes(n)){(s.inProgress&&!this.progress[n]||typeof s.inProgress!="boolean")&&(fc.includes(n)&&this.setPrev("flatData"),zs.includes(n)&&this.setPrev("columns")),this.progress[n]=s.inProgress;return}dc.includes(n)&&this.setPrev("data"),zs.includes(n)&&this.setPrev("columns")}}),this.in.on(n,s=>{if(s.eventSource==="undo"||s.eventSource==="redo"||s.skipUndo||s.inProgress)return;const r=e[n].handler(s);r&&this.addToHistory(r)})}setPrev(e){this._previousValues[e]=Hn(this.getState()[e])}addToHistory(e){this.undo.push(e),this.redo=[],this.setStateHistory()}handleUndo(){if(!this.undo.length)return;const e=this.undo.pop();this.redo.push({...e.source,source:e}),this.in.exec(e.action,{...e.data,eventSource:"undo"}),this.setStateHistory()}handleRedo(){if(!this.redo.length)return;const e=this.redo.pop();this.undo.push({...e.source,source:e}),this.in.exec(e.action,{...e.data,eventSource:"redo"}),this.setStateHistory()}resetStateHistory(){this.setState({history:{undo:0,redo:0}})}setStateHistory(){this.setState({history:{undo:this.undo.length,redo:this.redo.length}})}getRow(e){const{data:n}=this.getPrev();return this.getState().tree?this.getTreeRow(n,e):n.find(s=>s.id==e)}getTreeRow(e,n){for(let s=0;s<e.length;s++){if(e[s].id==n)return e[s];if(e[s].data){const r=this.getTreeRow(e[s].data,n);if(r)return r}}return null}getColumn(e){const{columns:n}=this.getPrev();return n.find(s=>s.id==e)}}function es(){let t=!0;return t=!1,t}function Jr(t,e){return typeof t>"u"||t===null?-1:typeof e>"u"||e===null?1:t===e?0:t>e?1:-1}function xc(t,e){return-Jr(t,e)}function pc(t,e){const n=t==="asc"?Jr:xc;return function(s,r){return n(at(s,e),at(r,e))}}function gc(t,e){if(!t||!t.length)return;const n=t.map(s=>pc(s.order,e.find(r=>r.id==s.key)));return t.length===1?n[0]:function(s,r){for(let o=0;o<n.length;o++){const a=n[o](s,r);if(a!==0)return a}return 0}}const Ut=28,wc=20;function yc(){if(typeof document>"u")return"willow";const t=document.querySelector('[class^="wx"][class$="theme"]');return t?t.className.substring(3,t.className.length-6):"willow"}function sn(t,e,n,s,r){const o=document.createElement("div"),a=document.createElement("div"),i=document.body;r=r?`${r}px`:"auto";let l,u;a.className=e,o.classList.add(`wx-${n}-theme`),o.style.cssText=`height:auto;position:absolute;top:0px;left:100px;overflow:hidden;width=${r};white-space:nowrap;`,o.appendChild(a),i.appendChild(o),typeof t!="object"&&(t=[t]);for(let d=0;d<t.length;d++){a.innerText=t[d]+"";const f=o.getBoundingClientRect(),m=Math.ceil(f.width)+(s&&s.length?s[d]:0),x=Math.ceil(f.height);l=Math.max(l||0,m),u=Math.max(u||0,x)}return o.remove(),{width:l,height:u}}function Vs(t,e,n,s,r){const o=[];for(let a=0;a<t.length;a++){const i=t[a][e],l=i.length;for(let u=0;u<l;u++){const{text:d,vertical:f,collapsed:m,rowspan:x,css:g}=i[u];if(!d){o[u]=Math.max(o[u]||0,s);continue}let p=0;if(f&&!m){let y=`wx-measure-cell-${e}`;if(y+=g?` ${g}`:"",p=sn(d,y,r).width,(x>1||!i[u+1])&&n>u+1){const w=x||n-u,b=o.slice(u,u+w).reduce((k,v)=>k+v,0);if(b<p){const k=Math.ceil((p-b)/w);for(let v=u;v<u+w;v++)o[v]=(o[v]||s)+k}continue}}o[u]=Math.max(o[u]||s,p)}}return o}function bc(t,e,n){const s=[],r=[];let o="wx-measure-cell-body";o+=t.css?` ${t.css}`:"";for(let a=0;a<e.length;a++){const i=e[a],l=vt(i,t);l&&(s.push(l),t.treetoggle?r.push(e[a].$level*Ut+(e[a].$count?Ut:0)+(t.draggable?Ut:0)):t.draggable&&r.push(Ut))}return sn(s,o,n,r).width}function vc(t,e){const n="wx-measure-cell-header",s=t.sort?wc:0;let r=t.header;if(typeof r=="string")return sn(r,n,e).width+s;let o;Array.isArray(r)||(r=[r]);for(let a=0;a<r.length;a++){const i=r[a],l=typeof i=="string"?i:i.text,u=n+(typeof i=="string"?"":` ${i.css}`);let d=sn(l,u,e).width;a===r.length-1&&(d+=s),o=Math.max(o||0,d)}return o}const kc={text:(t,e)=>t?t.toLowerCase().indexOf(e.toLowerCase())!==-1:!e,richselect:(t,e)=>typeof e!="number"&&!e?!0:t==e};function Sc(t){return kc[t]}class Cc extends Kl{in;_router;_branches;_xlsxWorker;_historyManager;constructor(e){super({writable:e,async:!1});const n={rowHeight:37,columnWidth:160,headerHeight:36,footerHeight:36};this._router=new ql(super.setState.bind(this),[{in:["columns","sizes","_skin"],out:["_columns","_sizes"],exec:r=>{const{columns:o,sizes:a,_skin:i}=this.getState(),l=this.copyColumns(o),u=l.reduce((m,x)=>Math.max(x.header.length,m),0),d=l.reduce((m,x)=>Math.max(x.footer.length,m),0);l.forEach(this.setCollapsibleColumns);const f=this.normalizeSizes(l,a,u,d,i);l.forEach((m,x)=>{this.normalizeColumns(l,x,"header",u,f),this.normalizeColumns(l,x,"footer",d,f)}),this.setState({_columns:l,_sizes:f},r)}},{in:["data","tree","_filterIds"],out:["flatData"],exec:r=>{const{data:o,tree:a,_filterIds:i}=this.getState(),l=a?this.flattenRows(o,[],i):o.filter(u=>!i||i.includes(u.id));this.setState({flatData:l},r)}}],{sizes:r=>({...n,...r})});const s=this.in=new Ul;s.on("close-editor",({ignore:r})=>{const{editor:o}=this.getState();o&&(r||s.exec("update-cell",o),this.setState({editor:null}))}),s.on("open-editor",({id:r,column:o})=>{let a=this.getState().editor;a&&s.exec("close-editor",{});const i=this.getRow(r),l=o?this.getColumn(o):this.getNextEditor(i);if(l?.editor){let u=l.editor;if(typeof u=="function"&&(u=u(i,l)),!u)return;a={column:l.id,id:r,value:at(i,l)??"",renderedValue:vt(i,l)},typeof u=="object"&&u.config&&(a.config=u.config,u.config.options&&(a.options=u.config.options)),l.options&&!a.options&&(a.options=l.options),this.setState({editor:a})}}),s.on("editor",({value:r})=>{const o=this.getState().editor;o&&(o.value=r,this.setState({editor:o}))}),s.on("add-row",r=>{const o=this.getState();let{data:a}=o;const{select:i,_filterIds:l}=o,{row:u,before:d,after:f,select:m}=r;if(r.id=u.id=r.id||u.id||bn(),d||f){const g=d||f,p=a.findIndex(y=>y.id===g);a.splice(p+(f?1:0),0,r.row),a=[...a]}else a=[...a,r.row];const x={data:a};l&&(x._filterIds=[...l,r.id]),this.setState(x),!(typeof m=="boolean"&&!m)&&(m||i)&&s.exec("select-row",{id:u.id,show:!0})}),s.on("delete-row",r=>{const{data:o,selectedRows:a,focusCell:i}=this.getState(),{id:l}=r,u={data:o.filter(d=>d.id!==l)};this.isSelected(l)&&(u.selectedRows=a.filter(d=>d!==l)),this.setState(u),i?.row===l&&this.in.exec("focus-cell",{eventSource:"delete-row"})}),s.on("update-cell",r=>{const o=this.getState();let{data:a}=o;a=[...a];const{tree:i}=o,{id:l,column:u,value:d}=r,f=this.getColumn(u);if(i){const m={...this._branches[l]};Hs(m,f,d);const x=this.updateTreeRow(m);m.$parent===0&&(a=x)}else{const m=a.findIndex(g=>g.id==l),x={...a[m]};Hs(x,f,d),a[m]=x}this.setState({data:a})}),s.on("update-row",r=>{let{data:o}=this.getState();const{id:a,row:i}=r,l=o.findIndex(u=>u.id==a);o=[...o],o[l]={...o[l],...i},this.setState({data:o})}),s.on("select-row",({id:r,toggle:o,range:a,mode:i,show:l,column:u})=>{const d=this.getState(),{focusCell:f}=d;let{selectedRows:m}=d;if(m.length||(a=o=!1),a){const{data:x}=this.getState();let g=x.findIndex(y=>y.id==m[m.length-1]),p=x.findIndex(y=>y.id==r);g>p&&([g,p]=[p,g]),x.slice(g,p+1).forEach(y=>{m.indexOf(y.id)===-1&&m.push(y.id)})}else if(o&&this.isSelected(r)){if(i===!0)return;m=m.filter(x=>x!==r)}else if(o){if(i===!1)return;m.push(r)}else m=[r];this.setState({selectedRows:m}),f?.row!==r&&this.in.exec("focus-cell",{eventSource:"select-row"}),l&&this.in.exec("scroll",{row:r,column:u})}),this.in.on("focus-cell",r=>{const{row:o,column:a,eventSource:i}=r,{_columns:l,split:u}=this.getState();o&&a?(this.setState({focusCell:{row:o,column:a}}),i!=="click"&&((!u.left||l.findIndex(d=>d.id==r.column)>=u.left)&&(!u.right||l.findIndex(d=>d.id==r.column)<l.length-u.right)?this.in.exec("scroll",{row:o,column:a}):this.in.exec("scroll",{row:o}))):this.setState({focusCell:null})}),s.on("resize-column",r=>{const{id:o,auto:a,maxRows:i,inProgress:l}=r;if(l===!1)return;let u=r.width||0;const d=[...this.getState().columns],f=d.find(m=>m.id==o);if(a){if(a=="data"||a===!0){const{flatData:m,_skin:x}=this.getState();let g=m.length;i&&(g=Math.min(i,g));const p=m.slice(0,g);u=bc(f,p,x)}if(a=="header"||a===!0){const{_skin:m}=this.getState();u=Math.max(vc(f,m),u)}}f.width=Math.max(17,u),delete f.flexgrow,this.setState({columns:d})}),s.on("hide-column",r=>{const{id:o,mode:a}=r,i=[...this.getState().columns],l=i.find(d=>d.id==o),u=i.reduce((d,f)=>d+(f.hidden?0:1),0);!a||u>1?(l.hidden=!l.hidden,this.setState({columns:i})):r.skipUndo=!0}),s.on("sort-rows",r=>{const{key:o,add:a}=r;let{order:i="asc"}=r;const l=this.getState();let u=l.sortMarks;const{columns:d,data:f,tree:m}=l,x=Object.keys(u),g=x.length;u[o]&&(i=u[o].order==="asc"?"desc":"asc"),!a||!g||g===1&&u[o]?u={[o]:{order:i}}:(g===1&&(u[x[0]]={...u[x[0]],index:0}),u={...u,[o]:{order:i,index:u[o]?.index??g}});const p=Object.keys(u).sort((w,b)=>u[w].index-u[b].index).map(w=>({key:w,order:u[w].order}));this.setState({sortMarks:u});const y=gc(p,d);if(y){const w=[...f];m?this.sortTree(w,y):w.sort(y),this.setState({data:w})}}),s.on("filter-rows",r=>{const{value:o,key:a,filter:i}=r;if(!Object.keys(r).length){this.setState({filterValues:{},_filterIds:null});return}const l=this.getState(),{data:u,tree:d}=l;let f=l.filterValues;const m={};a&&(f={...f,[a]:o},m.filterValues=f);const x=i??this.createFilter(f);let g=[];d?g=this.filterTree(u,x,g):u.forEach(p=>{x(p)&&g.push(p.id)}),m._filterIds=g,this.setState(m)}),s.on("collapse-column",r=>{const{id:o,row:a,mode:i}=r,l=[...this.getState().columns],u=this.getColumn(o).header,d=Array.isArray(u)?u[a]:u;typeof d=="object"&&(d.collapsed=i??!d.collapsed,this.setState({columns:l}))}),s.on("move-item",r=>{const{id:o,target:a,mode:i="after",inProgress:l}=r,{data:u,flatData:d,tree:f}=this.getState(),m=d.findIndex(p=>p.id==o),x=d.findIndex(p=>p.id==a);if(m===-1||x===-1||l===!1)return;let g;f?g=this.moveItem(o,a,u,i):g=this.moveItem(o,a,u,i),this.setState({data:f?this.normalizeTreeRows(g):g})}),s.on("open-row",r=>{const{id:o,nested:a}=r;this.toggleBranch(o,!0,a)}),s.on("close-row",r=>{const{id:o,nested:a}=r;this.toggleBranch(o,!1,a)}),s.on("export",r=>new Promise((o,a)=>{const i=r.options||{},l=`${i.fileName||"data"}.${i.format}`;if(i.format=="csv"){const u=Jl(this.getState(),i);i.download!==!1?Fs(new Blob(["\uFEFF"+u],{type:"text/csv"}),l):r.result=u,o(!0)}else if(i.format=="xlsx"){let u=i.styles;!u&&u!==!1&&(u=ec(this.getState()._skin));const d=u,f=d?[{...d.header},{...d.lastHeaderCell||d.header},{...d.cell},{...d.firstFooterCell||d.footer},{...d.footer}]:Array(5).fill({}),{cells:m,merged:x,rowSizes:g,colSizes:p,styles:y}=Zl(this.getState(),i,f),w=i.cdn||"https://cdn.dhtmlx.com/libs/json2excel/1.3.2/worker.js";this.getXlsxWorker(w).then(b=>{b.onmessage=k=>{if(k.data.type=="ready"){const v=k.data.blob;i.download!==!1?Fs(v,l):r.result=v,o(!0)}},b.postMessage({type:"convert",data:{data:[{name:i.sheetName||"data",cells:m,cols:p,rows:g,merged:x}],styles:y}})})}else a()})),s.on("hotkey",({key:r,event:o,isInput:a})=>{switch(r){case"arrowup":{const{flatData:i,focusCell:l,select:u}=this.getState();if(o.preventDefault(),a)return;const d=l?l.column:this._getFirstVisibleColumn()?.id,f=l?this.getPrevRow(l.row)?.id:i[i.length-1]?.id;d&&f&&(this.in.exec("focus-cell",{row:f,column:d,eventSource:"key"}),u&&this.in.exec("select-row",{id:f}));break}case"arrowdown":{const{flatData:i,focusCell:l,select:u}=this.getState();if(o.preventDefault(),a)return;const d=l?l.column:this._getFirstVisibleColumn()?.id,f=l?this.getNextRow(l.row)?.id:i[0]?.id;d&&f&&(this.in.exec("focus-cell",{row:f,column:d,eventSource:"key"}),u&&this.in.exec("select-row",{id:f}));break}case"arrowright":{const{focusCell:i}=this.getState();if(a)return;if(o.preventDefault(),i){const l=this.getNextColumn(i.column,!0)?.id;l&&this.in.exec("focus-cell",{row:i.row,column:l,eventSource:"key"})}break}case"arrowleft":{const{focusCell:i}=this.getState();if(a)return;if(o.preventDefault(),i){const l=this.getPrevColumn(i.column,!0)?.id;l&&this.in.exec("focus-cell",{row:i.row,column:l,eventSource:"key"})}break}case"tab":{const{editor:i,focusCell:l,select:u}=this.getState();if(i){o.preventDefault();const d=i.column;let f=i.id,m=this.getNextEditor(this.getRow(f),this.getColumn(d));if(!m){const x=this.getNextRow(f);x&&(f=x.id,m=this.getNextEditor(x))}m&&(this.in.exec("open-editor",{id:f,column:m.id}),this.in.exec("focus-cell",{row:f,column:m.id,eventSource:"key"}),u&&!this.isSelected(f)&&this.in.exec("select-row",{id:f}))}else l&&this.in.exec("focus-cell",{eventSource:"key"});break}case"shift+tab":{const{editor:i,focusCell:l,select:u}=this.getState();if(i){o.preventDefault();const d=i.column;let f=i.id,m=this.getPrevEditor(this.getRow(f),this.getColumn(d));if(!m){const x=this.getPrevRow(f);x&&(f=x.id,m=this.getPrevEditor(x))}m&&(this.in.exec("open-editor",{id:f,column:m.id}),this.in.exec("focus-cell",{row:f,column:m.id,eventSource:"key"}),u&&!this.isSelected(f)&&this.in.exec("select-row",{id:f}))}else l&&this.in.exec("focus-cell",{eventSource:"key"});break}case"escape":{const{editor:i}=this.getState();i&&(this.in.exec("close-editor",{ignore:!0}),this.in.exec("focus-cell",{row:i.id,column:i.column,eventSource:"key"}));break}case"f2":{const{editor:i,focusCell:l}=this.getState();!i&&l&&this.in.exec("open-editor",{id:l.row,column:l.column});break}case"enter":{const{focusCell:i,tree:l}=this.getState();if(!a&&l&&i&&this.getColumn(i.column).treetoggle){const u=this.getRow(i.row);if(!u.data)return;this.in.exec(u.open?"close-row":"open-row",{id:i.row,nested:!0})}break}case"home":{const{editor:i,focusCell:l}=this.getState();if(!i&&l){o.preventDefault();const u=this._getFirstVisibleColumn()?.id;this.in.exec("focus-cell",{row:l.row,column:u,eventSource:"key"})}break}case"ctrl+home":{const{editor:i,focusCell:l,flatData:u,select:d}=this.getState();if(!i&&l){o.preventDefault();const f=u[0]?.id,m=this._getFirstVisibleColumn()?.id;f&&m&&(this.in.exec("focus-cell",{row:f,column:m,eventSource:"key"}),d&&!this.isSelected(f)&&this.in.exec("select-row",{id:f}))}break}case"end":{const{editor:i,focusCell:l}=this.getState();if(!i&&l){o.preventDefault();const u=this._getLastVisibleColumn()?.id,d=l.row;this.in.exec("focus-cell",{row:d,column:u,eventSource:"key"})}break}case"ctrl+end":{const{editor:i,focusCell:l,flatData:u,select:d}=this.getState();if(!i&&l){o.preventDefault();const f=u.at(-1).id,m=this._getLastVisibleColumn()?.id;f&&m&&(this.in.exec("focus-cell",{row:f,column:m,eventSource:"key"}),d&&!this.isSelected(f)&&this.in.exec("select-row",{id:f}))}break}case"ctrl+z":{this.in.exec("undo",{});break}case"ctrl+y":{this.in.exec("redo",{});break}}}),s.on("scroll",r=>{const{_columns:o,split:a,_sizes:i,flatData:l,dynamic:u}=this.getState();let d=-1,f=-1,m=0;if(r.column){d=0;const x=o.findIndex(g=>g.id==r.column);m=o[x].width;for(let g=a.left??0;g<x;g++){const p=o[g];p.hidden||(d+=p.width)}}if(r.row&&!u){const x=l.findIndex(g=>g.id===r.row);x>=0&&(f=i.rowHeight*x)}this.setState({scroll:{top:f,left:d,width:m,height:i.rowHeight}})}),s.on("print",r=>{const o=cc(r);this.setState({_print:o}),this.setStateAsync({_print:null})}),s.on("undo",()=>{this._historyManager?.handleUndo()}),s.on("redo",()=>{this._historyManager?.handleRedo()}),this.initOnce()}getXlsxWorker(e){if(!this._xlsxWorker){const n=window.URL.createObjectURL(new Blob([`importScripts('${e}');`],{type:"text/javascript"}));this._xlsxWorker=new Promise(s=>{const r=new Worker(n);r.addEventListener("message",o=>{o.data.type==="init"&&s(r)})})}return this._xlsxWorker}initOnce(){const e={sortMarks:{},_filterIds:null,data:[],filterValues:{},scroll:null,editor:null,focusCell:null,_print:null,history:{undo:0,redo:0}};this._router.init(e)}init(e){e.hasOwnProperty("_skin")&&!e._skin&&(e._skin=yc()),e.columns&&e.columns.forEach(n=>{n.options&&(n.optionsMap=new Map(n.options.map(s=>[s.id,s.label])))}),Wt(this.getState().data,e.data)||(e.tree?(this._branches={0:{data:e.data}},e.data=this.normalizeTreeRows(e.data)):e.data=this.normalizeRows(e.data),this.setState({_filterIds:null,filterValues:{},sortMarks:{}}),this._historyManager&&this._historyManager.resetHistory()),es()&&(e.tree&&(e.undo=!1),e.split?.right&&(e.split.right=0)),e.undo&&!this._historyManager&&(this._historyManager=new mc(this.in,this.getState.bind(this),this.setState.bind(this))),this._router.init({...e})}setState(e,n){return this._router.setState(e,n)}setStateAsync(e){this._router.setStateAsync(e)}getRow(e){const{tree:n}=this.getState();return n?this._branches[e]:this.getState().data.find(s=>s.id==e)}getRowIndex(e,n){return n||(n=this.getState().flatData),n.findIndex(s=>s.id==e)}getNextRow(e){const n=this.getState().flatData,s=this.getRowIndex(e,n);return n[s+1]}getPrevRow(e){const n=this.getState().flatData,s=this.getRowIndex(e,n);return n[s-1]}getColumn(e){return this.getState().columns.find(n=>n.id==e)}getNextColumn(e,n){const s=this.getState()._columns,r=s.findIndex(o=>o.id==e);return n?this._getFirstVisibleColumn(r+1):s[r+1]}getPrevColumn(e,n){const s=this.getState()._columns,r=s.findIndex(o=>o.id==e);return n?this._getLastVisibleColumn(r-1):s[r-1]}_getFirstVisibleColumn(e){const n=this.getState()._columns;let s=e??0;for(;s<n.length&&(n[s]?.hidden||n[s]?.collapsed);)s++;return n[s]}_getLastVisibleColumn(e){const n=this.getState()._columns;let s=e??n.length-1;for(;s<n.length&&(n[s]?.hidden||n[s]?.collapsed);)s--;return n[s]}isCellEditable(e,n){const{editor:s,hidden:r}=n;return!s||r?!1:typeof s=="function"?s(e,n):!0}getNextEditor(e,n){let s=this.getState().columns;if(n){const r=s.findIndex(o=>o.id==n.id);s=s.slice(r+1)}return s.find(r=>this.isCellEditable(e,r))}getPrevEditor(e,n){let s=this.getState().columns;if(n){const r=s.findLastIndex(o=>o.id==n.id);s=s.slice(0,r)}return s.findLast(r=>this.isCellEditable(e,r))}toggleBranch(e,n,s){let r=this._branches[e],{data:o}=this.getState();if(o=[...o],e!==0){r={...r,open:n};const a=this.updateTreeRow(r);r.$parent===0&&(o=a)}s&&r.data?.length&&r.data.forEach(a=>{const i=this.toggleKids(a,n,s);e===0&&(o=i)}),this.setState({data:o})}toggleKids(e,n,s){e={...e,open:n};const r=this.updateTreeRow(e);return s&&e.data?.length&&e.data.forEach(o=>{this.toggleKids(o,n,s)}),r}updateTreeRow(e){const n=e.id;this._branches[n]=e;const s=this._branches[e.$parent],r=s.data.findIndex(o=>o.id==n);return s.data=[...s.data],s.data[r]=e,s.data}isSelected(e){return this.getState().selectedRows.indexOf(e)!==-1}findAndRemove(e,n){for(let s=0;s<e.length;s++){if(e[s].id==n)return e.splice(s,1)[0];if(e[s].data){const r=[...e[s].data],o=this.findAndRemove(r,n);if(o)return e[s]={...e[s],data:r},o}}return null}insertItem(e,n,s,r){for(let o=0;o<e.length;o++){if(e[o].id==n){const a=e[o],i=r==="before"?o:o+1;if(a.data){if(r==="before"){const l=o>0?e[o-1]:null;return l?.data&&l.open?e[o-1]={...l,data:[...l.data,s]}:e.splice(i,0,s),!0}else if(a.open)return e[o]={...a,data:[s,...a.data]},!0}return e.splice(i,0,s),!0}if(e[o].data&&(e[o]={...e[o],data:[...e[o].data]},this.insertItem(e[o].data,n,s,r)))return!0}return!1}moveItem(e,n,s,r){const o=[...s],a=this.findAndRemove(o,e);return this.insertItem(o,n,a,r),o}copyColumns(e){const n=[];return e.forEach(s=>{const r={...s};this.copyHeaderFooter(r,"header"),this.copyHeaderFooter(r,"footer"),n.push(r)}),n}copyHeaderFooter(e,n){let s=e[n];s=Array.isArray(s)?[...s]:[s],s.forEach((r,o)=>{s[o]=typeof r=="string"?{text:r}:{...r}}),e[n]=s}setCollapsibleColumns(e,n,s){let r=e.header;for(let o=0;o<r.length;o++){const a=r[o];if(a.collapsible&&a.collapsed){if(a.collapsible!=="first"){e.collapsed=!0,e.width=36,a.vertical=!0;const l=r.length-o;r=r.slice(0,o+1),r[o].rowspan=l}const i=a.colspan;if(i){const l=r[o+1];let u=1;l&&l.colspan&&!l.collapsed&&(u=l.colspan);for(let d=u;d<i;d++){const f=s[n+d];f&&(f.hidden=!0)}}}}}normalizeColumns(e,n,s,r,o){const a=e[n];a.width||(a.width=a.flexgrow?17:o.columnWidth),a._colindex=n+1;const i=a[s],l=o[`${s}RowHeights`];for(let u=0;u<r;u++){const d=i[u];d.id=a.id,u===i.length-1&&(d.rowspan=d.rowspan?Math.min(d.rowspan,r-u):r-u);for(let f=1;f<d.rowspan;f++){i.splice(u+f,0,{_hidden:!0});for(let m=1;m<d.colspan;m++)e[n+m][s].splice(u+f,0,{})}if(d.rowspan){const f=(d.rowspan===r?l:l.slice(u,d.rowspan+u)).reduce((m,x)=>m+x,0);d.height=f,u+d.rowspan!=r&&d.height--}if(d.colspan){let f=a.width,m=a.flexgrow||0;const x=d.colspan;for(let g=1;g<x;g++){const p=e[n+g];p&&(p.hidden?d.colspan-=1:p.flexgrow?m+=p.flexgrow:f+=p.width||o.columnWidth),m?d.flexgrow=m:d.width=f}}else d.width=a.width,d.flexgrow=a.flexgrow;s==="header"&&d.filter&&typeof d.filter=="string"&&(d.filter={type:d.filter})}i.length>r&&(i.length=r),a[s]=i}normalizeRows(e){return e.forEach(n=>{n.id||(n.id=bn())}),e}normalizeTreeRows(e,n,s){return e.forEach(r=>{r.id||(r.id=bn()),r.$level=n||0,r.$parent=s||0,this._branches[r.id]=r,r.data&&(r.data.length?(r.$count=r.data.length,this.normalizeTreeRows(r.data,r.$level+1,r.id)):(delete r.data,delete r.$count,delete r.open))}),e}sortTree(e,n){e.sort(n),e.forEach(s=>{s.data&&this.sortTree(s.data,n)})}filterTree(e,n,s){return e.forEach(r=>{n(r)&&s.push(r.id),r.data&&this.filterTree(r.data,n,s)}),s}flattenRows(e,n,s){const r=n;return e.forEach(o=>{(!s||s.includes(o.id))&&r.push(o),o.data?.length&&o.open!==!1&&this.flattenRows(o.data,r,s)}),r}createFilter(e){const{_columns:n}=this.getState(),s=[];for(const r in e){const{config:o,type:a}=n.find(l=>l.id==r).header.find(l=>l.filter).filter,i=e[r];s.push(l=>o?.handler?o.handler(l[r],i):Sc(a)(l[r],i))}return r=>{for(let o=0;o<s.length;o++)if(!s[o](r))return!1;return!0}}normalizeSizes(e,n,s,r,o){const a=Vs(e,"header",s,n.headerHeight,o),i=Vs(e,"footer",r,n.footerHeight,o),l=a.reduce((d,f)=>d+f,0),u=i.reduce((d,f)=>d+f,0);return{...n,headerRowHeights:a,footerRowHeights:i,headerHeight:l,footerHeight:u}}}let jc=new Date().valueOf();function bn(){return"temp://"+jc++}function Mc(t,e="data-id"){let n=t;for(!n.tagName&&t.target&&(n=t.target);n;){if(n.getAttribute&&n.getAttribute(e))return n;n=n.parentNode}return null}new Date().valueOf();function ts(t,{keys:e,exec:n}){for(const r in e){const o=r.toLowerCase().replace(/ /g,"");o!==r&&(e[o]=e[r])}function s(r){let o=r.code.replace("Key","").toLowerCase();o===" "&&(o="space");const a=`${r.ctrlKey||r.metaKey?"ctrl+":""}${r.shiftKey?"shift+":""}${r.altKey?"alt+":""}${o.replace(/^key/,"")}`,i=e[a];if(typeof i<"u"){const l=r.target.tagName==="INPUT"||r.target.tagName==="TEXTAREA"||Mc(r.target,"data-header-id")?.classList.contains("wx-filter")||!!r.target.closest(".wx-cell.wx-editor");typeof i=="function"?i({key:a,event:r,node:t,isInput:l}):i&&n({key:a,event:r,node:t,isInput:l})}}return t.addEventListener("keydown",s),{destroy:()=>{t.removeEventListener("keydown",s)}}}function $c(t,e){let n=null;e.scroll.subscribe(s=>{if(!s||s===n)return;n=s;const{left:r,top:o,height:a,width:i}=s,l=e.getHeight(),u=e.getWidth(),d=e.getScrollMargin();if(o>=0){const f=t.scrollTop;o<f?t.scrollTop=o:o+a>f+l&&(t.scrollTop=o-l+a)}if(r>=0){const f=t.scrollLeft;r<f?t.scrollLeft=r:r+i>f+u-d&&(t.scrollLeft=r-u+i+d)}})}function Et(t){const e=t.getAttribute("data-id"),n=parseInt(e);return isNaN(n)||n.toString()!=e?e:n}function _c(t,e,n){const s=t.getBoundingClientRect(),r=e.querySelector(".wx-body").getBoundingClientRect();return{top:s.top-r.top,left:s.left-r.left,dt:s.bottom-n.clientY,db:n.clientY-s.top}}function Ys(t){return t&&t.getAttribute("data-context-id")}const Gs=5;function Nc(t,e){let n,s,r,o,a,i,l,u,d;function f(S){o=S.clientX,a=S.clientY,i={..._c(n,t,S),y:e.getTask(r).$y},document.body.style.userSelect="none"}function m(S){n=Te(S),Ys(n)&&(r=Et(n),d=setTimeout(()=>{u=!0,e&&e.touchStart&&e.touchStart(),f(S.touches[0])},500),t.addEventListener("touchmove",b),t.addEventListener("contextmenu",x),window.addEventListener("touchend",k))}function x(S){if(u||d)return S.preventDefault(),!1}function g(S){S.which===1&&(n=Te(S),Ys(n)&&(r=Et(n),t.addEventListener("mousemove",w),window.addEventListener("mouseup",v),f(S)))}function p(S){t.removeEventListener("mousemove",w),t.removeEventListener("touchmove",b),document.body.removeEventListener("mouseup",v),document.body.removeEventListener("touchend",k),document.body.style.userSelect="",S&&(t.removeEventListener("mousedown",g),t.removeEventListener("touchstart",m))}function y(S){const j=S.clientX-o,E=S.clientY-a;if(!s){if(Math.abs(j)<Gs&&Math.abs(E)<Gs||e&&e.start&&e.start({id:r,e:S})===!1)return;s=n.cloneNode(!0),s.style.pointerEvents="none",s.classList.add("wx-reorder-task"),s.style.position="absolute",s.style.left=i.left+"px",s.style.top=i.top+"px",n.style.visibility="hidden",n.parentNode.insertBefore(s,n)}if(s){const D=Math.round(Math.max(0,i.top+E));if(e&&e.move&&e.move({id:r,top:D,detail:l})===!1)return;const _=e.getTask(r),M=_.$y;if(!i.start&&i.y==M)return C();i.start=!0,i.y=_.$y-4,s.style.top=D+"px";const L=document.elementFromPoint(S.clientX,S.clientY),H=Te(L);if(H&&H!==n){const A=Et(H),P=H.getBoundingClientRect(),K=P.top+P.height/2,Q=S.clientY+i.db>K&&H.nextElementSibling!==n,ne=S.clientY-i.dt<K&&H.previousElementSibling!==n;l?.after==A||l?.before==A?l=null:Q?l={id:r,after:A}:ne&&(l={id:r,before:A})}}}function w(S){y(S)}function b(S){u?(S.preventDefault(),y(S.touches[0])):d&&(clearTimeout(d),d=null)}function k(){u=null,d&&(clearTimeout(d),d=null),C()}function v(){C()}function C(){n&&(n.style.visibility=""),s&&(s.parentNode.removeChild(s),e&&e.end&&e.end({id:r,top:i.top})),r=n=s=i=l=null,p()}return t.style.position!=="absolute"&&(t.style.position="relative"),t.addEventListener("mousedown",g),t.addEventListener("touchstart",m),{destroy(){p(!0)}}}const Ec={grid:{"Add before":"Add before","Add after":"Add after",Copy:"Copy",Delete:"Delete"}};function Zr(t,e){return t.map(n=>{const s=e(n);return n.data&&n.data.length&&(s.data=Zr(n.data,e)),s})}function eo(t,e){const n=[];return t.forEach(s=>{if(s.data){const r=eo(s.data,e);r.length&&n.push({...s,data:r})}else e(s)&&n.push(s)}),n}let Tc=1;function Dc(t){return Zr(t,e=>{const n={...e,id:e.id||Tc++};return n.type&&(n.comp=n.type),n})}const to={};function Rc(t){return to[t]||t}function Ac(t,e){to[t]=e}function Ic({onClick:t,onShow:e,option:n}){const s=c.useRef(null),r=c.useCallback(()=>{e(n.data?n.id:!1,s.current)},[e,n]),o=c.useMemo(()=>n&&n.comp?Rc(n.comp):null,[n]);return h.jsxs("div",{ref:s,className:`wx-cDCz9rZQ wx-option ${n.css||""}`,"data-id":n.id,onMouseEnter:r,onClick:t,children:[n.icon?h.jsx("i",{className:`wx-cDCz9rZQ wx-icon ${n.icon}`}):null,n.comp?o?h.jsx(o,{item:n,option:n}):null:h.jsxs("span",{className:"wx-cDCz9rZQ wx-value",children:[" ",n.text," "]}),n.subtext?h.jsx("span",{className:"wx-cDCz9rZQ wx-subtext",children:n.subtext}):null,n.data?h.jsx("i",{className:"wx-cDCz9rZQ wx-sub-icon wxi-angle-right"}):null]})}function ns({options:t,left:e=0,top:n=0,at:s="bottom",parent:r=null,mount:o=null,context:a=null,css:i="",onClick:l}){const[u,d]=c.useState(-1e4),[f,m]=c.useState(-1e4),[x,g]=c.useState(20),[p,y]=c.useState(),w=c.useRef(null),[b,k]=c.useState(!1),[v,C]=c.useState(null),S=c.useCallback(()=>{const M=To(w.current,r,s,e,n);M&&(d(M.x),m(M.y),g(M.z),y(M.width))},[r,s,e,n]);c.useEffect(()=>{o&&o(S)},[]);const j=c.useCallback(()=>{k(!1)},[]),E=c.useCallback(()=>{l&&l({action:null,option:null})},[l]),D=c.useCallback((M,L)=>{k(M),C(L)},[]),_=c.useMemo(()=>Dc(t),[t]);return c.useEffect(()=>{S()},[r,S]),c.useEffect(()=>{if(w.current)return It(w.current,{callback:E,modal:!0}).destroy},[E]),h.jsx("div",{ref:w,"data-wx-menu":"true",className:`wx-XMmAGqVx wx-menu ${i}`,style:{position:"absolute",top:f+"px",left:u+"px",width:p,zIndex:x},onMouseLeave:j,children:_.map(M=>h.jsxs(c.Fragment,{children:[M.comp==="separator"?h.jsx("div",{className:"wx-XMmAGqVx wx-separator"}):h.jsx(Ic,{option:M,onShow:D,onClick:L=>{if(!M.data&&!L.defaultPrevented){const H={context:a,action:M,option:M,event:L};M.handler&&M.handler(H),l&&l(H),L.stopPropagation()}}}),M.data&&b===M.id?h.jsx(ns,{css:i,options:M.data,at:"right-overlap",parent:v,context:a,onClick:l}):null]},M.id))})}const Lc=c.forwardRef(function(t,e){const{options:n,at:s="bottom",resolver:r=null,dataKey:o="contextId",filter:a=null,css:i="",children:l,onClick:u}=t,[d,f]=c.useState(null),[m,x]=c.useState(null),[g,p]=c.useState(0),[y,w]=c.useState(0),b=c.useMemo(()=>d!==null&&a?eo(n,S=>a(S,d)):n,[d,a,n]),k=c.useCallback(S=>{x(null),u&&u(S)},[u]),v=c.useCallback((S,j)=>{let E=null;for(;S&&S.dataset&&!E;)E=S.dataset[j],S=S.parentNode;return E?wt(E):null},[]),C=c.useCallback((S,j)=>{if(!S){x(null);return}if(S.defaultPrevented)return;const E=S.target;if(E&&E.dataset&&E.dataset.menuIgnore)return;p(S.clientX+1),w(S.clientY+1);let D=typeof j<"u"?j:v(E,o);r&&(D=r(D,S),!D)||(f(D),x(E),S.preventDefault())},[o,v,r]);return c.useImperativeHandle(e,()=>({show:C}),[C]),h.jsxs(h.Fragment,{children:[l?h.jsx("span",{onClick:C,"data-menu-ignore":"true",children:typeof l=="function"?l():l}):null,m?h.jsx(hr,{children:h.jsx(ns,{css:i,at:s,top:y,left:g,parent:m,context:d,onClick:k,options:b},m)}):null]})});c.forwardRef(function(t,e){const{options:n,at:s="bottom",css:r="",children:o,onClick:a}=t,[i,l]=c.useState(null);function u(g){l(null),a&&a(g)}const d=c.useCallback(g=>{l(g.target),g.preventDefault()},[]);c.useImperativeHandle(e,()=>({show:d}),[d]);function f(g){let p=g.target;for(;!p.dataset.menuIgnore;)l(p),p=p.parentNode}const m=c.useRef(0),x=c.useRef(i);return c.useEffect(()=>{x.current!==i&&(m.current+=1,x.current=i)},[i]),h.jsxs(h.Fragment,{children:[h.jsx("span",{onClick:f,"data-menu-ignore":"true",children:o}),i?h.jsx(hr,{children:h.jsx(ns,{css:r,at:s,parent:i,options:n,onClick:u},m.current)}):null]})});const no=c.forwardRef(function(t,e){const{options:n,at:s="bottom",resolver:r=null,dataKey:o="contextId",filter:a=null,css:i="",children:l}=t,u=t.onClick??t.onclick,d=c.useRef(null),f=c.useCallback((m,x)=>{d.current.show(m,x)},[]);return c.useImperativeHandle(e,()=>({show:f}),[f]),h.jsxs(h.Fragment,{children:[l?h.jsx("span",{onContextMenu:f,"data-menu-ignore":"true",children:l}):null,h.jsx(Lc,{css:i,at:s,options:n,resolver:r,dataKey:o,filter:a,ref:d,onClick:u})]})});var Hc=Array.isArray,Fc=Object.defineProperty;function Wc(t){for(var e=0;e<t.length;e++)t[e]()}var Bs=globalThis.process?.env?.NODE_ENV,so=Bs&&!Bs.toLowerCase().startsWith("prod");function Oc(t){if(so){const e=new Error(`rune_outside_svelte
-The \`${t}\` rune is only available inside \`.svelte\` and \`.svelte.js/ts\` files
-https://svelte.dev/e/rune_outside_svelte`);throw e.name="Svelte error",e}else throw new Error("https://svelte.dev/e/rune_outside_svelte")}var ht=[];function Pc(){var t=ht;ht=[],Wc(t)}function zc(t){if(ht.length===0){var e=ht;queueMicrotask(()=>{e===ht&&Pc()})}ht.push(t)}function Vc(t){try{return t()}finally{}}function Yc(t,e,n,s={}){function r(o){if(s.capture||Bc.call(e,o),!o.cancelBubble)return Vc(()=>n?.call(this,o))}return t.startsWith("pointer")||t.startsWith("touch")||t==="wheel"?zc(()=>{e.addEventListener(t,r,s)}):e.addEventListener(t,r,s),r}function Gc(t,e,n,s={}){var r=Yc(e,t,n,s);return()=>{t.removeEventListener(e,r,s)}}var Ks=null;function Bc(t){var e=this,n=e.ownerDocument,s=t.type,r=t.composedPath?.()||[],o=r[0]||t.target;Ks=t;var a=0,i=Ks===t&&t.__root;if(i){var l=r.indexOf(i);if(l!==-1&&(e===document||e===window)){t.__root=e;return}var u=r.indexOf(e);if(u===-1)return;l<=u&&(a=l)}if(o=r[a]||t.target,o!==e){Fc(t,"currentTarget",{configurable:!0,get(){return o||n}});try{for(var d,f=[];o!==null;){var m=o.assignedSlot||o.parentNode||o.host||null;try{var x=o["__"+s];if(x!=null&&(!o.disabled||t.target===o))if(Hc(x)){var[g,...p]=x;g.apply(o,[t,...p])}else x.call(o,t)}catch(y){d?f.push(y):d=y}if(t.cancelBubble||m===e||m===null)break;o=m}if(d){for(let y of f)queueMicrotask(()=>{throw y});throw d}}finally{t.__root=e,delete t.currentTarget}}}if(so){let t=function(e){if(!(e in globalThis)){let n;Object.defineProperty(globalThis,e,{configurable:!0,get:()=>{if(n!==void 0)return n;Oc(e)},set:s=>{n=s}})}};t("$state"),t("$effect"),t("$derived"),t("$inspect"),t("$props"),t("$bindable")}var Kc={addEvent:Gc};const Re=c.createContext(null);function qc(t,e){const n=new ResizeObserver(s=>{requestAnimationFrame(()=>e(s[0].contentRect))});return n.observe(t.parentNode),{destroy(){n.disconnect()}}}const qs=5,Uc=700;function Qc(t){return wt(t.getAttribute("data-id"))}function Qt(t){const e=t.getBoundingClientRect(),n=document.body,s=e.top+n.scrollTop-n.clientTop||0,r=e.left+n.scrollLeft-n.clientLeft||0;return{y:Math.round(s),x:Math.round(r),width:t.offsetWidth,height:t.offsetHeight}}function Fn(t,e){const n=Qt(e);return{x:t.clientX-n.x,y:t.clientY-n.y}}function Xc(t,e){const n=e.current;let s=null,r,o,a=!1,i=!1;const l=document.createElement("DIV");l.className="wx-drag-zone",l.setAttribute("tabindex",-1);function u(){clearTimeout(r),r=null}function d(j){const E=Te(j);E&&(s={container:l,sourceNode:j.target,from:Qc(E),pos:Fn(j,t)},o=s.pos,f(j))}function f(j){if(!s)return;const E=s.pos=Fn(j,t);if(!a){if(!i&&!j?.target?.getAttribute("draggable-data")&&Math.abs(o.x-E.x)<qs&&Math.abs(o.y-E.y)<qs)return;if(C(j)===!1)return S()}if(i){const D=window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft,_=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop;s.targetNode=document.elementFromPoint(j.pageX-D,j.pageY-_)}else s.targetNode=j.target;n.move&&n.move(j,s),l.style.left=-(s.offset?s.offset.x:0)+"px",l.style.top=s.pos.y+(s.offset?s.offset.y:0)+"px"}function m(j){l.parentNode&&l.parentNode.removeChild(l),l.innerHTML="",a&&n.end&&n.end(j,s),s=o=null,S()}function x(j){n.getReorder&&!n.getReorder()||j.button===0&&(v(j),window.addEventListener("mousemove",g),window.addEventListener("mouseup",p),d(j))}function g(j){f(j)}function p(j){m(j)}function y(j){if(n.getReorder&&!n.getReorder())return;r=setTimeout(()=>{i=!0,d(j.touches[0])},Uc),v(j);function E(){r&&u(),j.target.removeEventListener("touchmove",w),j.target.removeEventListener("touchend",E),m(j)}j.target.addEventListener("touchmove",w),j.target.addEventListener("touchend",E),t.addEventListener("contextmenu",b)}function w(j){a?(j.preventDefault(),f(j.touches[0])):r&&u()}function b(j){if(a||r)return j.preventDefault(),!1}function k(j){j.preventDefault()}function v(j){if(!n.getDraggableInfo)return;const{hasDraggable:E}=n.getDraggableInfo();(!E||j.target.getAttribute("draggable-data"))&&(document.body.style.userSelect="none",document.body.style.webkitUserSelect="none")}function C(j){if(a=!0,n.start){if(n.start(j,s)===!1)return!1;t.appendChild(l),document.body.style.cursor="move"}}function S(j){a=i=!1,document.body.style.cursor="",document.body.style.userSelect="",document.body.style.webkitUserSelect="",window.removeEventListener("mousemove",g),window.removeEventListener("mouseup",p),j&&(t.removeEventListener("mousedown",x),t.removeEventListener("touchstart",y),t.removeEventListener("dragstart",k))}return t.addEventListener("mousedown",x),t.addEventListener("touchstart",y),t.addEventListener("dragstart",k),{destroy(){S(!0)}}}const Jc=.004;function Zc(){return{dirX:0,dirY:0,scrollSpeedFactor:1}}function eu(t,e,n,s){const{node:r,left:o,top:a,bottom:i,sense:l,xScroll:u,yScroll:d}=s,f=Fn(t,r);n.scrollState||(n.scrollState=Zc());let m=0,x=0;f.x<o+l?m=-1:f.x>e.width-l&&(m=1),f.y<a+Math.round(l/2)?x=-1:f.y>e.height-i-Math.round(l/2)&&(x=1),(n.scrollState.dirX!==m||n.scrollState.dirY!==x)&&(ro(n),n.scrollState.dirX=m,n.scrollState.dirY=x),(u&&n.scrollState.dirX!==0||d&&n.scrollState.dirY!==0)&&tu(n,s,{x:n.scrollState.dirX,y:n.scrollState.dirY})}function tu(t,e,n){t.autoScrollTimer||(t.autoScrollTimer=setTimeout(()=>{t.activeAutoScroll=setInterval(nu,15,t,e,n)},250))}function ro(t){t.scrollSpeedFactor=1,t.autoScrollTimer&&(t.autoScrollTimer=clearTimeout(t.autoScrollTimer),t.activeAutoScroll=clearInterval(t.activeAutoScroll))}function nu(t,e,n){const{x:s,y:r}=n;t.scrollSpeedFactor+=Jc,s!==0&&ru(t,e,s),r!==0&&su(t,e,r)}function su(t,e,n){const s=e.node.scrollTop;oo(s+Math.round(e.sense/3)*t.scrollSpeedFactor*n,"scrollTop",e)}function ru(t,e,n){const s=e.node.scrollLeft;oo(s+Math.round(e.sense/3)*t.scrollSpeedFactor*n,"scrollLeft",e)}function oo(t,e,n){n.node[e]=t}function ou(t){return{tab:!0,"shift+tab":!0,arrowup:!0,arrowdown:!0,arrowright:!0,arrowleft:!0,enter:!0,escape:!0,f2:!0,home:!0,end:!0,"ctrl+home":!0,"ctrl+end":!0,"ctrl+z":t.undo,"ctrl+y":t.undo}}function hn(t,e,n,s,r,o){const a={};return t&&(a.width=`${t}px`,a.minWidth=`${t}px`),e&&(a.flexGrow=e),o&&(a.height=`${o}px`),n&&(a.position="sticky",n.left&&(a.left=`${s}px`),n.right&&(a.right=`${r}px`)),a}function ao(t,e,n){let s="";if(t.fixed)for(const r in t.fixed)s+=t.fixed[r]===-1?"wx-shadow ":"wx-fixed ";return s+=e.rowspan>1?"wx-rowspan ":"",s+=e.colspan>1?"wx-colspan ":"",s+=e.vertical?"wx-vertical ":"",s+=n?n(t)+" ":"",s}function au(t){const{row:e,column:n,cellStyle:s=null,columnStyle:r=null,children:o,reorder:a}=t,[i,l]=ye(t.focusable),u=c.useContext(Re),d=X(u,"focusCell"),f=c.useMemo(()=>hn(n.width,n.flexgrow,n.fixed,n.left,n.right),[n.width,n.flexgrow,n.fixed,n.left,n.right]);function m(k,v){let C="wx-cell";return C+=n.fixed?" "+(n.fixed===-1?"wx-shadow":"wx-fixed"):"",C+=k?" "+k(n):"",C+=v?" "+v(e,n):"",C+=n.treetoggle?" wx-tree-cell":"",C}const x=c.useMemo(()=>m(r,s),[r,s,n,e]),g=c.useMemo(()=>typeof n.draggable=="function"?n.draggable(e,n)!==!1:n.draggable,[n,e]),p=c.useRef(null);c.useEffect(()=>{const k=d?.row===e.id&&d?.column===n.id;p.current&&i&&k&&p.current.focus()},[d,i,e.id,n.id]);const y=c.useCallback(()=>{i&&!d&&u.exec("focus-cell",{row:e.id,column:n.id,eventSource:"focus"})},[u,i,d,e.id,n.id]);c.useEffect(()=>()=>{i&&d&&(u.exec("focus-cell",{eventSource:"destroy"}),l(!1))},[u,l]);const w=c.useMemo(()=>{const k=n.fixed&&n.fixed.left===-1||n.fixed.right===-1,v=n.fixed&&n.fixed.right;return[x,k?"wx-shadow":"",v?"wx-fixed-right":""].filter(Boolean).join(" ")},[x,n]),b=n.cell;return h.jsxs("div",{className:"wx-TSCaXsGV "+w,ref:p,onFocus:y,style:f,"data-row-id":e.id,"data-col-id":n.id,tabIndex:i?"0":"-1",role:"gridcell","aria-colindex":n._colindex,"aria-readonly":n.editor?void 0:!0,children:[a&&n.draggable?g?h.jsx("i",{"draggable-data":"true",className:"wx-TSCaXsGV wx-draggable wxi-drag"}):h.jsx("i",{className:"wx-TSCaXsGV wx-draggable-stub"}):null,n.treetoggle?h.jsxs(h.Fragment,{children:[h.jsx("span",{style:{marginLeft:`${e.$level*28}px`}}),e.$count?h.jsx("i",{"data-action":"toggle-row",className:`wx-TSCaXsGV wx-table-tree-toggle wxi-menu-${e.open!==!1?"down":"right"}`}):null]}):null,b?h.jsx(b,{api:u,row:e,column:n,onAction:({action:k,data:v})=>u.exec(k,v)}):o?o():vt(e,n)]})}function Us(t,e){let n,s;function r(i){n=i.clientX,t.style.opacity=1,document.body.style.cursor="ew-resize",document.body.style.userSelect="none",window.addEventListener("mousemove",o),window.addEventListener("mouseup",a),e&&e.down&&e.down(t)}function o(i){s=i.clientX-n,e&&e.move&&e.move(s)}function a(){t.style.opacity="",document.body.style.cursor="",document.body.style.userSelect="",e&&e.up&&e.up(s),window.removeEventListener("mousemove",o),window.removeEventListener("mouseup",a)}return t.addEventListener("mousedown",r),{destroy(){t.removeEventListener("mousedown",r)}}}function iu({filter:t,column:e,action:n,filterValue:s}){function r({value:o}){n({value:o,key:e.id})}return h.jsx(an,{...t.config??{},value:s,onChange:r})}function lu({filter:t,column:e,action:n,filterValue:s}){const r=c.useContext(Re),o=X(r,"flatData"),a=c.useMemo(()=>t?.config?.options||e?.options||l(),[t,e,o]),i=c.useMemo(()=>t?.config?.template,[t]);function l(){const f=[];return o.forEach(m=>{const x=at(m,e);f.includes(x)||f.push(x)}),f.map(m=>({id:m,label:m}))}function u({value:f}){n({value:f,key:e.id})}function d(f){f.key!=="Tab"&&f.preventDefault()}return h.jsx("div",{style:{width:"100%"},onKeyDown:d,children:h.jsx(dr,{placeholder:"",clear:!0,...t?.config??{},options:a,value:s,onChange:u,children:f=>i?i(f):f.label})})}const cu={text:iu,richselect:lu};function uu({filter:t,column:e}){const n=c.useContext(Re),s=X(n,"filterValues");function r(a){n.exec("filter-rows",a)}const o=c.useMemo(()=>cu[t.type],[t.type]);return h.jsx(o,{filter:t,column:e,action:r,filterValue:s[e.id]})}function du(t){const{cell:e,column:n,row:s,lastRow:r,sortRow:o,columnStyle:a,bodyHeight:i,hasSplit:l}=t,u=c.useContext(Re),d=X(u,"sortMarks"),f=c.useMemo(()=>d?d[n.id]:void 0,[d,n.id]),m=c.useRef(),x=c.useCallback(A=>{m.current=e.flexgrow?A.parentNode.clientWidth:e.width},[e.flexgrow,e.width]),g=c.useCallback((A,P)=>{u.exec("resize-column",{id:e.id,width:Math.max(1,(m.current||0)+A),inProgress:P})},[u,e.id]),p=c.useCallback(A=>g(A,!0),[g]),y=c.useCallback(A=>g(A,!1),[g]),w=c.useCallback(A=>{!n.sort||e.filter||u.exec("sort-rows",{key:e.id,add:A.ctrlKey})},[u,e.id,e.filter,n.sort]),b=c.useCallback(A=>{A&&A.stopPropagation(),u.exec("collapse-column",{id:e.id,row:s})},[u,e.id,s]),k=c.useCallback(A=>{A.key==="Enter"&&b()},[b]),v=c.useCallback(A=>{A.key==="Enter"&&!e.filter&&w(A)},[w,e.filter]),C=c.useMemo(()=>e.collapsed&&n.collapsed,[e.collapsed,n.collapsed]),S=c.useMemo(()=>C&&!l&&e.collapsible!=="header",[C,l,e.collapsible]),j=c.useMemo(()=>S?{top:-i/2,position:"absolute"}:{},[S,i]),E=c.useMemo(()=>hn(e.width,e.flexgrow,n.fixed,n.left,e.right??n.right,e.height+(C&&S?i:0)),[e.width,e.flexgrow,n.fixed,n.left,e.right,n.right,e.height,C,S,i]),D=c.useMemo(()=>ao(n,e,a),[n,e,a]),_=c.useCallback(()=>Object.fromEntries(Object.entries(e).filter(([A])=>A!=="cell")),[e]),M=`wx-cell ${D} ${e.css||""} wx-collapsed`,L=["wx-cell",D,e.css||"",e.filter?"wx-filter":"",n.fixed&&n.fixed.right?"wx-fixed-right":""].filter(Boolean).join(" "),H=c.useRef(null);return c.useEffect(()=>{const A=H.current;if(!A)return;const P=Us(A,{down:x,move:p,up:y});return()=>{typeof P=="function"&&P()}},[x,p,y,Us]),C?h.jsx("div",{className:"wx-RsQD74qC "+M,style:E,role:"button","aria-label":`Expand column ${e.text||""}`,"aria-expanded":!e.collapsed,tabIndex:0,onKeyDown:k,onClick:b,"data-header-id":n.id,children:h.jsx("div",{className:"wx-RsQD74qC wx-text",style:j,children:e.text||""})}):h.jsxs("div",{className:"wx-RsQD74qC "+L,style:E,onClick:w,"data-header-id":n.id,tabIndex:!e._hidden&&n.sort&&!e.filter?0:void 0,role:"columnheader","aria-colindex":e._colindex,"aria-colspan":e.colspan>1?e.colspan:void 0,"aria-rowspan":e.rowspan>1?e.rowspan:void 0,"aria-sort":!f?.order||e.filter?"none":f?.order==="asc"?"ascending":"descending",onKeyDown:v,children:[e.collapsible?h.jsx("div",{className:"wx-RsQD74qC wx-collapse",role:"button","aria-label":e.collapsed?"Expand column":"Collapse column","aria-expanded":!e.collapsed,tabIndex:0,onKeyDown:k,onClick:b,children:h.jsx("i",{className:`wx-RsQD74qC wxi-angle-${e.collapsed?"down":"right"}`})}):null,e.cell?(()=>{const A=e.cell;return h.jsx(A,{api:u,cell:_(),column:n,row:s,onAction:({action:P,data:K})=>u.exec(P,K)})})():e.filter?h.jsx(uu,{filter:e.filter,column:n}):h.jsx("div",{className:"wx-RsQD74qC wx-text",children:e.text||""}),n.resize&&r&&!e._hidden?h.jsx("div",{className:"wx-RsQD74qC wx-grip",role:"presentation","aria-label":"Resize column",ref:H,onClick:A=>A.stopPropagation(),children:h.jsx("div",{})}):null,o?h.jsx("div",{className:"wx-RsQD74qC wx-sort",children:f?h.jsxs(h.Fragment,{children:[typeof f.index<"u"?h.jsx("div",{className:"wx-RsQD74qC wx-order",children:f.index+1}):null,h.jsx("i",{className:`wx-RsQD74qC wxi-arrow-${f.order==="asc"?"up":"down"}`})]}):null}):null]})}function fu({cell:t,column:e,row:n,columnStyle:s}){const r=c.useContext(Re),o=c.useMemo(()=>hn(t?.width,t?.flexgrow,e?.fixed,e?.left,t?.right??e?.right,t?.height),[t?.width,t?.flexgrow,e?.fixed,e?.left,t?.right,e?.right,t?.height]),a=c.useMemo(()=>ao(e,t,s),[e,t,s]),i=c.useCallback(()=>Object.fromEntries(Object.entries(t||{}).filter(([u])=>u!=="cell")),[t]),l=`wx-6Sdi3Dfd wx-cell ${a||""} ${t?.css||""}`+(e?.fixed&&e?.fixed.right?" wx-fixed-right":"");return h.jsx("div",{className:l,style:o,children:!e?.collapsed&&!t?.collapsed?t?.cell?c.createElement(t.cell,{api:r,cell:i(),column:e,row:n,onAction:({action:u,data:d})=>r.exec(u,d)}):h.jsx("div",{className:"wx-6Sdi3Dfd wx-text",children:t?.text||""}):null})}function Qs({deltaLeft:t,contentWidth:e,columns:n,type:s="header",columnStyle:r,bodyHeight:o}){const a=c.useContext(Re),i=X(a,"_sizes"),l=X(a,"split"),u=c.useMemo(()=>i?.[`${s}RowHeights`],[i,s]),d=c.useMemo(()=>{let p=[];if(n&&n.length){const y=n[0][s].length;for(let w=0;w<y;w++){let b=0;p.push([]),n.forEach((k,v)=>{const C={...k[s][w]};if(b||p[w].push(C),C.colspan>1){if(b=C.colspan-1,!es()&&k.right){let S=k.right;for(let j=1;j<C.colspan;j++)S-=n[v+j].width;C.right=S}}else b&&b--})}}return p},[n,s]),f=c.useMemo(()=>l?.left||l?.right,[l]);function m(p){return n.find(y=>y.id===p)}function x(p,y){let w=y;return p.rowspan&&(w+=p.rowspan-1),w===d.length-1}function g(p,y,w){if(!w.sort)return!1;for(let b=d.length-1;b>=0;b--){const k=w.header[b];if(!k.filter&&!k._hidden)return y===b}return x(p,y)}return h.jsx("div",{className:`wx-sAsPVaUK wx-${s}`,style:{paddingLeft:`${t}px`,width:`${e}px`},role:"rowgroup",children:d.map((p,y)=>h.jsx("div",{className:s==="header"?"wx-sAsPVaUK wx-h-row":"wx-sAsPVaUK wx-f-row",style:{height:`${u?.[y]}px`,display:"flex"},role:"row",children:p.map(w=>{const b=m(w.id);return s==="header"?h.jsx(du,{cell:w,columnStyle:r,column:b,row:y,lastRow:x(w,y),bodyHeight:o,sortRow:g(w,y,b),hasSplit:f},w.id):h.jsx(fu,{cell:w,columnStyle:r,column:m(w.id),row:y},w.id)})},y))})}function hu({overlay:t}){const e=c.useContext(Re);function n(r){return typeof r=="function"}const s=t;return h.jsx("div",{className:"wx-1ty666CQ wx-overlay",children:n(t)?h.jsx(s,{onAction:({action:r,data:o})=>e.exec(r,o)}):t})}function mu(t){const{actions:e,editor:n}=t,[s,r]=c.useState(n?.value||""),o=c.useRef(null);c.useEffect(()=>{o.current&&o.current.focus()},[]);function a(){o.current&&(r(o.current.value),e.updateValue(o.current.value))}function i({key:l}){l==="Enter"&&e.save()}return h.jsx("input",{className:"wx-e7Ao5ejY wx-text",onInput:a,onKeyDown:i,ref:o,type:"text",value:s})}function xu({actions:t,editor:e,onAction:n}){const[s,r]=c.useState(e?.value),[o,a]=c.useState(e?.renderedValue),[i,l]=c.useState(e?.options||[]),u=c.useMemo(()=>e?.config?.template,[e]),d=c.useMemo(()=>e?.config?.cell,[e]),f=c.useMemo(()=>(i||[]).findIndex(b=>b.id===s),[i,s]),m=c.useRef(null),x=c.useRef(null),g=c.useCallback(b=>{m.current=b.navigate,x.current=b.keydown,m.current(f)},[f,m]),p=c.useCallback(b=>{const k=b?.target?.value??"";a(k);const v=k?(e?.options||[]).filter(C=>(C.label||"").toLowerCase().includes(k.toLowerCase())):e?.options||[];l(v),v.length?m.current(-1/0):m.current(null)},[e]),y=c.useRef(null);c.useEffect(()=>{y.current&&y.current.focus()},[]),c.useEffect(()=>{r(e?.value),a(e?.renderedValue),l(e?.options||[])},[e]);const w=c.useCallback(({id:b})=>{t.updateValue(b),t.save()},[t]);return h.jsxs(h.Fragment,{children:[h.jsx("input",{className:"wx-0UYfSd1x wx-input",ref:y,value:o??"",onChange:p,onKeyDown:b=>x.current?x.current(b,f):void 0}),h.jsx(on,{items:i,onReady:g,onSelect:w,children:({option:b})=>u?u(b):d?h.jsx(d,{data:b,onAction:n}):b.label})]})}function pu({actions:t,editor:e,onAction:n}){const[s]=c.useState(()=>e.value||new Date),[r]=c.useState(()=>e.config?.template),[o]=c.useState(()=>e.config?.cell);function a({value:l}){t.updateValue(l),t.save()}const i=c.useRef(null);return c.useEffect(()=>{i.current&&i.current.focus(),typeof window<"u"&&window.getSelection&&window.getSelection().removeAllRanges()},[]),h.jsxs(h.Fragment,{children:[h.jsx("div",{className:"wx-lNWNYUb6 wx-value",ref:i,tabIndex:0,onClick:()=>t.cancel(),onKeyDown:l=>l.preventDefault(),children:r?r(s):o?h.jsx(o,{data:e.value,onAction:n}):h.jsx("span",{className:"wx-lNWNYUb6 wx-text",children:e.renderedValue})}),h.jsx(bt,{width:"auto",children:h.jsx(ur,{value:s,onChange:a,buttons:e.config?.buttons})})]})}function gu(t){const{actions:e,editor:n}=t,s=t.onAction??t.onaction,r=n.config||{},[o]=c.useState(n.options.find(p=>p.id===n.value)),[a]=c.useState(n.value),[i]=c.useState(n.options),l=c.useMemo(()=>i.findIndex(p=>p.id===a),[i,a]);function u({id:p}){e.updateValue(p),e.save()}let d;const[f,m]=c.useState();function x(p){d=p.navigate,m(()=>p.keydown),d(l)}const g=c.useRef(null);return c.useEffect(()=>{g.current&&g.current.focus(),typeof window<"u"&&window.getSelection&&window.getSelection().removeAllRanges()},[]),h.jsxs(h.Fragment,{children:[h.jsx("div",{ref:g,className:"wx-ywGRk611 wx-value",tabIndex:0,onClick:()=>e.cancel(),onKeyDown:p=>{f(p,l),p.preventDefault()},children:r.template?r.template(o):r.cell?(()=>{const p=r.cell;return h.jsx(p,{data:o,onAction:s})})():h.jsx("span",{className:"wx-ywGRk611 wx-text",children:n.renderedValue})}),h.jsx(on,{items:i,onReady:x,onSelect:u,children:({option:p})=>r.template?r.template(p):r.cell?(()=>{const y=r.cell;return h.jsx(y,{data:p,onAction:s})})():p.label})]})}const wu={text:mu,combo:xu,datepicker:pu,richselect:gu};function yu({column:t,row:e}){const n=c.useContext(Re),s=X(n,"editor"),r=c.useCallback((g,p)=>{n.exec("close-editor",{ignore:g}),p&&n.exec("focus-cell",{...p,eventSource:"click"})},[n]),o=c.useCallback(g=>{const p=g?null:{row:s?.id,column:s?.column};r(!1,p)},[s,r]),a=c.useCallback(()=>{r(!0,{row:s?.id,column:s?.column})},[s,r]),i=c.useCallback(g=>{n.exec("editor",{value:g})},[n]),l=c.useCallback(g=>{g.key==="Enter"&&s&&a()},[s,a]),u=c.useMemo(()=>hn(t.width,t.flexgrow,t.fixed,t.left,t.right),[t.width,t.flexgrow,t.fixed,t.left,t.right]),d=c.useMemo(()=>{let g=t.editor;typeof g=="function"&&(g=g(e,t));let p=typeof g=="string"?g:g.type;return wu[p]},[t,e]),f=c.useRef(null);c.useEffect(()=>{if(!f.current)return;const g=It(f.current,()=>o(!0));return()=>{typeof g=="function"&&g()}},[o]),c.useEffect(()=>{f.current&&typeof u=="string"&&f.current.setAttribute("style",u)},[u]);const m=typeof e.$parent<"u"?"gridcell":"cell",x=typeof e.$parent<"u"?!t.editor:void 0;return h.jsx("div",{className:"wx-8l724t2g wx-cell wx-editor",ref:f,style:typeof u=="object"&&u!==null?u:void 0,role:m,"aria-readonly":x,tabIndex:-1,onClick:g=>g.stopPropagation(),onDoubleClick:g=>g.stopPropagation(),onKeyDown:l,children:d?h.jsx(d,{editor:s,actions:{save:o,cancel:a,updateValue:i},onAction:({action:g,data:p})=>n.exec(g,p)}):null})}function Xs(t){const{columns:e,type:n,columnStyle:s}=t,r=c.useContext(Re),{filterValues:o,_columns:a,_sizes:i}=r.getState();function l(u){return s?" "+s(u):""}return h.jsx(h.Fragment,{children:e.map((u,d)=>h.jsx("tr",{children:u.map(f=>{const m=a.find(p=>p.id==f.id),x=`wx-print-cell-${n}${l(m)}${f.filter?" wx-print-cell-filter":""}${f.vertical?" wx-vertical":""}`,g=f.cell;return h.jsx("th",{style:ar(Xr(f,i.columnWidth)),className:"wx-Gy81xq2u "+x,rowSpan:f.rowspan,colSpan:f.colspan,children:g?h.jsx(g,{api:r,cell:Object.fromEntries(Object.entries(f).filter(([p])=>p!=="cell")),column:m,row:d}):f.filter?h.jsx("div",{className:"wx-Gy81xq2u wx-print-filter",children:uc(o,a,f)}):h.jsx("div",{className:"wx-Gy81xq2u wx-text",children:f.text??""})},f.id)})},d))})}function bu(t){const{columns:e,rowStyle:n,columnStyle:s,cellStyle:r,header:o,footer:a,reorder:i}=t,l=c.useContext(Re),{flatData:u,_sizes:d}=l.getState(),f=o&&Ps(e,"header",d.headerRowHeights),m=a&&Ps(e,"footer",d.footerRowHeights);function x(p,y){let w="";return w+=s?" "+s(y):"",w+=r?" "+r(p,y):"",w}function g(p,y){return typeof y.draggable=="function"?y.draggable(p,y)!==!1:y.draggable}return h.jsxs("table",{className:`wx-8NTMLH0z wx-print-grid ${e.some(p=>p.flexgrow)?"wx-flex-columns":""}`,children:[o?h.jsx("thead",{children:h.jsx(Xs,{columns:f,type:"header",columnStyle:s})}):null,h.jsx("tbody",{children:u.map((p,y)=>h.jsx("tr",{className:"wx-8NTMLH0z wx-row"+(n?" "+n(p):""),children:e.map(w=>w.collapsed?null:h.jsxs("td",{className:`wx-8NTMLH0z wx-print-cell wx-cell ${x(p,w)}`,style:ar(Xr(w,d.columnWidth)),children:[i&&w.draggable?h.jsx("span",{className:"wx-8NTMLH0z wx-print-draggable",children:g(p,w)?h.jsx("i",{className:"wx-8NTMLH0z wxi-drag"}):null}):null,w.treetoggle?h.jsxs(h.Fragment,{children:[h.jsx("span",{style:{marginLeft:p.$level*28+"px"}}),p.$count?h.jsx("i",{className:`wx-8NTMLH0z wx-print-grid-tree-toggle wxi-menu-${p.open!==!1?"down":"right"}`}):null]}):null,w.cell?(()=>{const b=w.cell;return h.jsx(b,{api:l,row:p,column:w})})():h.jsx("span",{children:vt(p,w)})]},w.id))},y))}),a?h.jsx("tfoot",{children:h.jsx(Xs,{columns:m,type:"footer",columnStyle:s})}):null]})}function vu(t){const{config:e,...n}=t,s=c.useContext(Re),{_skin:r,_columns:o}=s.getState(),a=c.useMemo(()=>ac(o,e),[]),i=c.useRef(null);return c.useEffect(()=>{const l=document.body;l.classList.add("wx-print");const u=i.current;if(!u)return;const d=u.cloneNode(!0);l.appendChild(d);const f=`@media print { @page { size: ${e.paper} ${e.mode}; }`,m=document.createElement("style");m.setAttribute("type","text/css"),m.setAttribute("media","print"),document.getElementsByTagName("head")[0].appendChild(m),m.appendChild(document.createTextNode(f)),window.print(),m.remove(),l.classList.remove("wx-print"),d.remove()},[]),h.jsx("div",{className:`wx-4zwCKA7C wx-${r}-theme wx-print-container`,ref:i,children:a.map((l,u)=>h.jsx("div",{className:"wx-4zwCKA7C wx-print-grid-wrapper",children:h.jsx(bu,{columns:l,...n})},u))})}function ku(t){const{header:e,footer:n,overlay:s,multiselect:r,reorder:o,onreorder:a,rowStyle:i,columnStyle:l,cellStyle:u,autoRowHeight:d,resize:f,clientWidth:m,clientHeight:x,responsiveLevel:g}=t,p=c.useContext(Re),y=X(p,"dynamic"),w=X(p,"_columns"),b=X(p,"flatData"),k=X(p,"split"),v=X(p,"_sizes"),[C,S]=Jt(p,"selectedRows"),j=X(p,"select"),E=X(p,"editor"),D=X(p,"tree"),_=X(p,"focusCell"),M=X(p,"_print"),L=X(p,"undo"),[H,A]=c.useState(0);c.useEffect(()=>{A(go())},[]);const[P,K]=c.useState(0),[Q,ne]=c.useState(0),q=c.useMemo(()=>(w||[]).some(N=>!N.hidden&&N.flexgrow),[w]),V=c.useMemo(()=>v?.rowHeight||0,[v]),I=c.useRef(null),[R,F]=c.useState(null),[ie,le]=c.useState(null),ce=c.useMemo(()=>{let N=[],G=0;return k&&k.left&&(N=(w||[]).slice(0,k.left).filter(te=>!te.hidden).map(te=>({...te})),N.forEach(te=>{te.fixed={left:1},te.left=G,G+=te.width}),N.length&&(N[N.length-1].fixed={left:-1})),{columns:N,width:G}},[k,w]),oe=c.useMemo(()=>{let N=[],G=0;if(k&&k.right){N=(w||[]).slice(k.right*-1).filter(te=>!te.hidden).map(te=>({...te}));for(let te=N.length-1;te>=0;te--){const me=N[te];me.fixed={right:1},me.right=G,G+=me.width}N.length&&(N[0].fixed={right:-1})}return{columns:N,width:G}},[k,w]),W=c.useMemo(()=>{const N=(w||[]).slice(k?.left||0,(w||[]).length-(k?.right??0)).filter(G=>!G.hidden);return N.forEach(G=>{G.fixed=0}),N},[w,k]),U=c.useMemo(()=>(w||[]).reduce((N,G)=>(G.hidden||(N+=G.width),N),0),[w]),z=1;function ee(N,G,te){let me=G,ve=N;if(W.length){let pe=W.length;for(let ue=N;ue>=0;ue--)W[ue][te].forEach(Ce=>{Ce.colspan>1&&ue>N-Ce.colspan&&ue<pe&&(pe=ue)});if(pe!==W.length&&pe<N){for(let ue=pe;ue<N;ue++)me-=W[ue].width;ve=pe}}return{index:ve,delta:me}}const J=c.useMemo(()=>{let N,G,te;const me=P,ve=P+(m||0);let pe=0,ue=0,Ce=0,Be=0;W.forEach((et,ct)=>{me>Ce&&(pe=ct,Be=Ce),Ce=Ce+et.width,ve>Ce&&(ue=ct+z)});const qe={header:0,footer:0};for(let et=ue;et>=pe;et--)["header","footer"].forEach(ct=>{W[et]&&W[et][ct].forEach(vo=>{const pn=vo.colspan;if(pn&&pn>1){const ls=pn-(ue-et+1);ls>0&&(qe[ct]=Math.max(qe[ct],ls))}})});const lt=ee(pe,Be,"header"),zt=ee(pe,Be,"footer"),St=lt.delta,Vt=lt.index,Yt=zt.delta,xn=zt.index;return q&&U>(m||0)?N=G=te=[...ce.columns,...W,...oe.columns]:(N=[...ce.columns,...W.slice(pe,ue+1),...oe.columns],G=[...ce.columns,...W.slice(Vt,ue+qe.header+1),...oe.columns],te=[...ce.columns,...W.slice(xn,ue+qe.footer+1),...oe.columns]),{data:N||[],header:G||[],footer:te||[],d:Be,df:Yt,dh:St}},[W,ce,oe,P,m,q,U]),ge=c.useMemo(()=>e&&v?.headerHeight||0,[e,v]),Se=c.useMemo(()=>n&&v?.footerHeight||0,[n,v]),Me=c.useMemo(()=>m&&x?U>=m:!1,[m,x,U]),Oe=c.useMemo(()=>(x||0)-ge-Se-(Me?H:0),[x,ge,Se,Me,H]),He=c.useMemo(()=>Math.ceil((Oe||0)/(V||1))+1,[Oe,V]),Pe=c.useRef([]),[Fe,ze]=c.useState(0),[Ee,T]=c.useState(void 0),B=c.useMemo(()=>{let N=0,G=0;if(d){let ve=Q;for(;ve>0;)ve-=Pe.current[N]||V,N++;G=Q-ve;for(let pe=Math.max(0,N-2-1);pe<N;pe++)G-=Pe.current[N-pe]||V;N=Math.max(0,N-2)}else N=Math.floor(Q/(V||1)),N=Math.max(0,N-2),G=N*(V||0);const te=y?y.rowCount:(b||[]).length,me=Math.min(te,N+(He||0)+2);return{d:G,start:N,end:me}},[d,Q,V,y,b,He]),de=c.useMemo(()=>{const N=y?y.rowCount:(b||[]).length,G=N*(V||0);return d?Fe+B.d+(N-(Ee||0))*(V||0):G},[y,b,V,d,Fe,B.d,Ee]),Z=c.useMemo(()=>m&&x?de+ge+Se>=x-(U>=(m||0)?H:0):!1,[m,x,de,ge,Se,U,H]),ae=c.useMemo(()=>q&&U<=(m||0)?(m||0)-0-(Z?H:0):U,[q,U,m,Z,H,Me]),be=c.useMemo(()=>q&&U<=(m||0)?m||0:ae<(m||0)?U+(Z?H:0):-1,[q,U,m,ae,Z,H]),je=c.useRef({});c.useEffect(()=>{if(y&&(je.current.start!==B.start||je.current.end!==B.end)){const{start:N,end:G}=B;je.current={start:N,end:G},p&&p.exec&&p.exec("request-data",{row:{start:N,end:G}})}},[y,B,p]);const $=c.useMemo(()=>y?b||[]:(b||[]).slice(B.start,B.end),[y,b,B]),O=c.useMemo(()=>(C||[]).filter(N=>($||[]).some(G=>G.id===N)),[S,$]),Y=c.useMemo(()=>B.start,[B.start]),se=c.useCallback(N=>{ne(N.target.scrollTop),K(N.target.scrollLeft)},[]),he=c.useCallback(N=>{N.shiftKey&&N.preventDefault(),I.current&&I.current.focus&&I.current.focus()},[]),fe=c.useCallback(()=>!!(w||[]).find(N=>!!N.draggable),[w]),we=c.useRef(null),ke=c.useRef(null),ho=c.useRef({dblclick:(N,G)=>{const te={id:N,column:jn(G,"data-col-id")};p.exec("open-editor",te)},click:(N,G)=>{if(we.current)return;const te=jn(G,"data-col-id"),me=p.getState().focusCell;if((!me||me.row!==N||me.column!==te)&&p.exec("focus-cell",{row:N,column:te,eventSource:"click"}),j===!1)return;const ve=r&&G.ctrlKey,pe=r&&G.shiftKey,ue=p.getState().selectedRows;(ue.length!==1||ue[0]!==N)&&j&&p.exec("select-row",{id:N,toggle:ve,range:pe})},"toggle-row":N=>{const G=p.getRow(N);p.exec(G.open!==!1?"close-row":"open-row",{id:N})},"ignore-click":()=>!1}),Ot=c.useMemo(()=>({top:ge,bottom:Se,left:ce.width,xScroll:Me,yScroll:Z,sense:d&&ie?ie.offsetHeight:Math.max(v?.rowHeight||0,40),node:I.current&&I.current.firstElementChild}),[ge,Se,ce.width,Me,Z,d,ie,v]);function mo(N,G){const{container:te,sourceNode:me,from:ve}=G;if(fe()&&!me.getAttribute("draggable-data"))return!1;F(ve),p.getRow(ve).open&&p.exec("close-row",{id:ve,nested:!0});const pe=Te(me,"data-id"),ue=pe.cloneNode(!0);ue.classList.remove("wx-selected"),ue.querySelectorAll("[tabindex]").forEach(lt=>lt.setAttribute("tabindex","-1")),te.appendChild(ue),le(ue);const Ce=P-J.d,Be=Z?H:0;te.style.width=Math.min((m||0)-Be,q&&U<=(m||0)?ae:ae-Be)+Ce+"px";const qe=Qt(pe);G.offset={x:Ce,y:-Math.round(qe.height/2)},ke.current||(ke.current=N.clientY)}function xo(N,G){const{from:te}=G,me=G.pos,ve=Qt(I.current);me.x=ve.x;const pe=Ot.top;if(me.y<pe)me.y=pe;else{const ue=ve.height-(Me&&H>0?H:Math.round(Ot.sense/2))-Ot.bottom;me.y>ue&&(me.y=ue)}if(I.current.contains(G.targetNode)){const ue=Te(G.targetNode,"data-id"),Ce=wt(ue?.getAttribute("data-id"));if(Ce&&Ce!==te){G.to=Ce;const Be=d?ie?.offsetHeight:v?.rowHeight;if(Q===0||me.y>pe+Be-1){const qe=ue.getBoundingClientRect(),lt=Qt(ie).y,zt=qe.y,St=lt>zt?-1:1,Vt=St===1?"after":"before",Yt=Math.abs(p.getRowIndex(te)-p.getRowIndex(Ce)),xn=Yt!==1?Vt==="before"?"after":"before":Vt;if(Yt===1&&(St===-1&&N.clientY>ke.current||St===1&&N.clientY<ke.current))return;ke.current=N.clientY,p.exec("move-item",{id:te,target:Ce,mode:xn,inProgress:!0})}}a&&a({event:N,context:G})}eu(N,ve,G,Ot)}function po(N,G){const{from:te,to:me}=G;p.exec("move-item",{id:te,target:me,inProgress:!1}),we.current=setTimeout(()=>{we.current=0},1),F(null),le(null),ke.current=null,ro(G)}function go(){const N=document.createElement("div");N.style.cssText="position:absolute;left:-1000px;width:100px;padding:0px;margin:0px;min-height:100px;overflow-y:scroll;",document.body.appendChild(N);const G=N.offsetWidth-N.clientWidth;return document.body.removeChild(N),G}const wo=c.useMemo(()=>be>0?{width:`${be}px`}:void 0,[be]),rs=c.useRef(null);function yo(){Promise.resolve().then(()=>{let N=0,G=Y;const te=rs.current;te&&(Array.from(te.children).forEach((me,ve)=>{Pe.current[Y+ve]=me.offsetHeight,N+=me.offsetHeight,G++}),ze(N),T(G))})}c.useEffect(()=>{$&&d&&yo()},[$,d,Y]);let[it,mn]=c.useState();c.useEffect(()=>{if(_&&(!j||!O.length||O.includes(_.row)))mn({..._});else if($.length&&J.data.length){if(!it||O.length&&!O.includes(it.row)||$.findIndex(N=>N.id==it.row)===-1||J.data.findIndex(N=>N.id==it.column&&!N.collapsed)===-1){const N=O[0]||$[0].id,G=J.data.findIndex(te=>!te.collapsed);mn(G!==-1?{row:N,column:J.data[G].id}:null)}}else mn(null)},[_]);const os=c.useRef(null);c.useEffect(()=>{const N=I.current;if(!N)return;const G=qc(N,f);return()=>{typeof G=="function"&&G()}},[f]);const as=c.useRef({});Object.assign(as.current,{start:mo,move:xo,end:po,getReorder:()=>o,getDraggableInfo:()=>({hasDraggable:fe()})}),c.useEffect(()=>{const N=I.current;return N?Xc(N,as).destroy:void 0},[o,I.current]),c.useEffect(()=>{const N=I.current;return N?ts(N,{keys:ou({undo:L}),exec:G=>p.exec("hotkey",G)}).destroy:void 0},[p,L]);const Pt=c.useRef({scroll:p.getReactiveState().scroll});Pt.current.getWidth=()=>(m||0)-(Z?H:0),Pt.current.getHeight=()=>Oe,Pt.current.getScrollMargin=()=>ce.width+oe.width,c.useEffect(()=>{$c(os.current,Pt.current)},[]);const is=c.useRef(null);c.useEffect(()=>{const N=is.current;if(!N)return;const G=[];return G.push(It(N,()=>p.exec("focus-cell",{eventSource:"click"})).destroy),G.push(Wo(N,ho.current)),()=>G.forEach(te=>te())},[]);const bo=`wx-grid ${g?`wx-responsive-${g}`:""}`;return h.jsxs(h.Fragment,{children:[h.jsx("div",{className:"wx-4VuBwK2D "+bo,style:{"--header-height":`${ge}px`,"--footer-height":`${Se}px`,"--split-left-width":`${ce.width}px`,"--split-right-width":`${oe.width}px`},children:h.jsx("div",{ref:I,className:"wx-4VuBwK2D wx-table-box",style:wo,role:D?"treegrid":"grid","aria-colcount":J.data.length,"aria-rowcount":$.length,"aria-multiselectable":D&&r?!0:void 0,tabIndex:-1,children:h.jsxs("div",{ref:os,className:"wx-4VuBwK2D wx-scroll",style:{overflowX:Me?"scroll":"hidden",overflowY:Z?"scroll":"hidden"},onScroll:se,children:[e?h.jsx("div",{className:"wx-4VuBwK2D wx-header-wrapper",children:h.jsx(Qs,{contentWidth:ae,deltaLeft:J.dh,columns:J.header,columnStyle:l,bodyHeight:Oe-+n})}):null,h.jsxs("div",{ref:is,className:"wx-4VuBwK2D wx-body",style:{width:`${ae}px`,height:`${de}px`},onMouseDown:N=>he(N),children:[s?h.jsx(hu,{overlay:s}):null,h.jsx("div",{ref:rs,className:"wx-4VuBwK2D wx-data",style:{paddingTop:`${B.d}px`,paddingLeft:`${J.d}px`},children:$.map((N,G)=>{const te=C.indexOf(N.id)!==-1,me=R===N.id,ve="wx-row"+(d?" wx-autoheight":"")+(i?" "+i(N):"")+(te?" wx-selected":"")+(me?" wx-inactive":""),pe=d?{minHeight:`${V}px`}:{height:`${V}px`};return h.jsx("div",{className:"wx-4VuBwK2D "+ve,"data-id":N.id,"data-context-id":N.id,style:pe,role:"row","aria-rowindex":G,"aria-expanded":N.open,"aria-level":D?N.$level+1:void 0,"aria-selected":D?te:void 0,tabIndex:-1,children:J.data.map(ue=>ue.collapsed?h.jsx("div",{className:"wx-4VuBwK2D wx-cell wx-collapsed"},ue.id):E?.id===N.id&&E.column==ue.id?h.jsx(yu,{row:N,column:ue},ue.id):h.jsx(au,{row:N,column:ue,columnStyle:l,cellStyle:u,reorder:o,focusable:it?.row===N.id&&it?.column==ue.id},ue.id))},N.id)})})]}),n&&(b||[]).length?h.jsx(Qs,{type:"footer",contentWidth:ae,deltaLeft:J.df,columns:J.footer,columnStyle:l}):null]})})}),M?h.jsx(vu,{config:M,rowStyle:i,columnStyle:l,cellStyle:u,header:e,footer:n,reorder:o}):null]})}const Su=t=>t.split("-").map(e=>e?e.charAt(0).toUpperCase()+e.slice(1):"").join(""),Cu=c.forwardRef(function({data:t=[],columns:e=[],rowStyle:n=null,columnStyle:s=null,cellStyle:r=null,selectedRows:o,select:a=!0,multiselect:i=!1,header:l=!0,footer:u=!1,dynamic:d=null,overlay:f=null,reorder:m=!1,onReorder:x=null,autoRowHeight:g=!1,sizes:p,split:y,tree:w=!1,autoConfig:b=!1,init:k=null,responsive:v=null,sortMarks:C,undo:S=!1,...j},E){const D=c.useRef();D.current=j;const _=c.useMemo(()=>new Cc(ir),[]),M=c.useMemo(()=>_.in,[_]),L=c.useRef(null);L.current===null&&(L.current=new xr((W,U)=>{const z="on"+Su(W);D.current&&D.current[z]&&D.current[z](U)}),M.setNext(L.current));const H=c.useMemo(()=>({getState:_.getState.bind(_),getReactiveState:_.getReactive.bind(_),getStores:()=>({data:_}),exec:M.exec,setNext:W=>(L.current=L.current.setNext(W),L.current),intercept:M.intercept.bind(M),on:M.on.bind(M),detach:M.detach.bind(M),getRow:_.getRow.bind(_),getRowIndex:_.getRowIndex.bind(_),getColumn:_.getColumn.bind(_)}),[_,M]),[A,P]=c.useState(0),[K,Q]=c.useState(0),[ne,q]=c.useState(null),[V,I]=c.useState(null),R=c.useMemo(()=>{if(b&&!e.length&&t.length){const W=t[0],U=[];for(let z in W)if(z!=="id"&&z[0]!=="$"){let ee={id:z,header:z[0].toUpperCase()+z.slice(1)};typeof b=="object"&&(ee={...ee,...b}),U.push(ee)}return U}return(V&&V.columns)??e},[b,e,t,V]),F=c.useMemo(()=>(V&&V.sizes)??p,[V,p]),ie=c.useCallback(W=>{if(P(W.width),Q(W.height),v){const U=Object.keys(v).map(Number).sort((z,ee)=>z-ee).find(z=>W.width<=z)??null;U!==ne&&(I(v[U]),q(U))}},[v,ne]),le=c.useMemo(()=>{let W=!w;return es()||(W=!0),W?m:!1},[w,m]),ce=c.useContext(De.theme),oe=c.useRef(0);return c.useEffect(()=>{if(!oe.current)k&&k(H);else{const W=_.getState();_.init({data:t,columns:R,split:y||W.split,sizes:F||W.sizes,selectedRows:o||W.selectedRows,dynamic:d,tree:w,sortMarks:C||W.sortMarks,undo:S,_skin:ce,_select:a})}oe.current++},[_,t,R,y,F,o,d,w,C,S,ce,a,k,H]),oe.current===0&&_.init({data:t,columns:R,split:y||{left:0},sizes:F||{},selectedRows:o||[],dynamic:d,tree:w,sortMarks:C||{},undo:S,_skin:ce,select:a}),c.useImperativeHandle(E,()=>({...H}),[H]),h.jsx(Re.Provider,{value:H,children:h.jsx(Ft,{words:Ec,optional:!0,children:h.jsx(ku,{header:l,footer:u,overlay:f,rowStyle:n,columnStyle:s,cellStyle:r,reorder:le,onReorder:x,multiselect:i,autoRowHeight:g,clientWidth:A,clientHeight:K,responsiveLevel:ne,resize:ie})})})});function ju({item:t}){return h.jsxs("div",{tabIndex:-1,role:"menuitem","aria-label":t.hidden?`Show ${t.text} column`:`Hide ${t.text} column`,children:[h.jsx("div",{className:"wx-v13lZxja wx-icon"+(t.hidden?" wx-hidden":""),children:h.jsx("i",{className:"wx-v13lZxja wxi-eye"})}),h.jsx("span",{children:t.text})]})}function Mu({columns:t=null,api:e,children:n}){c.useEffect(()=>{Ac("table-header",ju)},[]);function s(l){for(let u=l.header.length-1;u>=0;u--){const d=l.header[u].text;if(d)return d}return l.id}function r(l){const u=l.action;u&&e.exec("hide-column",{id:u.id,mode:!u.hidden})}function o(l){return l}const a=nt(e,"_columns"),i=c.useMemo(()=>{if(e){const l=Array.isArray(a)?a:[];return(t?l.filter(u=>t[u.id]):l).map(u=>{const d=s(u);return{id:u.id,text:d,type:"table-header",hidden:u.hidden}})}else return[]},[e,t,a]);return h.jsx(no,{dataKey:"headerId",options:i,onClick:r,at:"point",resolver:o,children:typeof n=="function"?n():n})}Pn(Kc);function $u({row:t,column:e}){function n(r,o){return{justifyContent:o.align,paddingLeft:`${(r.$level-1)*20}px`}}const s=e&&e._cell;return h.jsxs("div",{className:"wx-pqc08MHU wx-content",style:n(t,e),children:[t.data||t.lazy?h.jsx("i",{className:`wx-pqc08MHU wx-toggle-icon wxi-menu-${t.open?"down":"right"}`,"data-action":"open-task"}):h.jsx("i",{className:"wx-pqc08MHU wx-toggle-placeholder"}),h.jsx("div",{className:"wx-pqc08MHU wx-text",children:s?h.jsx(s,{row:t,column:e}):t.text})]})}function Js({column:t,cell:e}){const n=c.useMemo(()=>t.id,[t?.id]);return e||t.id=="add-task"?h.jsx("div",{style:{textAlign:t.align},children:h.jsx("i",{className:"wx-9DAESAHW wx-action-icon wxi-plus","data-action":n})}):null}function _u(t){const{readonly:e,compactMode:n,width:s=0,display:r="all",columnWidth:o=0,onTableAPIChange:a}=t,[i,l]=ye(o),[u,d]=c.useState(),f=c.useContext(De.i18n),m=c.useMemo(()=>f.getGroup("gantt"),[f]),x=c.useContext(Ze),g=X(x,"scrollTop"),p=X(x,"cellHeight"),y=X(x,"_scrollTask"),w=X(x,"_selected"),b=X(x,"area"),k=X(x,"_tasks"),v=X(x,"_scales"),C=X(x,"columns"),S=X(x,"_sort"),j=X(x,"durationUnit"),E=c.useRef(null),D=c.useRef(!0),[_,M]=c.useState(null),L=c.useMemo(()=>!k||!b?[]:k.slice(b.start,b.end),[k,b]),H=c.useCallback(($,O)=>{if(O==="add-task")x.exec(O,{target:$,task:{text:m("New Task")},mode:"child",show:!0});else if(O==="open-task"){const Y=L.find(se=>se.id===$);(Y?.data||Y?.lazy)&&x.exec(O,{id:$,mode:!Y.open})}},[L]),A=c.useCallback($=>{const O=Tt($),Y=$.target.dataset.action;Y&&$.preventDefault(),O?Y==="add-task"||Y==="open-task"?H(O,Y):x.exec("select-task",{id:O,toggle:$.ctrlKey||$.metaKey,range:$.shiftKey,show:!0}):Y==="add-task"&&H(null,Y)},[x,H]),P=c.useRef(null),K=c.useRef(null),[Q,ne]=c.useState(0),[q,V]=c.useState(!1);c.useEffect(()=>{const $=K.current;if(!$||typeof ResizeObserver>"u")return;const O=()=>ne($.clientWidth);O();const Y=new ResizeObserver(O);return Y.observe($),()=>Y.disconnect()},[]);const I=c.useRef(null),R=c.useCallback($=>{const O=$.id,{before:Y,after:se}=$,he=$.onMove;let fe=Y||se,we=Y?"before":"after";if(he){if(we==="after"){const ke=x.getTask(fe);ke.data?.length&&ke.open&&(we="before",fe=ke.data[0].id)}I.current={id:O,[we]:fe}}else I.current=null;x.exec("move-task",{id:O,mode:we,target:fe,inProgress:he})},[x]),F=c.useMemo(()=>b?.from??0,[b]),ie=c.useMemo(()=>v?.height??0,[v]),le=c.useMemo(()=>!n&&r!=="grid"?(i??0)>(s??0):(i??0)>(Q??0),[n,r,i,s,Q]),ce=c.useMemo(()=>{const $={};return le&&r==="all"||r==="grid"&&le?$.width=i:r==="grid"&&($.width="100%"),$},[le,r,i]),oe=c.useMemo(()=>_&&!L.find($=>$.id===_.id)?[...L,_]:L,[L,_]),W=c.useMemo(()=>{let $=(C||[]).map(se=>{se={...se};const he=se.header;if(typeof he=="object"){const fe=he.text&&m(he.text);se.header={...he,text:fe}}else se.header=m(he);return se});const O=$.findIndex(se=>se.id==="text"),Y=$.findIndex(se=>se.id==="add-task");if(O!==-1&&($[O].cell&&($[O]._cell=$[O].cell),$[O].cell=$u),Y!==-1){$[Y].cell=$[Y].cell||Js;const se=$[Y].header;if(typeof se!="object"&&($[Y].header={text:se}),$[Y].header.cell=se.cell||Js,e)$.splice(Y,1);else if(n){const[he]=$.splice(Y,1);$.unshift(he)}}return $.length>0&&($[$.length-1].resize=!1),$},[C,m,e,n]),U=c.useMemo(()=>r==="all"?`${s}px`:r==="grid"?"calc(100% - 4px)":W.find($=>$.id==="add-task")?"50px":"0",[r,s,W]),z=c.useMemo(()=>{if(oe&&S?.length){const $={};return S.forEach(({key:O,order:Y},se)=>{$[O]={order:Y,...S.length>1&&{index:se}}}),$}return{}},[oe,S]),ee=c.useCallback(()=>W.some($=>$.flexgrow&&!$.hidden),[]),J=c.useMemo(()=>ee(),[ee,q]),ge=c.useMemo(()=>{let $=r==="chart"?W.filter(Y=>Y.id==="add-task"):W;const O=r==="all"?s:Q;if(!J){let Y=i,se=!1;if(W.some(he=>he.$width)){let he=0;Y=W.reduce((fe,we)=>(we.hidden||(he+=we.width,fe+=we.$width||we.width),fe),0),he>Y&&Y>O&&(se=!0)}if(se||Y<O){let he=1;return se||(he=(O-50)/(Y-50||1)),$.map(fe=>(fe.id!=="add-task"&&!fe.hidden&&(fe.$width||(fe.$width=fe.width),fe.width=fe.$width*he),fe))}}return $},[r,W,J,i,s,Q]),Se=c.useCallback($=>{if(!ee()){const O=ge.reduce((Y,se)=>($&&se.$width&&(se.$width=se.width),Y+(se.hidden?0:se.width)),0);O!==i&&l(O)}V(!0),V(!1)},[ee,ge,i,l]),Me=c.useCallback(()=>{W.filter(O=>O.flexgrow&&!O.hidden).length===1&&W.forEach(O=>{O.$width&&!O.flexgrow&&!O.hidden&&(O.width=O.$width)})},[]),Oe=c.useCallback($=>{if(!e){const O=Tt($),Y=jn($,"data-col-id");!(Y&&W.find(he=>he.id==Y))?.editor&&O&&x.exec("show-editor",{id:O})}},[x,e]),He=c.useCallback(()=>{D.current=!1},[]),Pe=c.useCallback($=>{D.current=!0,E.current=$.touches[0].clientY+(g??0)},[g]),Fe=c.useCallback($=>{if(D.current){const O=(E.current??0)-$.touches[0].clientY;return x.exec("scroll-chart",{top:O}),$.preventDefault(),!1}},[x]),ze=c.useMemo(()=>Array.isArray(w)?w.map($=>$.id):[],[w]);c.useEffect(()=>{const $=()=>He();return window.addEventListener("touchend",$),()=>window.removeEventListener("touchend",$)},[He]);const Ee=c.useCallback(()=>{if(P.current&&oe!==null){const $=P.current.querySelector(".wx-body");$&&($.style.top=-((g??0)-(F??0))+"px")}K.current&&(K.current.scrollTop=0)},[oe,g,F]);c.useEffect(()=>{P.current&&Ee()},[g,F,Ee]),c.useEffect(()=>{const $=P.current;if(!$)return;const O=$.querySelector(".wx-table-box .wx-body");if(!O||typeof ResizeObserver>"u")return;const Y=new ResizeObserver(()=>{Ee()});return Y.observe(O),()=>{Y.disconnect()}},[ge,ce,r,U,oe,Ee]),c.useEffect(()=>{if(!y||!u)return;const{id:$}=y,O=u.getState().focusCell;O&&O.row!==$&&P.current&&P.current.contains(document.activeElement)&&u.exec("focus-cell",{row:$,column:O.column})},[y,u]);const T=c.useCallback(({id:$})=>{if(e)return!1;x.getTask($).open&&x.exec("open-task",{id:$,mode:!1});const O=x.getState()._tasks.find(Y=>Y.id===$);if(M(O||null),!O)return!1},[x,e]),B=c.useCallback(({id:$,top:O})=>{I.current?R({...I.current,onMove:!1}):x.exec("drag-task",{id:$,top:O+(F??0),inProgress:!1}),M(null)},[x,R,F]),de=c.useCallback(({id:$,top:O,detail:Y})=>{Y&&R({...Y,onMove:!0}),x.exec("drag-task",{id:$,top:O+(F??0),inProgress:!0})},[x,R,F]);c.useEffect(()=>{const $=P.current;return $?Nc($,{start:T,touchStart:He,end:B,move:de,getTask:x.getTask}).destroy:void 0},[x,T,He,B,de]);const Z=c.useCallback($=>{const{key:O,isInput:Y}=$;if(!Y&&(O==="arrowup"||O==="arrowdown"))return $.eventSource="grid",x.exec("hotkey",$),!1;if(O==="enter"){const se=u?.getState().focusCell;if(se){const{row:he,column:fe}=se;fe==="add-task"?H(he,"add-task"):fe==="text"&&H(he,"open-task")}}},[x,H,u]),ae=c.useRef(null),be=()=>{ae.current={setTableAPI:d,handleHotkey:Z,sortVal:S,api:x,adjustColumns:Me,setColumnWidth:Se,tasks:L,durationUnitVal:j,onTableAPIChange:a}};be(),c.useEffect(()=>{be()},[d,Z,S,x,Me,Se,L,j,a]);const je=c.useCallback($=>{d($),$.intercept("hotkey",O=>ae.current.handleHotkey(O)),$.intercept("scroll",()=>!1),$.intercept("select-row",()=>!1),$.intercept("sort-rows",O=>{const Y=ae.current.sortVal,{key:se,add:he}=O,fe=Y?Y.find(ke=>ke.key===se):null;let we="asc";return fe&&(we=!fe||fe.order==="asc"?"desc":"asc"),x.exec("sort-tasks",{key:se,order:we,add:he}),!1}),$.on("resize-column",()=>{ae.current.setColumnWidth(!0)}),$.on("hide-column",O=>{O.mode||ae.current.adjustColumns(),ae.current.setColumnWidth()}),$.intercept("update-cell",O=>{const{id:Y,column:se,value:he}=O,fe=ae.current.tasks.find(we=>we.id===Y);if(fe){const we={...fe};let ke=he;ke&&!isNaN(ke)&&!(ke instanceof Date)&&(ke*=1),we[se]=ke,At(we,ae.current.durationUnitVal,!0,se),x.exec("update-task",{id:Y,task:we})}return!1}),a&&a($)},[]);return h.jsx("div",{className:"wx-rHj6070p wx-table-container",style:{flex:`0 0 ${U}`},ref:K,children:h.jsx("div",{ref:P,style:ce,className:"wx-rHj6070p wx-table",onTouchStart:Pe,onTouchMove:Fe,onClick:A,onDoubleClick:Oe,children:h.jsx(Cu,{init:je,sizes:{rowHeight:p,headerHeight:(ie??0)-1},rowStyle:$=>$.$reorder?"wx-rHj6070p wx-reorder-task":"wx-rHj6070p",columnStyle:$=>`wx-rHj6070p wx-text-${$.align}${$.id==="add-task"?" wx-action":""}`,data:oe,columns:ge,selectedRows:[...ze],sortMarks:z})})})}function Nu({borders:t=""}){const e=c.useContext(Ze),n=X(e,"cellWidth"),s=X(e,"cellHeight"),r=c.useRef(null),[o,a]=c.useState("#e4e4e4");c.useEffect(()=>{if(typeof getComputedStyle<"u"&&r.current){const l=getComputedStyle(r.current).getPropertyValue("--wx-gantt-border");a(l?l.substring(l.indexOf("#")):"#1d1e261a")}},[]);const i={width:"100%",height:"100%",background:n!=null&&s!=null?`url(${Fl(n,s,o,t)})`:void 0,position:"absolute"};return h.jsx("div",{ref:r,style:i})}function Eu(t){const{readonly:e,taskTemplate:n,useLink:s,useDrag:r,useProgress:o,barOnClick:a,barOnDoubleClick:i}=t,l=c.useContext(Ze),[u,d]=Jt(l,"_tasks"),[f,m]=Jt(l,"_links"),x=X(l,"area"),g=X(l,"_scales"),p=X(l,"taskTypes"),y=X(l,"baselines"),w=X(l,"_selected"),b=X(l,"_scrollTask"),k=c.useMemo(()=>{if(!x||!Array.isArray(u))return[];const T=x.start??0,B=x.end??0;return u.slice(T,B).map(de=>({...de}))},[d,x]),v=c.useMemo(()=>g.lengthUnitWidth,[g]),C=c.useRef(!1),[S,j]=c.useState(void 0),[E,D]=c.useState(null),_=c.useRef(null),[M,L]=c.useState(void 0),H=c.useRef(null),[A,P]=c.useState(0),K=c.useRef(null),Q=c.useMemo(()=>{const T=K.current;return!!(w.length&&T&&T.contains(document.activeElement))},[w,K.current]),ne=c.useMemo(()=>Q&&w[w.length-1]?.id,[Q,w]);c.useEffect(()=>{if(b&&Q&&b){const{id:T}=b,B=K.current?.querySelector(`.wx-bar[data-id='${T}']`);B&&B.focus({preventScroll:!0})}},[b]),c.useEffect(()=>{const T=K.current;if(T&&(P(T.offsetWidth||0),typeof ResizeObserver<"u")){const B=new ResizeObserver(de=>{de[0]&&P(de[0].contentRect.width)});return B.observe(T),()=>B.disconnect()}},[K.current]);const q=c.useCallback(()=>{document.body.style.userSelect="none"},[]),V=c.useCallback(()=>{document.body.style.userSelect=""},[]),I=c.useCallback((T,B,de)=>{if(de||(de=l.getTask(Et(T))),de.type==="milestone"||de.type=="summary")return"";const Z=T.getBoundingClientRect(),ae=(B.clientX-Z.left)/Z.width;let be=.2/(Z.width>200?Z.width/200:1);return ae<be?"start":ae>1-be?"end":""},[l]),R=c.useCallback((T,B)=>{const{clientX:de}=B,Z=Et(T),ae=l.getTask(Z),be=B.target.classList;if(!e){if(be.contains("wx-progress-marker")){const{progress:je}=l.getTask(Z);_.current={id:Z,x:de,progress:je,dx:0,node:T,marker:B.target},B.target.classList.add("wx-progress-in-drag")}else{const je=I(T,B,ae)||"move";D({id:Z,mode:je,x:de,dx:0,l:ae.$x,w:ae.$w})}q()}},[l,e,I,q]),F=c.useCallback(T=>{if(T.button!==0)return;const B=Te(T);B&&R(B,T)},[e,v,A,E,S]),ie=c.useCallback(T=>{const B=Te(T);B&&(H.current=setTimeout(()=>{L(!0),R(B,T.touches[0])},300))},[e]),le=c.useCallback(()=>{if(_.current){const{dx:T,id:B,marker:de,value:Z}=_.current;_.current=null,typeof Z<"u"&&T&&l.exec("update-task",{id:B,task:{progress:Z}}),de.classList.remove("wx-progress-in-drag"),C.current=!0,V()}else if(E){const{id:T,mode:B,dx:de,l:Z,w:ae,start:be}=E;if(D(null),be){const je=Math.round(de/v);if(!je)l.exec("drag-task",{id:T,width:ae,left:Z,inProgress:!1});else{let $={},O=l.getTask(T);B=="move"?($.start=O.start,$.end=O.end):$[B]=O[B],l.exec("update-task",{id:T,task:$,diff:je})}C.current=!0}V()}},[l,V,E,v]),ce=c.useCallback((T,B)=>{const{clientX:de}=B;if(!e)if(_.current){const{node:Z,x:ae,id:be}=_.current,je=_.current.dx=de-ae,$=Math.round(je/Z.offsetWidth*100);let O=_.current.progress+$;_.current.value=O=Math.min(Math.max(0,O),100),l.exec("update-task",{id:be,task:{progress:O},inProgress:!0})}else if(E){const{mode:Z,l:ae,w:be,x:je,id:$,start:O}=E,Y=de-je;if(!O&&Math.abs(Y)<20||Z==="start"&&be-Y<v||Z==="end"&&be+Y<v||Z=="move"&&(Y<0&&ae+Y<0||Y>0&&ae+be+Y>A))return;const se={...E,dx:Y};let he,fe;Z==="start"?(he=ae+Y,fe=be-Y):Z==="end"?(he=ae,fe=be+Y):Z==="move"&&(he=ae+Y,fe=be);let we={id:$,width:fe,left:he,inProgress:!0};l.exec("drag-task",we);const ke=l.getTask($);if(!se.start&&(Z=="move"&&ke.$x==ae||Z!="move"&&ke.$w==be)){C.current=!0,le();return}se.start=!0,D(se)}else{const Z=Te(T);if(Z){const ae=I(Z,B);Z.style.cursor=ae&&!e?"col-resize":"pointer"}}},[l,e,E,v,A,I]),oe=c.useCallback(T=>{ce(T,T)},[ce]),W=c.useCallback(T=>{M?(T.preventDefault(),ce(T,T.touches[0])):H.current&&(clearTimeout(H.current),H.current=null)},[M,ce]),U=c.useCallback(()=>{le()},[le]),z=c.useCallback(()=>{L(null),H.current&&(clearTimeout(H.current),H.current=null),le()},[le]);c.useEffect(()=>(window.addEventListener("mouseup",U),()=>{window.removeEventListener("mouseup",U)}),[U]);const ee=c.useCallback(T=>{if(!e){const B=Tt(T.target);B&&!T.target.classList.contains("wx-link")&&l.exec("show-editor",{id:B})}},[l,e]),J=["e2s","s2s","e2e","s2e"],ge=c.useCallback((T,B)=>J[(T?1:0)+(B?0:2)],[]),Se=c.useCallback((T,B)=>{const de=S.id,Z=S.start;return T===de?!0:!!f.find(ae=>ae.target==T&&ae.source==de&&ae.type===ge(Z,B))},[S,m,ge]),Me=c.useCallback(()=>{S&&j(null)},[S]),Oe=c.useCallback(T=>{if(C.current){C.current=!1;return}const B=Tt(T.target);if(B){const de=T.target.classList;if(de.contains("wx-link")){const Z=de.contains("wx-left");if(!S){j({id:B,start:Z});return}S.id!==B&&!Se(B,Z)&&l.exec("add-link",{link:{source:S.id,target:B,type:ge(S.start,Z)}})}else l.exec("select-task",{id:B,toggle:T.ctrlKey||T.metaKey,range:T.shiftKey})}Me()},[l,S,m]),He=c.useCallback(T=>({left:`${T.$x}px`,top:`${T.$y}px`,width:`${T.$w}px`,height:`${T.$h}px`}),[]),Pe=c.useCallback(T=>({left:`${T.$x_base}px`,top:`${T.$y_base}px`,width:`${T.$w_base}px`,height:`${T.$h_base}px`}),[]),Fe=c.useCallback(T=>{if(M||H.current)return T.preventDefault(),!1},[M]),ze=c.useCallback(T=>{let B=p.some(de=>T===de.id)?T:"task";return B!=="task"&&B!=="milestone"&&B!=="summary"&&(B=`task ${B}`),B},[p]),Ee=c.useCallback(T=>{l.exec(T.action,T.data)},[l]);return h.jsx("div",{className:"wx-GKbcLEGA wx-bars",style:{lineHeight:`${k.length?k[0].$h:0}px`},ref:K,onContextMenu:Fe,onMouseDown:F,onMouseMove:oe,onTouchStart:ie,onTouchMove:W,onTouchEnd:z,onClick:Oe,onDoubleClick:ee,onDragStart:T=>(T.preventDefault(),!1),children:k.map(T=>{if(T.$skip&&T.$skip_baseline)return null;const B=`wx-bar wx-${ze(T.type)}`+(M&&E&&T.id===E.id?" wx-touch":"")+(S&&S.id===T.id?" wx-selected":"")+(T.$reorder?" wx-reorder-task":""),de="wx-link wx-left"+(S?" wx-visible":"")+(!S||!Se(T.id,!0)?" wx-target":"")+(S&&S.id===T.id&&S.start?" wx-selected":""),Z="wx-link wx-right"+(S?" wx-visible":"")+(!S||!Se(T.id,!1)?" wx-target":"")+(S&&S.id===T.id&&!S.start?" wx-selected":"");return h.jsxs(c.Fragment,{children:[!T.$skip&&h.jsxs("div",{className:"wx-GKbcLEGA "+B,style:He(T),"data-tooltip-id":T.id,"data-id":T.id,tabIndex:ne===T.id?0:-1,onClick:ae=>a?.(ae,T),onDoubleClick:ae=>i?.(ae,T),children:[!e&&s?h.jsx("div",{className:"wx-GKbcLEGA "+de,children:h.jsx("div",{className:"wx-GKbcLEGA wx-inner"})}):null,T.type!=="milestone"?h.jsxs(h.Fragment,{children:[T.progress&&o?h.jsx("div",{className:"wx-GKbcLEGA wx-progress-wrapper",children:h.jsx("div",{className:"wx-GKbcLEGA wx-progress-percent",style:{width:`${T.progress}%`}})}):null,!e&&o?h.jsx("div",{className:"wx-GKbcLEGA wx-progress-marker",style:{left:`calc(${T.progress}% - 10px)`},children:T.progress}):null,n?h.jsx(n,{data:T,api:l,onAction:Ee}):h.jsx("div",{className:"wx-GKbcLEGA wx-content",children:T.text||""})]}):h.jsxs(h.Fragment,{children:[h.jsx("div",{className:"wx-GKbcLEGA wx-content"}),n?h.jsx(n,{data:T,api:l,onAction:Ee}):h.jsx("div",{className:"wx-GKbcLEGA wx-text-out",children:T.text})]}),!e&&s?h.jsx("div",{className:"wx-GKbcLEGA "+Z,children:h.jsx("div",{className:"wx-GKbcLEGA wx-inner"})}):null]}),y&&!T.$skip_baseline?h.jsx("div",{className:"wx-GKbcLEGA wx-baseline"+(T.type==="milestone"?" wx-milestone":""),style:Pe(T)}):null]},T.id)})})}function Tu(){const t=c.useContext(Ze),e=X(t,"_links");return h.jsx("svg",{className:"wx-dkx3NwEn wx-links",children:(e||[]).map(n=>h.jsx("polyline",{className:"wx-dkx3NwEn wx-line",points:n.$p},n.id))})}function Du(t){const{highlightTime:e}=t,n=c.useContext(Ze),s=X(n,"_scales"),r={width:`${(s&&s.width)!=null?s.width:0}px`};return h.jsx("div",{className:"wx-ZkvhDKir wx-scale",style:r,children:(s?.rows||[]).map((o,a)=>h.jsx("div",{className:"wx-ZkvhDKir wx-row",style:{height:`${o.height}px`},children:(o.cells||[]).map((i,l)=>{const u=e?e(i.date,i.unit):"",d=["wx-cell",i.css,u].filter(Boolean).join(" ");return h.jsx("div",{className:"wx-ZkvhDKir "+d,style:{width:`${i.width}px`},children:i.value},l)})},a))})}function Ru(t){const{readonly:e,useLink:n,useDrag:s,useProgress:r,barOnClick:o,barOnDoubleClick:a,fullWidth:i,fullHeight:l,taskTemplate:u,cellBorders:d,highlightTime:f}=t,m=c.useContext(Ze),[x,g]=Jt(m,"_selected"),p=X(m,"scrollLeft"),y=X(m,"scrollTop"),w=X(m,"cellHeight"),b=X(m,"cellWidth"),k=X(m,"_scales"),v=X(m,"_markers"),C=X(m,"_scrollTask"),S=X(m,"zoom"),[j,E]=c.useState(),D=c.useRef(null),_=1+(k?.rows?.length||0),M=c.useMemo(()=>{const R=[];return x&&x.length&&w&&x.forEach(F=>{R.push({height:`${w}px`,top:`${F.$y-3}px`})}),R},[g,w]),L=c.useMemo(()=>Math.max(j||0,l),[j,l]);c.useEffect(()=>{const R=D.current;R&&typeof y=="number"&&(R.scrollTop=y)},[y]);const H=()=>{A()};function A(R){const F=D.current;if(!F)return;const ie={};ie.left=F.scrollLeft,m.exec("scroll-chart",ie)}function P(){const R=D.current,ie=Math.ceil((j||0)/(w||1))+1,le=Math.floor((R&&R.scrollTop||0)/(w||1)),ce=Math.max(0,le-_),oe=le+ie+_,W=ce*(w||0);m.exec("render-data",{start:ce,end:oe,from:W})}c.useEffect(()=>{P()},[j,y,p]);const K=c.useCallback(R=>{if(!R)return;const{id:F,mode:ie}=R;if(ie.toString().indexOf("x")<0)return;const le=D.current;if(!le)return;const{clientWidth:ce}=le,oe=m.getTask(F);if(oe.$x+oe.$w<le.scrollLeft)m.exec("scroll-chart",{left:oe.$x-(b||0)}),le.scrollLeft=oe.$x-(b||0);else if(oe.$x>=ce+le.scrollLeft){const W=ce<oe.$w?b||0:oe.$w;m.exec("scroll-chart",{left:oe.$x-ce+W}),le.scrollLeft=oe.$x-ce+W}},[m,b,p]);c.useEffect(()=>{K(C)},[C]);function Q(R){if(S&&(R.ctrlKey||R.metaKey)){R.preventDefault();const F=D.current,ie=-Math.sign(R.deltaY),le=R.clientX-(F?F.getBoundingClientRect().left:0);m.exec("zoom-scale",{dir:ie,offset:le})}}function ne(R){const F=f(R.date,R.unit);return F?{css:F,width:R.width}:null}const q=c.useMemo(()=>k&&(k.minUnit==="hour"||k.minUnit==="day")&&f?k.rows[k.rows.length-1].cells.map(ne):null,[k,f]),V=c.useCallback(R=>{R.eventSource="chart",m.exec("hotkey",R)},[m]);c.useEffect(()=>{const R=D.current;if(!R)return;const F=()=>E(R.clientHeight);F();const ie=new ResizeObserver(()=>F());return ie.observe(R),()=>{ie.disconnect()}},[D.current]);const I=c.useRef(null);return c.useEffect(()=>{const R=D.current;if(R&&!I.current)return I.current=ts(R,{keys:{arrowup:!0,arrowdown:!0},exec:F=>V(F)}),()=>{I.current?.destroy(),I.current=null}},[]),c.useEffect(()=>{const R=D.current;if(!R)return;const F=Q;return R.addEventListener("wheel",F),()=>{R.removeEventListener("wheel",F)}},[Q]),h.jsxs("div",{className:"wx-mR7v2Xag wx-chart",tabIndex:-1,ref:D,onScroll:H,children:[h.jsx(Du,{highlightTime:f,scales:k}),v&&v.length?h.jsx("div",{className:"wx-mR7v2Xag wx-markers",style:{height:`${L}px`},children:v.map((R,F)=>h.jsx("div",{className:`wx-mR7v2Xag wx-marker ${R.css||"wx-default"}`,style:{left:`${R.left}px`},children:h.jsx("div",{className:"wx-mR7v2Xag wx-content",children:R.text})},F))}):null,h.jsxs("div",{className:"wx-mR7v2Xag wx-area",style:{width:`${i}px`,height:`${L}px`},children:[q?h.jsx("div",{className:"wx-mR7v2Xag wx-gantt-holidays",style:{height:"100%"},children:q.map((R,F)=>R?h.jsx("div",{className:"wx-mR7v2Xag "+R.css,style:{width:`${R.width}px`,left:`${F*R.width}px`}},F):null)}):null,h.jsx(Nu,{borders:d}),x&&x.length?x.map((R,F)=>R.$y?h.jsx("div",{className:"wx-mR7v2Xag wx-selected","data-id":R.id,style:M[F]},R.id):null):null,h.jsx(Tu,{}),h.jsx(Eu,{readonly:e,taskTemplate:u,useLink:n,useDrag:s,useProgress:r,barOnClick:o,barOnDoubleClick:a})]})]})}function Au(t){const{position:e="after",size:n=4,dir:s="x",minValue:r=0,maxValue:o=0,onMove:a,onDisplayChange:i,compactMode:l}=t,[u,d]=ye(t.value??0),[f,m]=ye(t.display??"all");function x(M){let L=0;e=="center"?L=n/2:e=="before"&&(L=n);const H={size:[n+"px","auto"],p:[M-L+"px","0px"],p2:["auto","0px"]};if(s!="x")for(let A in H)H[A]=H[A].reverse();return H}const[g,p]=c.useState(!1),y=c.useRef(0),w=c.useRef();function b(M){return s=="x"?M.clientX:M.clientY}const k=c.useCallback(M=>{const L=w.current+b(M)-y.current;(!r||r<=L)&&(!o||o>=L)&&(d(L),a(L))},[]),v=c.useCallback(()=>{document.body.style.cursor="",document.body.style.userSelect="",p(!1),window.removeEventListener("mousemove",k),window.removeEventListener("mouseup",v)},[k]),C=c.useMemo(()=>f!=="all"?"auto":s=="x"?"ew-resize":"ns-resize",[f,s]),S=c.useCallback(M=>{y.current=b(M),w.current=u,p(!0),document.body.style.cursor=C,document.body.style.userSelect="none",window.addEventListener("mousemove",k),window.addEventListener("mouseup",v)},[C,k,v,u]);function j(){let M;l?M=f==="chart"?"grid":"chart":M=f==="all"?"chart":"all",m(M),i(M)}function E(){let M;l?M=f==="grid"?"chart":"grid":M=f==="all"?"grid":"all",m(M),i(M)}const D=c.useMemo(()=>x(u),[u,e,n,s]),_=["wx-resizer",`wx-resizer-${s}`,`wx-resizer-display-${f}`,g?"wx-resizer-active":""].filter(Boolean).join(" ");return h.jsxs("div",{className:"wx-pFykzMlT "+_,onMouseDown:S,style:{width:D.size[0],height:D.size[1],cursor:C},children:[h.jsxs("div",{className:"wx-pFykzMlT wx-button-expand-box",children:[h.jsx("div",{className:"wx-pFykzMlT wx-button-expand-content wx-button-expand-left",children:h.jsx("i",{className:"wx-pFykzMlT wxi-menu-left",onClick:j})}),h.jsx("div",{className:"wx-pFykzMlT wx-button-expand-content wx-button-expand-right",children:h.jsx("i",{className:"wx-pFykzMlT wxi-menu-right",onClick:E})})]}),h.jsx("div",{className:"wx-pFykzMlT wx-resizer-line"})]})}const Iu=650;function io(t){let e;function n(){e=new ResizeObserver(r=>{for(let o of r)if(o.target===document.body){let a=o.contentRect.width<=Iu;t(a)}}),e.observe(document.body)}function s(){e&&(e.disconnect(),e=null)}return{observe:n,disconnect:s}}function Lu(t){const{taskTemplate:e,readonly:n,useLink:s,useDrag:r,useProgress:o,barOnClick:a,barOnDoubleClick:i,cellBorders:l,highlightTime:u,onTableAPIChange:d}=t,f=c.useContext(Ze),m=X(f,"_tasks"),x=X(f,"_scales"),g=X(f,"cellHeight"),p=X(f,"columns"),y=X(f,"_scrollTask"),[w,b]=c.useState(!1);let[k,v]=c.useState(0);const[C,S]=c.useState(void 0),[j,E]=c.useState(void 0),[D,_]=c.useState(void 0),[M,L]=c.useState("all"),H=c.useRef(null),A=c.useCallback(z=>{b(ee=>(z!==ee&&(z?(H.current=M,M==="all"&&L("grid")):(!H.current||H.current==="all")&&L("all")),z))},[M]);c.useEffect(()=>{const z=io(A);return z.observe(),()=>{z.disconnect()}},[A]);const P=c.useMemo(()=>{let z;return p.every(ee=>ee.width&&!ee.flexgrow)?z=p.reduce((ee,J)=>ee+parseInt(J.width),0):w&&M==="chart"?z=parseInt(p.find(ee=>ee.id==="action")?.width)||50:z=440,k=z,z},[p,w,M]);c.useEffect(()=>{v(P)},[P]);const K=c.useMemo(()=>(C??0)-(D??0),[C,D]),Q=c.useMemo(()=>x.width,[x]),ne=c.useMemo(()=>m.length*g,[m,g]),q=c.useMemo(()=>x.height+ne+K,[x,ne,K]),V=c.useMemo(()=>k+Q,[k,Q]),I=c.useRef(null),R=c.useCallback(()=>{Promise.resolve().then(()=>{if((C??0)>(V??0)){const z=(C??0)-k;f.exec("expand-scale",{minWidth:z})}})},[C,V,k,f]);c.useEffect(()=>{let z;return I.current&&(z=new ResizeObserver(R),z.observe(I.current)),()=>{z&&z.disconnect()}},[I.current,R]);const F=c.useRef(null),ie=c.useRef(null),le=c.useCallback(()=>{const z=F.current;z&&f.exec("scroll-chart",{top:z.scrollTop})},[f]),ce=c.useRef({rTasks:[],rScales:{height:0},rCellHeight:0,scrollSize:0,ganttDiv:null,ganttHeight:0});c.useEffect(()=>{ce.current={rTasks:m,rScales:x,rCellHeight:g,scrollSize:K,ganttDiv:F.current,ganttHeight:j??0}},[m,x,g,K,j]);const oe=c.useCallback(z=>{if(!z)return;const{rTasks:ee,rScales:J,rCellHeight:ge,scrollSize:Se,ganttDiv:Me,ganttHeight:Oe}=ce.current;if(!Me)return;const{id:He}=z,Pe=ee.findIndex(Fe=>Fe.id===He);if(Pe>-1){const Fe=Oe-J.height,ze=Pe*ge,Ee=Me.scrollTop;let T=null;ze<Ee?T=ze:ze+ge>Ee+Fe&&(T=ze-Fe+ge+Se),T!==null&&(f.exec("scroll-chart",{top:Math.max(T,0)}),F.current.scrollTop=Math.max(T,0))}},[f]);c.useEffect(()=>{oe(y)},[y]),c.useEffect(()=>{const z=F.current;if(!z)return;const ee=()=>{E(z.offsetHeight),S(z.offsetWidth)};ee();const J=new ResizeObserver(ee);return J.observe(z),()=>J.disconnect()},[F.current]),c.useEffect(()=>{const z=ie.current;if(!z)return;const ee=()=>{_(z.offsetWidth)};ee();const J=new ResizeObserver(ee);return J.observe(z),()=>J.disconnect()},[ie.current]);const W=c.useRef(null),U=c.useRef(null);return c.useEffect(()=>{if(U.current)return;const z=W.current;if(z)return U.current=ts(z,{keys:{"ctrl+c":!0,"ctrl+v":!0,"ctrl+x":!0,"ctrl+d":!0,backspace:!0},exec:ee=>{ee.isInput||f.exec("hotkey",ee)}}),()=>{U.current?.destroy(),U.current=null}},[]),h.jsx("div",{className:"wx-jlbQoHOz wx-gantt",ref:F,onScroll:le,children:h.jsx("div",{className:"wx-jlbQoHOz wx-pseudo-rows",style:{height:q,width:"100%"},ref:ie,children:h.jsx("div",{className:"wx-jlbQoHOz wx-stuck",style:{height:j,width:D},children:h.jsxs("div",{tabIndex:0,className:"wx-jlbQoHOz wx-layout",ref:W,children:[p.length?h.jsxs(h.Fragment,{children:[h.jsx(_u,{display:M,compactMode:w,columnWidth:P,width:k,readonly:n,fullHeight:ne,onTableAPIChange:d}),h.jsx(Au,{value:k,display:M,compactMode:w,minValue:"50",maxValue:"800",onMove:z=>v(z),onDisplayChange:z=>L(z)})]}):null,h.jsx("div",{className:"wx-jlbQoHOz wx-content",ref:I,children:h.jsx(Ru,{readonly:n,useDrag:r,useLink:s,useProgress:o,barOnClick:a,barOnDoubleClick:i,fullWidth:Q,fullHeight:ne,taskTemplate:e,cellBorders:l,highlightTime:u})})]})})})})}const Hu=t=>t.split("-").map(e=>e?e.charAt(0).toUpperCase()+e.slice(1):"").join(""),Fu=[{unit:"month",step:1,format:"MMMM yyy"},{unit:"day",step:1,format:"d"}],Wu=c.forwardRef(function({taskTemplate:e=null,markers:n=[],taskTypes:s=Kr,tasks:r=[],selected:o=[],activeTask:a=null,links:i=[],scales:l=Fu,columns:u=Yr,start:d=null,end:f=null,lengthUnit:m="day",durationUnit:x="day",cellWidth:g=100,cellHeight:p=38,scaleHeight:y=36,readonly:w=!1,cellBorders:b="full",zoom:k=!1,baselines:v=!1,highlightTime:C=null,init:S=null,autoScale:j=!0,unscheduledTasks:E=!1,useLink:D=!0,useDrag:_=!0,useProgress:M=!0,barOnClick:L=null,barOnDoubleClick:H=null,...A},P){const K=c.useRef();K.current=A;const Q=c.useMemo(()=>new Hl(ir),[]),ne=c.useMemo(()=>Q.in,[Q]),q=c.useRef(null);q.current===null&&(q.current=new xr((le,ce)=>{const oe="on"+Hu(le);K.current&&K.current[oe]&&K.current[oe](ce)}),ne.setNext(q.current));const[V,I]=c.useState(null),R=c.useRef(null);R.current=V;const F=c.useMemo(()=>({getState:Q.getState.bind(Q),getReactiveState:Q.getReactive.bind(Q),getStores:()=>({data:Q}),exec:ne.exec,setNext:le=>(q.current=q.current.setNext(le),q.current),intercept:ne.intercept.bind(ne),on:ne.on.bind(ne),detach:ne.detach.bind(ne),getTask:Q.getTask.bind(Q),serialize:Q.serialize.bind(Q),getTable:le=>le?new Promise(ce=>setTimeout(()=>ce(R.current),1)):R.current}),[Q,ne]);c.useImperativeHandle(P,()=>({...F}),[F]);const ie=c.useRef(0);return c.useEffect(()=>{ie.current?Q.init({tasks:r,links:i,start:d,columns:u,end:f,lengthUnit:m,cellWidth:g,cellHeight:p,scaleHeight:y,scales:l,taskTypes:s,zoom:k,selected:o,activeTask:a,baselines:v,autoScale:j,unscheduledTasks:E,markers:n,durationUnit:x}):S&&S(F),ie.current++},[r,i,d,u,f,m,g,p,y,l,s,k,o,a,v,j,E,n,x]),ie.current===0&&Q.init({tasks:r,links:i,start:d,columns:u,end:f,lengthUnit:m,cellWidth:g,cellHeight:p,scaleHeight:y,scales:l,taskTypes:s,zoom:k,selected:o,activeTask:a,baselines:v,autoScale:j,unscheduledTasks:E,markers:n,durationUnit:x}),h.jsx(Ft,{words:ln,optional:!0,children:h.jsx(Ze.Provider,{value:F,children:h.jsx(Lu,{taskTemplate:e,readonly:w,useDrag:_,useLink:D,useProgress:M,barOnClick:L,barOnDoubleClick:H,cellBorders:b,highlightTime:C,onTableAPIChange:I})})})});function Ou({appearance:t="primary",icon:e="",onClick:n}){return h.jsx("button",{className:`wx-TyZ1fHBj wx-button ${t}`,onClick:n,children:e?h.jsx("i",{className:`wx-TyZ1fHBj wx-button-icon ${e}`}):null})}class Pu{constructor(){this.store=new Map}limit(e){this._scope=e}isActive(){return!this._scope||this._scope()}add(e,n){this.store.set(e.toLowerCase().replace(/[ ]/g,""),n)}}const xt=[],zu={subscribe:t=>{Vu();const e=new Pu;return xt.push(e),t(e),()=>{const n=xt.findIndex(s=>s===e);n>=0&&xt.splice(n,1)}}};var Zs=!1;function Vu(){Zs||(Zs=!0,document.addEventListener("keydown",t=>{if(xt.length&&(t.ctrlKey||t.altKey||t.metaKey||t.shiftKey||t.key.length>1||t.key===" ")){const e=[];t.ctrlKey&&e.push("ctrl"),t.altKey&&e.push("alt"),t.metaKey&&e.push("meta"),t.shiftKey&&e.push("shift");let n=t.key.toLocaleLowerCase();t.key===" "&&(n="space"),e.push(n);const s=e.join("+");for(let r=xt.length-1;r>=0;r--){const o=xt[r],a=o.store.get(s)||o.store.get(n),i=t.target.tagName;if(a&&i!=="INPUT"&&i!=="TEXTAREA"&&o.isActive()){a(t),t.preventDefault();return}}}}))}function Yu({hotkey:t=null,children:e}){const n=c.useRef(null),[s,r]=c.useState(!1),o=c.useRef(s);c.useEffect(()=>{o.current=s},[s]);const a=c.useRef(()=>{const i=n.current,l=!o.current;l&&i?i.requestFullscreen():o.current&&document.exitFullscreen(),r(l)});return c.useEffect(()=>{t&&zu.subscribe(i=>i.add(t,a.current))},[]),c.useEffect(()=>{const i=()=>{r(document.fullscreenElement===n.current)};return document.addEventListener("fullscreenchange",i),()=>{document.removeEventListener("fullscreenchange",i)}},[]),h.jsxs("div",{tabIndex:0,className:"wx-KG2RkQhB wx-fullscreen",ref:n,children:[e,h.jsx("div",{className:"wx-KG2RkQhB wx-fullscreen-icon",children:h.jsx(Ou,{appearance:"transparent",icon:`wxi-${s?"collapse":"expand"}`,onClick:()=>a.current()})})]})}const lo={};function Gu(t){return lo[t]||t}function kt(t,e){lo[t]=e}function co({menu:t=!1}){return h.jsx("div",{className:`wx-z1qpqrvg wx-separator${t?"-menu":""}`,children:" "})}function uo(){return h.jsx("div",{className:"wx-1IhFzpJV wx-spacer"})}const Bu=({key:t,text:e,...n})=>n;function ss(t){const{item:e={},menu:n=!1,values:s,onClick:r,onChange:o}=t,a=c.useMemo(()=>Gu(e.comp||"label"),[e]),i=c.useCallback(()=>{e&&e.handler&&e.handler(e),r&&r({item:e})},[e,r]),l=c.useMemo(()=>e&&e.key&&s?s[e.key]:void 0,[e,s]),u=c.useCallback(({value:f})=>{e&&e.handler&&e.handler(e,f),o&&o({value:f,item:e})},[e,o]),d=c.useMemo(()=>n?e?e.menuText||e.text:void 0:e?e.text:void 0,[n,e]);if(e&&e.comp=="spacer")return h.jsx(uo,{});if(e&&e.comp=="separator")return h.jsx(co,{menu:n});{const f=a,m=["wx-tb-element",e&&e.css?e.css:"",e&&e.spacer?"wx-spacer":"",n?"wx-menu":""].filter(Boolean).join(" ");return h.jsx("div",{className:"wx-KVAsgMam "+m,"data-id":e?e.id:void 0,children:h.jsx(f,{value:l,onChange:u,onClick:i,text:d,menu:n,...Bu(e)})})}}function rn({item:t,values:e=null,menu:n=!1,onChange:s,onClick:r}){const[o,a]=c.useState(!0),i=()=>a(!0),l=()=>a(!1),u=f=>{i(),r&&r(f)},d=["wx-wSVFAGym","wx-tb-group",t.css||"",t.layout=="column"?"wx-column":"",t.collapsed&&!n?"wx-group-collapsed":""].filter(Boolean).join(" ");return h.jsx("div",{className:d,children:t.collapsed&&!n?h.jsxs(h.Fragment,{children:[h.jsxs("div",{className:"wx-wSVFAGym wx-collapsed",onClick:l,children:[t.icon?h.jsx("i",{className:`wx-wSVFAGym icon ${t.icon}`}):null,t.text?h.jsx("div",{className:"wx-wSVFAGym wx-label-text",children:t.text}):null,t.text&&!t.icon?h.jsx("i",{className:"wx-wSVFAGym wx-label-arrow wxi-angle-down"}):null]}),o?null:h.jsx(bt,{width:"",oncancel:i,children:h.jsx("div",{className:"wx-wSVFAGym wx-drop-group",children:h.jsx(rn,{item:{...t,text:"",collapsed:!1},values:e,menu:n,onChange:s,onClick:u})})})]}):h.jsxs(h.Fragment,{children:[h.jsx("div",{className:"wx-wSVFAGym wx-tb-body",children:t.items.map((f,m)=>f.items?h.jsx(rn,{item:f,values:e,onClick:u,onChange:s},f.id||m):h.jsx(ss,{item:f,values:e,onClick:u,onChange:s},f.id||m))}),t.text?h.jsx("div",{className:"wx-wSVFAGym wx-label",children:t.text}):null]})})}function Ku({items:t=[],css:e,values:n,width:s,onClick:r,onChange:o}){const[a,i]=c.useState(void 0),l=c.useRef(null);function u(){i(null)}function d(){i(!0)}function f(m){u(),r&&r(m)}return h.jsxs("div",{className:`wx-Yo6BuX0p wx-menu ${e||""}`,ref:l,"data-id":"$menu",children:[h.jsx(rt,{icon:"wxi-dots-h",onClick:d}),a?h.jsx(bt,{width:`${s}px`,onCancel:u,children:h.jsx("div",{className:"wx-Yo6BuX0p wx-drop-menu",children:t.map((m,x)=>m.items?h.jsx(rn,{item:m,values:n,menu:!0,onClick:f,onChange:o},m.id||x):h.jsx(ss,{item:m,values:n,menu:!0,onClick:f,onChange:o},m.id||x))})}):null]})}function qu(t){return t.forEach(e=>{e.id||(e.id=Ge())}),t}function Wn(t){const{items:e,menuCss:n="",css:s="",values:r,overflow:o="menu",onClick:a,onChange:i}=t,[l,u]=ye(e||[]),[d,f]=ye(r||null),m=c.useMemo(()=>qu(l),[l]),x=c.useRef(null),g=c.useRef(-1),[p,y]=c.useState([]),w=c.useRef(m);c.useEffect(()=>{w.current=m},[l]);const b=c.useRef(o);c.useEffect(()=>{b.current=o},[o]);const k=c.useRef(p);c.useEffect(()=>{k.current=p},[p]);const v=c.useRef(!1);function C(_){d&&(d[_.item.key]=_.value,f({...d})),i&&i(_)}function S(){const _=x.current;if(!_)return 0;const M=_.children,L=w.current||[];let H=0;for(let A=0;A<L.length;A++)L[A].comp!=="spacer"&&(H+=M[A].clientWidth,L[A].comp==="separator"&&(H+=8));return H}function j(){const _=x.current,M=w.current||[];if(_){for(let L=M.length-1;L>=0;L--)if(M[L].items&&!M[L].collapsed){M[L].collapsed=!0,M[L].$width=_.children[L].offsetWidth,v.current=!0,u([...M]);return}}}function E(_){const M=x.current,L=w.current||[];if(M){for(let H=0;H<L.length;H++)if(L[H].collapsed&&L[H].$width){L[H].$width-M.children[H].offsetWidth<_+10&&(L[H].collapsed=!1,v.current=!0),u([...L]);return}}}function D(){const _=x.current;if(!_)return;const M=w.current||[],L=b.current;if(L==="wrap")return;const H=_.clientWidth;if(_.scrollWidth>H){if(L==="collapse")return j();const A=_.children;let P=0;for(let K=0;K<M.length;K++){if(P+=A[K].clientWidth,M[K].comp==="separator"&&(P+=8),P>H-40){if(g.current===K)return;g.current=K;const Q=[];for(let ne=K;ne<M.length;ne++)Q.push(M[ne]),A[ne].style.visibility="hidden";K>0&&M[K-1].comp==="separator"&&(A[K-1].style.visibility="hidden"),y(Q);break}A[K].style.visibility=""}}else{const A=H-S();if(A<=0)return;if(L==="collapse")return E(A);if((k.current||[]).length){g.current=null;const P=_.children;for(let K=0;K<M.length;K++)P[K].style.visibility="";y([])}}}return c.useEffect(()=>{v.current&&(v.current=!1,D())},[l]),c.useEffect(()=>{const _=new ResizeObserver(()=>D());return x.current&&_.observe(x.current),()=>{_.disconnect()}},[]),h.jsxs("div",{className:`wx-VdPSJj8y wx-toolbar ${s||""} ${o==="wrap"?"wx-wrap":""}`,ref:x,children:[m.map(_=>_.items?h.jsx(rn,{item:_,values:d,onClick:a,onChange:C},_.id):h.jsx(ss,{item:_,values:d,onClick:a,onChange:C},_.id)),!!p.length&&h.jsx(Ku,{items:p,css:n,values:d,onClick:a,onChange:C})]})}function Uu(t){const{icon:e,text:n="",css:s,type:r,disabled:o,menu:a,onClick:i}=t;return a?h.jsxs("div",{className:"wx-HXpG4gnx wx-item",onClick:i,children:[h.jsx("i",{className:`wx-HXpG4gnx ${e||"wxi-empty"} ${s||""}`}),n]}):h.jsx(rt,{icon:e,type:r,css:s,text:n,disabled:o,onClick:i})}function Qu(t){const{text:e,value:n,children:s}=t;return s?h.jsx("div",{className:"wx-PTEZGYcj wx-label",children:s()}):h.jsx("div",{className:"wx-PTEZGYcj wx-label",children:n||e})}function Xu(t){const{icon:e,text:n,css:s,type:r,disabled:o,menu:a,onClick:i}=t;return a?h.jsxs("div",{className:"wx-3cuSqONJ wx-item",onClick:i,children:[e?h.jsx("i",{className:`wx-3cuSqONJ ${e||""} ${s||""}`}):null,n]}):h.jsx(rt,{icon:e,type:r,css:s,title:n,disabled:o,onClick:i})}function Ju({id:t="",text:e="",css:n="",icon:s="",onClick:r}){function o(){r&&r({id:t})}return h.jsxs("div",{className:`wx-U0Bx7pIR wx-label ${n}`,onClick:o,children:[s?h.jsx("i",{className:"wx-U0Bx7pIR "+s}):null,e]})}kt("button",Uu);kt("separator",co);kt("spacer",uo);kt("label",Qu);kt("item",Ju);kt("icon",Xu);function Zu({api:t=null,items:e=[...Ln]}){const n=c.useContext(De.i18n),s=c.useMemo(()=>n||yt(ln),[n]),r=c.useMemo(()=>s.getGroup("gantt"),[s]),o=nt(t,"_selected"),a=nt(t,"_tasks"),i=c.useMemo(()=>e.map(u=>{let d={...u,disabled:!1};return d.handler=Jn(Ln,d.id)?f=>ft(t,f.id,null,r):d.handler,d.text&&(d.text=r(d.text)),d.menuText&&(d.menuText=r(d.menuText)),d}),[e,t,r]),l=c.useMemo(()=>t&&o?.length?i.map(u=>{if(!u.check)return u;const d=o.some(f=>!u.check(f,a));return{...u,disabled:d}}):[{...i[0],disabled:!1}],[t,o,a,i]);return n?h.jsx(Wn,{items:l}):h.jsx(De.i18n.Provider,{value:s,children:h.jsx(Wn,{items:l})})}const ed="en-US",td={monthFull:["January","February","March","April","May","June","July","August","September","October","November","December"],monthShort:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dayFull:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],dayShort:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],hours:"Hours",minutes:"Minutes",done:"Done",clear:"Clear",today:"Today",am:["am","AM"],pm:["pm","PM"],weekStart:0,clockFormat:24},nd={ok:"OK",cancel:"Cancel",select:"Select","No data":"No data","Rows per page":"Rows per page","Total pages":"Total pages"},sd={timeFormat:"%H:%i",dateFormat:"%m/%d/%Y",monthYearFormat:"%F %Y",yearFormat:"%Y"},fo={core:nd,calendar:td,formats:sd,lang:ed},rd=c.forwardRef(function({options:e,api:n=null,resolver:s=null,filter:r=null,at:o="point",children:a,onClick:i,css:l},u){const d=c.useMemo(()=>e??[...In],[e]),[f]=ye(d),m=c.useRef(null),x=c.useRef(null),g=c.useContext(De.i18n),p=c.useMemo(()=>g||yt({...ln,...fo}),[g]),y=c.useMemo(()=>p.getGroup("gantt"),[p]),w=nt(n,"taskTypes"),b=nt(n,"_tasks"),k=nt(n,"selected"),v=nt(n,"_selected");c.useEffect(()=>{n&&(n.on("scroll-chart",()=>{m.current&&m.current.show&&m.current.show()}),n.on("drag-task",()=>{m.current&&m.current.show&&m.current.show()}))},[n]);function C(A){return A.map(P=>(P={...P},P.text&&(P.text=y(P.text)),P.subtext&&(P.subtext=y(P.subtext)),P.data&&(P.data=C(P.data)),P))}function S(){const A=f.find(P=>P.id==="convert-task");return A&&(A.data=[],(w||[]).forEach(P=>{A.data.push(A.dataFactory(P))})),C(f)}const j=c.useMemo(()=>n?S():null,[n,f,w,y]),E=c.useMemo(()=>v&&v.length?v:[],[v]),D=c.useCallback((A,P)=>{let K=A?n?.getTask(A):null;if(s){const Q=s(A,P);K=Q===!0?K:Q}return K&&(x.current=K.id,(!Array.isArray(k)||!k.includes(K.id))&&n&&n.exec&&n.exec("select-task",{id:K.id})),K},[n,s,k]),_=c.useCallback(A=>{const P=A.action;P&&(Jn(In,P.id)&&ft(n,P.id,x.current,y),i&&i(A))},[n,y,i]),M=c.useCallback((A,P)=>{const K=E.length?E:P?[P]:[];let Q=r?r(A,P):!0;if(A.check&&Q){const ne=K.some(q=>!A.check(q,b));A.css=ne?"wx-disabled":""}return Q},[r,E,b]);c.useImperativeHandle(u,()=>({show:(A,P)=>{m.current&&m.current.show&&m.current.show(A,P)}}));const L=c.useCallback(A=>{m.current&&m.current.show&&m.current.show(A)},[]),H=h.jsxs(h.Fragment,{children:[h.jsx(no,{filter:M,options:j,dataKey:"id",resolver:D,onClick:_,at:o,ref:m,css:l}),h.jsx("span",{onContextMenu:L,"data-menu-ignore":"true",children:typeof a=="function"?a():a})]});if(!g&&De.i18n?.Provider){const A=De.i18n.Provider;return h.jsx(A,{value:p,children:H})}return H}),On={};function er(t){return typeof t<"u"?On[t]||t:On.text}function Le(t,e){On[t]=e}const od={editor:{}};function vn(t){const{editors:e,data:n,css:s="",errors:r,focus:o=!1,onClick:a,children:i,onChange:l}=t,u=c.useRef(null);c.useEffect(()=>{if(o){const x=document.activeElement;if(x&&u.current&&u.current.contains(x))return;const g=u.current?u.current.querySelector("input:not([disabled]), textarea:not([disabled]), select:not([disabled])"):null;g&&setTimeout(()=>{typeof g.select=="function"&&g.select(),typeof g.focus=="function"&&g.focus()},300)}},[]);const d=c.useContext(De.i18n),f=c.useMemo(()=>d.getGroup("editor"),[d]),m=c.useMemo(()=>e.config[0].comp==="readonly"&&e.config.every(x=>!Object.keys(n).includes(x.key)),[e,n]);return h.jsxs("div",{className:"wx-s2aE1xdZ wx-sections "+s,ref:u,children:[i,m?h.jsx("div",{className:"wx-s2aE1xdZ wx-overlay",children:f("No data")}):null,e.config.map(x=>{if(!x.hidden){const{key:g,onChange:p,...y}=x;if(x.comp==="readonly"||x.comp==="section"){const w=er(x.comp);return h.jsx(w,{fieldKey:g,label:x.label,value:n[g],...y,onClick:a},g)}else{const w=er(x.comp);return h.jsxs("div",{children:[h.jsx(Dt,{label:x.labelTemplate?x.labelTemplate(n[g]):x.label??"",required:x.required,children:({id:b})=>h.jsx(w,{fieldKey:g,...y,onChange:p||(k=>{l&&l({value:k.value,key:g,input:k.input})}),id:b,label:void 0,error:r&&r[g],value:n[g]},g)}),r&&r[g]&&x.validationMessage?h.jsx("div",{className:"wx-s2aE1xdZ wx-message",children:x.validationMessage}):null]},g)}}return null})]})}function ad(t){if(typeof t=="string"&&t.includes(".")){const e=t.split(".");return n=>{let s=n;return e.forEach(r=>{s=s[r]}),s}}return e=>e[t]}function id(t){if(typeof t=="string"&&t.includes(".")){const e=t.split(".");return(n,s)=>{let r=n;e.forEach((o,a)=>{a===e.length-1?r[o]=s:r=r[o]})}}return(e,n)=>e[t]=n}function ld(t){const e=t.map(a=>{const i={...a};return a.config&&Object.assign(i,a.config),i.key=a.key||ka(),i.setter=a.setter||id(a.key),i.getter=a.getter||ad(a.key),i}),n=a=>{const i={};return e.forEach(l=>{l.comp!=="section"&&(l.getter?i[l.key]=l.getter(a):i[l.key]=a[l.key])}),i},s=(a,i,l)=>((l.length?l.map(u=>e.find(d=>d.key===u)):e).forEach(u=>{u.setter?u.setter(a,i[u.key]):a[u.key]=i[u.key]}),a),r=(a,i)=>{const l=n(a),u=[];return e.forEach(d=>{const f=l[d.key],m=i[d.key];!cn(f,m)&&(f!==void 0||m)&&u.push(d.key)}),u},o=(a,i,l)=>{let u=0;const d={};return(i?.length?i.map(f=>e.find(m=>m.key===f)):e).forEach(f=>{f.required&&!a[f.key]?(d[f.key]={errorType:"required"},f.validationMessage=f.validationMessage??l("This field is required"),u++):f.validation&&!f.validation(a[f.key])&&(d[f.key]={errorType:"validation"},f.validationMessage=f.validationMessage??l("Invalid value"),u++)}),u>0?d:null};return{config:e.filter(a=>a.comp!=="hidden"),getValues:n,setValues:s,diff:r,validateValues:o}}function cd({values:t,items:e,css:n,activeBatch:s,autoSave:r,focus:o,readonly:a,topBar:i=!0,bottomBar:l=!0,layout:u="default",placement:d="inline",view:f,children:m,onChange:x,onSave:g,onAction:p,onValidation:y}){const w=c.useContext(De.i18n).getGroup("editor"),[b,k]=ye(t),[v,C]=c.useState(null),S=c.useMemo(()=>{const V=ld(e);v&&V.config.forEach(F=>{F.comp==="section"&&F.key===v&&(F.sectionMode==="accordion"?F.activeSection||(V.config.forEach(ie=>{ie.comp==="section"&&ie.key!==F.key&&(ie.activeSection=!1)}),F.activeSection=!0):F.activeSection=!F.activeSection)});let I=new Set,R=null;return V.config.forEach(F=>{F.sectionMode==="exclusive"&&F.activeSection&&(R=F.key),F.activeSection&&I.add(F.key)}),V.config.forEach(F=>{F.hidden=F.hidden||s&&s!==F.batch||R&&F.key!=R&&F.section!==R||F.section&&!I.has(F.section)}),a?{...V,config:V.config.map(F=>({...F,comp:"readonly"})),diff:()=>[]}:V},[e,v,s,a]),[j,E]=c.useState({}),[D,_]=c.useState({});c.useEffect(()=>{b!==void 0&&(E(Zt(b)),_(Zt(b)))},[b]);const M=b,[L,H]=c.useState([]);c.useEffect(()=>{b&&H([])},[b]);function A(V){return[...new Set(V)]}function P(V){const I=S.validateValues(j,V,w);return cn(I,M.errors)||y&&y({errors:I,values:j}),I}function K(V,I){if(r&&!M.errors){const R=S.setValues(b,I??D,V);k(R),g&&g({changes:V,values:R})}else H(V)}function Q({value:V,key:I,input:R}){let F={...D||{},[I]:V};const ie={key:I,value:V,update:F};if(R&&(ie.input=R),x&&x(ie),!b)return;F=ie.update,_(F);const le=S.diff(b,F),ce=S.setValues({...j||{}},F,A([...le,I]));if(E(ce),le.length){const oe=r?[]:A([...le,...Object.keys(M.errors??{}),I]);M.errors=P(oe),K(le,F)}else{const oe=Object.keys(M.errors??{});oe.length&&(M.errors=P(oe)),H([])}}function ne(){if(L.length&&(r||(M.errors=P()),!M.errors)){g&&g({changes:L,values:j});const V=S.setValues(b,D,L);k(V),H([]),k({...j})}}function q({item:V}){V.id==="save"?ne():V.id==="toggle-section"&&C(V.key),p&&p({item:V,values:j,changes:L})}return h.jsx(f,{topBar:i,bottomBar:l,placement:d,layout:u,readonly:a,autoSave:r,css:n,data:D,editors:S,focus:o,errors:M.errors,onClick:q,onKeyDown:q,onChange:Q,children:m})}function ud(t,{keys:e,action:n}){function s(r){let o=r.code.replace("Key","").toLowerCase();const a=`${r.ctrlKey||r.metaKey?"ctrl+":""}${o}`,i=e[a];if(!i)return;const l=r.target.closest(".wx-combo")||r.target.closest(".wx-multicombo")||r.target.closest(".wx-richselect");l&&l.querySelector(".wx-list")||(r.preventDefault(),n(i))}return t.addEventListener("keydown",s),{destroy:()=>{t.removeEventListener("keydown",s)}}}function dd(t){const{editors:e,data:n,layout:s,errors:r,focus:o,onClick:a,onChange:i}=t,l=c.useMemo(()=>{let u=[];if(s==="columns"&&(u=[{...e,config:[]},{...e,config:[]}],e.config.forEach(d=>{const f=d.column==="left"?0:1;u[f].config.push(d)}),u[0].config.length)){const d=u[0].config[0];d.comp==="text"&&(u[0][0]={...d,css:"title",label:""})}return u},[s,e]);return s==="columns"?h.jsxs("div",{className:"wx-bNrSbszs wx-cols",children:[h.jsx("div",{className:"wx-bNrSbszs wx-left",children:h.jsx(vn,{editors:l[0],data:n,errors:r,onClick:a,onChange:i})}),h.jsx("div",{className:"wx-bNrSbszs wx-right",children:h.jsx(vn,{editors:l[1],data:n,focus:o,errors:r,onClick:a,onChange:i})})]}):h.jsx(vn,{editors:e,data:n,focus:o,errors:r,onClick:a,onChange:i})}function tr({items:t,values:e=null,top:n=!0,onClick:s,onChange:r}){const o=c.useCallback(({item:a,value:i})=>{r&&r({key:a.key,value:i})},[r]);return t.length?h.jsx("div",{className:`wx-66OW1j0R wx-editor-toolbar ${n?"wx-topbar":"wx-bottom"}`,children:h.jsx(Wn,{items:t,values:e,onClick:s,onChange:o})}):null}const $t=()=>({comp:"spacer"}),kn=t=>({comp:"button",text:t("Cancel"),id:"cancel"}),Sn=t=>({type:"primary",comp:"button",text:t("Save"),id:"save"}),nr=()=>({comp:"icon",icon:"wxi-close",id:"close"});function Cn(t){const{data:e,editors:n,focus:s,css:r,topBar:o,bottomBar:a,layout:i,placement:l,errors:u,readonly:d,autoSave:f,children:m,onClick:x,onKeyDown:g,onChange:p}=t,y=c.useContext(De.i18n),w=c.useMemo(()=>y.getGroup("editor"),[y]),b=c.useMemo(()=>o===!0&&a===!0,[o,a]),k=c.useMemo(()=>{let j=o&&o.items?o.items.map(E=>({...E})):[];return b&&(d?j=[$t(),nr()]:(f?j=[$t(),nr()]:l!=="modal"&&(j=[$t(),kn(w),Sn(w)]),i==="columns"&&!j.length&&(j=[$t(),Sn(w),kn(w)]))),j},[o,b,d,f,l,i,w]),v=c.useMemo(()=>{let j=a&&a.items?a.items.map(E=>({...E})):[];return b&&(d||(l==="modal"&&!f&&(j=[$t(),Sn(w),kn(w)]),i==="columns"&&k.length&&(j=[]))),j},[a,b,d,l,f,i,k,w]),C=c.useMemo(()=>[...k,...v],[k,v]),S=c.useRef(null);return c.useEffect(()=>{const j=S.current;if(!j)return;const E=ud(j,{keys:{"ctrl+s":C.find(D=>D.id==="save"),escape:C.find(D=>D.id==="cancel"||D.id==="close"),"ctrl+d":C.find(D=>D.id==="delete")},action:D=>{g&&g({item:D})}});return()=>{typeof E=="function"&&E()}},[C,g]),h.jsxs("div",{className:r?"wx-85HDaNoA "+r:"wx-85HDaNoA",ref:S,children:[h.jsx(tr,{...o&&typeof o=="object"?o:{},items:k,values:e,onClick:x,onChange:p}),h.jsxs("div",{className:`wx-85HDaNoA wx-content${i==="columns"?" wx-layout-columns":""}`,children:[m,h.jsx(dd,{editors:n,layout:i,data:e,focus:s,errors:u,onClick:x,onChange:p}),h.jsx(tr,{...a&&typeof a=="object"?a:{},items:v,values:e,top:!1,onClick:x,onChange:p})]})]})}function fd(t){const{css:e,onClick:n,placement:s,...r}=t;function o(){n&&n({item:{id:"close"}})}return s==="modal"?h.jsx(ga,{children:h.jsx(Cn,{css:`wx-panel ${e}`,onClick:n,placement:s,...r})}):s==="sidebar"?h.jsx(wa,{onCancel:o,children:h.jsx(Cn,{css:`wx-panel ${e}`,onClick:n,placement:s,...r})}):h.jsx(Cn,{css:`wx-inline-form ${e}`,onClick:n,placement:s,...r})}function hd(t){const{values:e={},items:n=[],css:s="",activeBatch:r=null,topBar:o=!0,bottomBar:a=!0,focus:i=!1,autoSave:l=!1,layout:u="default",readonly:d=!1,placement:f="inline",children:m,...x}=t,g=Object.keys(x).reduce((p,y)=>{if(/^on[a-z]/.test(y)){const w="on"+y.charAt(2).toUpperCase()+y.slice(3);w in x?p[y]=x[y]:p[w]=x[y]}else p[y]=x[y];return p},{});return h.jsx(Ft,{words:od,optional:!0,children:h.jsx(cd,{view:fd,values:e,items:n,css:s,activeBatch:r,topBar:o,bottomBar:a,focus:i,autoSave:l,layout:u,readonly:d,placement:f,...g,children:m})})}function md({value:t,options:e,label:n}){const s=c.useContext(De.i18n).getGroup("editor"),r=c.useMemo(()=>{let o=t;if(typeof t=="boolean"&&(o=s(t?"Yes":"No")),e){const a=e.find(i=>i.id===t);a&&(o=a.label)}return o},[t,e,s]);return r||r===0?h.jsx(Dt,{label:n,children:r}):null}function xd({fieldKey:t,label:e,activeSection:n,onClick:s}){return h.jsxs("div",{className:`wx-OmgQq65I wx-section${n?" wx-section-active":""}`,onClick:()=>s&&s({item:{id:"toggle-section",key:n?null:t}}),children:[h.jsx("h3",{children:e}),h.jsx("i",{className:`wx-OmgQq65I wxi-angle-${n?"down":"right"} wx-icon`})]})}Le("text",an);Le("textarea",Yo);Le("checkbox",Go);Le("readonly",md);Le("section",xd);Pn(Ne);function pd({api:t,autoSave:e,onLinksChange:n}){const r=c.useContext(De.i18n).getGroup("gantt"),o=X(t,"activeTask"),a=X(t,"_links"),[i,l]=c.useState();function u(){if(o){const x=a.filter(p=>p.target==o).map(p=>({link:p,task:t.getTask(p.source)})),g=a.filter(p=>p.source==o).map(p=>({link:p,task:t.getTask(p.target)}));return[{title:r("Predecessors"),data:x},{title:r("Successors"),data:g}]}}c.useEffect(()=>{l(u())},[o,a]);const d=c.useMemo(()=>[{id:"e2s",label:r("End-to-start")},{id:"s2s",label:r("Start-to-start")},{id:"e2e",label:r("End-to-end")},{id:"s2e",label:r("Start-to-end")}],[r]);function f(x){e?t.exec("delete-link",{id:x}):(l(g=>(g||[]).map(p=>({...p,data:p.data.filter(y=>y.link.id!==x)}))),n&&n({id:x,action:"delete-link",data:{id:x}}))}function m(x,g){const p=x.value;e?t.exec("update-link",{id:g,link:{type:p}}):(l(y=>(y||[]).map(w=>({...w,data:w.data.map(b=>b.link.id===g?{...b,link:{...b.link,type:p}}:b)}))),n&&n({id:g,action:"update-link",data:{id:g,link:{type:p}}}))}return h.jsx(h.Fragment,{children:(i||[]).map((x,g)=>x.data.length?h.jsx("div",{className:"wx-j93aYGQf wx-links",children:h.jsx(Dt,{label:x.title,position:"top",children:h.jsx("table",{children:h.jsx("tbody",{children:x.data.map(p=>h.jsxs("tr",{children:[h.jsx("td",{className:"wx-j93aYGQf wx-cell",children:h.jsx("div",{className:"wx-j93aYGQf wx-task-name",children:p.task.text||""})}),h.jsx("td",{className:"wx-j93aYGQf wx-cell",children:h.jsx("div",{className:"wx-j93aYGQf wx-wrapper",children:h.jsx(qo,{value:p.link.type,placeholder:r("Select link type"),options:d,onChange:y=>m(y,p.link.id),children:({option:y})=>y.label})})}),h.jsx("td",{className:"wx-j93aYGQf wx-cell",children:h.jsx("i",{className:"wx-j93aYGQf wxi-delete wx-delete-icon",onClick:()=>f(p.link.id),role:"button"})})]},p.link.id))})})})},g):null)})}function gd(t){const{value:e,time:n,format:s,onchange:r,onChange:o,...a}=t,i=o??r;function l(u){const d=new Date(u.value);d.setHours(e.getHours()),d.setMinutes(e.getMinutes()),i&&i({value:d})}return h.jsxs("div",{className:"wx-hFsbgDln date-time-controll",children:[h.jsx(ua,{...a,value:e,onChange:l,format:s,buttons:["today"],clear:!1}),n?h.jsx(pa,{value:e,onChange:i,format:s}):null]})}Le("select",dr);Le("date",gd);Le("twostate",fr);Le("slider",$n);Le("counter",da);Le("links",pd);function wd({api:t,items:e=Br,css:n="",layout:s="default",readonly:r=!1,placement:o="sidebar",bottomBar:a=!0,topBar:i=!0,autoSave:l=!0,focus:u=!1}){const d=c.useContext(De.i18n),f=c.useMemo(()=>d||yt({...ln,...fo}),[d]),m=c.useMemo(()=>f.getGroup("gantt"),[f]),x=f.getRaw(),g=c.useMemo(()=>{const W=x.gantt?.dateFormat||x.formats?.dateFormat;return mt(W,x.calendar)},[x]),p=c.useMemo(()=>{if(i===!0&&!r){const W=[{comp:"icon",icon:"wxi-close",id:"close"},{comp:"spacer"},{comp:"button",type:"danger",text:m("Delete"),id:"delete"}];return l?{items:W}:{items:[...W,{comp:"button",type:"primary",text:m("Save"),id:"save"}]}}return i},[i,r,l,m]),[y,w]=c.useState(!1),b=c.useMemo(()=>y?"wx-full-screen":"",[y]),k=c.useCallback(W=>{w(W)},[]);c.useEffect(()=>{const W=io(k);return W.observe(),()=>{W.disconnect()}},[k]);const v=X(t,"_activeTask"),C=c.useMemo(()=>v?.id,[v]),S=X(t,"durationUnit"),j=X(t,"unscheduledTasks"),E=X(t,"taskTypes"),[D,_]=ye(v?.type),M=c.useMemo(()=>v?.unscheduled,[v]),[L,H]=c.useState({});c.useEffect(()=>{H({})},[C]);const A=c.useMemo(()=>D==="milestone",[D]),P=c.useMemo(()=>D==="summary",[D]);function K(W,U){const z={start:1,end:1,duration:1};return W.map(ee=>{const J={...ee};if(ee.config&&(J.config={...J.config}),J.comp==="links"&&t&&(J.api=t,J.autoSave=l,J.onLinksChange=V),J.comp==="select"&&J.key==="type"){let ge=J.options??(E||[]);J.options=ge.map(Se=>({...Se,label:m(Se.label)}))}return J.comp==="slider"&&J.key==="progress"&&(J.labelTemplate=ge=>`${m(J.label)} ${ge}%`),J.label&&(J.label=m(J.label)),J.config?.placeholder&&(J.config.placeholder=m(J.config.placeholder)),j&&z[J.key]&&(U?J.disabled=!0:delete J.disabled),J})}function Q(W){return W.filter(({comp:U,key:z,options:ee})=>{switch(U){case"date":return(!A||z!=="end"&&z!=="base_end")&&!P;case"select":return ee.length>1;case"twostate":return j&&!P;case"counter":return!P&&!A;case"slider":return!A;default:return!0}})}const ne=c.useMemo(()=>{const W=K(e,M);return Q(W)},[e,M,A,P,j,E,m,t,l]),q=c.useMemo(()=>{if(r&&v){let W={};return ne.forEach(({key:U,comp:z})=>{if(z!=="links"){const ee=v[U];z==="date"&&ee instanceof Date?W[U]=g(ee):z==="slider"&&U==="progress"?W[U]=`${ee}%`:W[U]=ee}}),W}return v?{...v}:null},[r,v,ne,g]);function V({id:W,action:U,data:z}){H(ee=>({...ee,[W]:{action:U,data:z}}))}const I=c.useCallback(()=>{for(let W in L){const{action:U,data:z}=L[W];t.exec(U,z)}},[t,L]),R=c.useCallback(()=>{t.exec("delete-task",{id:C})},[t,C]),F=c.useCallback(()=>{t.exec("show-editor",{id:null})},[t]),ie=c.useCallback(W=>{const{item:U,changes:z}=W;U.id==="delete"&&R(),U.id==="save"&&(z.length?F():I()),U.comp&&F()},[t,C,l,I,R,F]),le=c.useCallback((W,U)=>(j&&W.type==="summary"&&(W.unscheduled=!1),At(W,S,!0,U),W),[j,S]),ce=c.useCallback(W=>{let{update:U,key:z,value:ee}=W;W.update=le({...U},z),l||z==="type"&&_(ee)},[t,l]),oe=c.useCallback(W=>{let{values:U}=W;U={...U,unscheduled:j&&U.unscheduled&&U.type!=="summary"},delete U.links,delete U.data,t.exec("update-task",{id:C,task:U}),l||I()},[t,C,j,l,I]);return q?h.jsx(Ft,{children:h.jsx(hd,{css:`wx-XkvqDXuw wx-gantt-editor ${b} ${n}`,items:ne,values:q,topBar:p,bottomBar:a,placement:o,layout:s,readonly:r,autoSave:l,focus:u,onAction:ie,onSave:oe,onChange:ce})}):null}const yd=({children:t,columns:e=null,api:n})=>{const[s,r]=c.useState(null);return c.useEffect(()=>{n&&n.getTable(!0).then(r)},[n]),h.jsx(Mu,{api:s,columns:e,children:t})};function bd(t){const{api:e,content:n,children:s}=t,r=c.useRef(null),o=c.useRef(null),[a,i]=c.useState({}),[l,u]=c.useState(null),[d,f]=c.useState({});function m(v){for(;v;){if(v.getAttribute){const C=v.getAttribute("data-tooltip-id"),S=v.getAttribute("data-tooltip-at"),j=v.getAttribute("data-tooltip");if(C||j)return{id:C,tooltip:j,target:v,at:S}}v=v.parentNode}return{id:null,tooltip:null,target:null,at:null}}c.useEffect(()=>{const v=o.current;if(v&&d&&(d.text||n)){const C=v.getBoundingClientRect();let S=!1,j=d.left,E=d.top;C.right>=a.right&&(j=a.width-C.width-5,S=!0),C.bottom>=a.bottom&&(E=d.top-(C.bottom-a.bottom+2),S=!0),S&&f(D=>D&&{...D,left:j,top:E})}},[d,a,n]);const x=c.useRef(null),g=300,p=v=>{clearTimeout(x.current),x.current=setTimeout(()=>{v()},g)};function y(v){let{id:C,tooltip:S,target:j,at:E}=m(v.target);if(f(null),u(null),!S)if(C)S=b(C);else{clearTimeout(x.current);return}const D=v.clientX;p(()=>{C&&u(w(k(C)));const _=j.getBoundingClientRect(),M=r.current,L=M?M.getBoundingClientRect():{top:0,left:0,right:0,bottom:0,width:0,height:0};let H,A;E==="left"?(H=_.top+5-L.top,A=_.right+5-L.left):(H=_.top+_.height-L.top,A=D-L.left),i(L),f({top:H,left:A,text:S})})}function w(v){return e?.getTask(k(v))||null}function b(v){return w(v)?.text||""}function k(v){const C=parseInt(v);return isNaN(C)?v:C}return h.jsxs("div",{className:"wx-KG0Lwsqo wx-tooltip-area",ref:r,onMouseMove:y,children:[d&&(d.text||n)?h.jsx("div",{className:"wx-KG0Lwsqo wx-gantt-tooltip",ref:o,style:{top:`${d.top}px`,left:`${d.left}px`},children:n?h.jsx(n,{data:l}):d.text?h.jsx("div",{className:"wx-KG0Lwsqo wx-gantt-tooltip-text",children:d.text}):null}):null,s]})}function vd({fonts:t=!0,children:e}){return e?h.jsx(vs,{fonts:t,children:e()}):h.jsx(vs,{fonts:t})}function kd({fonts:t=!0,children:e}){return e?h.jsx(ks,{fonts:t,children:e}):h.jsx(ks,{fonts:t})}function Sd({fonts:t=!0,children:e}){return e?h.jsx(Ss,{fonts:t,children:e}):h.jsx(Ss,{fonts:t})}exports.ContextMenu=rd;exports.Editor=wd;exports.Fullscreen=Yu;exports.Gantt=Wu;exports.HeaderMenu=yd;exports.Material=vd;exports.Toolbar=Zu;exports.Tooltip=bd;exports.Willow=kd;exports.WillowDark=Sd;exports.defaultColumns=Yr;exports.defaultEditorItems=Br;exports.defaultMenuOptions=In;exports.defaultTaskTypes=Kr;exports.defaultToolbarButtons=Ln;exports.registerEditorItem=Le;exports.registerScaleUnit=bl;
+"use strict";
+Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+const jsxRuntime = require("react/jsx-runtime");
+const Pt$2 = require("react");
+const reactDom = require("react-dom");
+function locate(el, attr = "data-id") {
+  let node = el;
+  if (!node.tagName && el.target)
+    node = el.target;
+  while (node) {
+    if (node.getAttribute) {
+      const id3 = node.getAttribute(attr);
+      if (id3) return node;
+    }
+    node = node.parentNode;
+  }
+  return null;
+}
+function locateAttr(el, attr = "data-id") {
+  const node = locate(el, attr);
+  if (node) return node.getAttribute(attr);
+  return null;
+}
+function locateID(el, attr = "data-id") {
+  const node = locate(el, attr);
+  if (node) {
+    return id(node.getAttribute(attr));
+  }
+  return null;
+}
+function id(value) {
+  if (typeof value === "string") {
+    const t = value * 1;
+    if (!isNaN(t)) return t;
+  }
+  return value;
+}
+function getEnv() {
+  return {
+    detect: () => true,
+    addEvent: function(node, event, handler) {
+      node.addEventListener(event, handler);
+      return () => node.removeEventListener(event, handler);
+    },
+    addGlobalEvent: function(event, handler) {
+      document.addEventListener(event, handler);
+      return () => document.removeEventListener(event, handler);
+    },
+    getTopNode: function() {
+      return window.document.body;
+    }
+  };
+}
+var env$1 = getEnv();
+function setEnv(update) {
+  Object.assign(env$1, update);
+}
+function delegateEvent$1(node, handlers, event) {
+  function handleEvent(ev) {
+    const node2 = locate(ev);
+    if (!node2) return;
+    const id3 = id(node2.dataset.id);
+    if (typeof handlers === "function") return handlers(id3, ev);
+    let action;
+    let test = ev.target;
+    while (test != node2) {
+      action = test.dataset ? test.dataset.action : null;
+      if (action) {
+        if (handlers[action]) {
+          handlers[action](id3, ev);
+          return;
+        }
+      }
+      test = test.parentNode;
+    }
+    if (handlers[event]) handlers[event](id3, ev);
+  }
+  env$1.addEvent(node, event, handleEvent);
+}
+function delegateClick$1(node, handlers) {
+  delegateEvent$1(node, handlers, "click");
+  if (handlers.dblclick) delegateEvent$1(node, handlers.dblclick, "dblclick");
+}
+function remove(items, node) {
+  for (let i = items.length - 1; i >= 0; i--) {
+    if (items[i] === node) {
+      items.splice(i, 1);
+      break;
+    }
+  }
+}
+var activationDate = /* @__PURE__ */ new Date();
+var skipNext = false;
+var outsideHandlers = [];
+var outsideListners = [];
+var handleOutsideClick = (event) => {
+  if (skipNext) {
+    skipNext = false;
+    return;
+  }
+  for (let i = outsideListners.length - 1; i >= 0; i--) {
+    const { node, date, props } = outsideListners[i];
+    if (date > activationDate) continue;
+    if (!node.contains(event.target) && node !== event.target) {
+      if (props.callback) props.callback(event);
+      if (props.modal || event.defaultPrevented) break;
+    }
+  }
+};
+var handleMouseDown = (event) => {
+  activationDate = /* @__PURE__ */ new Date();
+  skipNext = true;
+  for (let i = outsideListners.length - 1; i >= 0; i--) {
+    const { node } = outsideListners[i];
+    if (!node.contains(event.target) && node !== event.target) {
+      skipNext = false;
+      break;
+    }
+  }
+};
+function clickOutside(node, props) {
+  if (!outsideHandlers.length) {
+    outsideHandlers = [
+      env$1.addGlobalEvent("click", handleOutsideClick, node),
+      env$1.addGlobalEvent("contextmenu", handleOutsideClick, node),
+      env$1.addGlobalEvent("mousedown", handleMouseDown, node)
+    ];
+  }
+  if (typeof props !== "object") {
+    props = { callback: props };
+  }
+  const pack = { node, date: /* @__PURE__ */ new Date(), props };
+  outsideListners.push(pack);
+  return {
+    destroy() {
+      remove(outsideListners, pack);
+      if (!outsideListners.length) {
+        outsideHandlers.forEach((e) => e());
+        outsideHandlers = [];
+      }
+    }
+  };
+}
+var isBottom = (mode) => mode.indexOf("bottom") !== -1;
+var isLeft = (mode) => mode.indexOf("left") !== -1;
+var isRight = (mode) => mode.indexOf("right") !== -1;
+var isTop = (mode) => mode.indexOf("top") !== -1;
+var isFit = (mode) => mode.indexOf("fit") !== -1;
+var isOverlap = (mode) => mode.indexOf("overlap") !== -1;
+var isCenter = (mode) => mode.indexOf("center") !== -1;
+function getMaxIndex(p, ap) {
+  let zi = 0;
+  const top = env$1.getTopNode(p);
+  while (p) {
+    if (p === top) break;
+    const pos2 = getComputedStyle(p)["position"];
+    if (pos2 === "absolute" || pos2 === "relative" || pos2 === "fixed") {
+      zi = parseInt(getComputedStyle(p)["zIndex"]) || 0;
+    }
+    p = p.parentNode;
+    if (p === ap) break;
+  }
+  return zi;
+}
+var x;
+var y$1;
+var width;
+var pos;
+function calculatePosition(self, parent, at2 = "bottom", left = 0, top = 0) {
+  if (!self) return null;
+  x = left;
+  y$1 = top;
+  width = "auto";
+  let z2 = 0;
+  let fixLeft = 0;
+  const body = getAbsParent(self);
+  const cont = isOverlap(at2) ? env$1.getTopNode(self) : body;
+  if (!body) return null;
+  const bodyRect = body.getBoundingClientRect();
+  const selfRect = self.getBoundingClientRect();
+  const contRect = cont.getBoundingClientRect();
+  if (parent) {
+    const zi = getMaxIndex(parent, body);
+    z2 = Math.max(zi + 1, 20);
+  }
+  if (parent) {
+    pos = parent.getBoundingClientRect();
+    if (isFit(at2)) width = pos.width + "px";
+    if (at2 !== "point") {
+      if (isCenter(at2)) {
+        if (isFit(at2)) {
+          x = 0;
+        } else {
+          x = contRect.width / 2;
+          fixLeft = 1;
+        }
+        y$1 = (contRect.height - selfRect.height) / 2;
+      } else {
+        const fix = isOverlap(at2) ? 0 : 1;
+        x = isRight(at2) ? pos.right + fix : pos.left - fix;
+        y$1 = isBottom(at2) ? pos.bottom + 1 : pos.top;
+      }
+    }
+  } else pos = { left, right: left, top, bottom: top };
+  if (isLeft(at2)) {
+    x = pos.left;
+    fixLeft = 2;
+  }
+  if (isTop(at2)) {
+    y$1 = pos.top - selfRect.height;
+  }
+  const dy = y$1 + selfRect.height - contRect.bottom;
+  if (dy > 0) y$1 -= dy;
+  const dxR = x + selfRect.width - contRect.right;
+  if (dxR > 0) {
+    if (!isRight(at2)) {
+      x = contRect.right - selfRect.width;
+    } else {
+      fixLeft = 2;
+    }
+  }
+  if (fixLeft) x = Math.round(x - selfRect.width * fixLeft / 2);
+  if (x < 0) {
+    if (at2 !== "left") {
+      x = 0;
+    } else {
+      x = pos.right;
+    }
+  }
+  x += cont.scrollLeft - bodyRect.left;
+  y$1 += cont.scrollTop - bodyRect.top;
+  width = width || "auto";
+  return { x, y: y$1, z: z2, width };
+}
+function getAbsParent(el) {
+  const top = env$1.getTopNode(el);
+  if (el) el = el.parentElement;
+  while (el) {
+    const pos2 = getComputedStyle(el)["position"];
+    if (el === top || pos2 === "relative" || pos2 === "absolute" || pos2 === "fixed")
+      return el;
+    el = el.parentNode;
+  }
+  return null;
+}
+var id2 = (/* @__PURE__ */ new Date()).valueOf();
+function uid$1() {
+  id2 += 1;
+  return id2;
+}
+function toFixed(num) {
+  if (num < 10) return "0" + num;
+  return num.toString();
+}
+function toFixedMs(num) {
+  const temp = toFixed(num);
+  return temp.length == 2 ? "0" + temp : temp;
+}
+function getDuodecade(year) {
+  const start = Math.floor(year / 11) * 11;
+  return {
+    start,
+    end: start + 11
+  };
+}
+function getISOWeek(ndate) {
+  let nday = ndate.getDay();
+  if (nday === 0) {
+    nday = 7;
+  }
+  const first_thursday = new Date(ndate.valueOf());
+  first_thursday.setDate(ndate.getDate() + (4 - nday));
+  const year_number = first_thursday.getFullYear();
+  const ordinal_date = Math.floor(
+    (first_thursday.getTime() - new Date(year_number, 0, 1).getTime()) / 864e5
+  );
+  const weekNumber = 1 + Math.floor(ordinal_date / 7);
+  return weekNumber;
+}
+var emptyAmPm = ["", ""];
+function date2str(mask, date, locale2) {
+  switch (mask) {
+    case "%d":
+      return toFixed(date.getDate());
+    case "%m":
+      return toFixed(date.getMonth() + 1);
+    case "%j":
+      return date.getDate();
+    case "%n":
+      return date.getMonth() + 1;
+    case "%y":
+      return toFixed(date.getFullYear() % 100);
+    case "%Y":
+      return date.getFullYear();
+    case "%D":
+      return locale2.dayShort[date.getDay()];
+    case "%l":
+      return locale2.dayFull[date.getDay()];
+    case "%M":
+      return locale2.monthShort[date.getMonth()];
+    case "%F":
+      return locale2.monthFull[date.getMonth()];
+    case "%h":
+      return toFixed((date.getHours() + 11) % 12 + 1);
+    case "%g":
+      return (date.getHours() + 11) % 12 + 1;
+    case "%G":
+      return date.getHours();
+    case "%H":
+      return toFixed(date.getHours());
+    case "%i":
+      return toFixed(date.getMinutes());
+    case "%a":
+      return ((date.getHours() > 11 ? locale2.pm : locale2.am) || emptyAmPm)[0];
+    case "%A":
+      return ((date.getHours() > 11 ? locale2.pm : locale2.am) || emptyAmPm)[1];
+    case "%s":
+      return toFixed(date.getSeconds());
+    case "%S":
+      return toFixedMs(date.getMilliseconds());
+    case "%W":
+      return toFixed(getISOWeek(date));
+    case "%c": {
+      let str = date.getFullYear() + "";
+      str += "-" + toFixed(date.getMonth() + 1);
+      str += "-" + toFixed(date.getDate());
+      str += "T";
+      str += toFixed(date.getHours());
+      str += ":" + toFixed(date.getMinutes());
+      str += ":" + toFixed(date.getSeconds());
+      return str;
+    }
+    default:
+      return mask;
+  }
+}
+var formatFlags = /%[a-zA-Z]/g;
+function dateToString(format, locale2) {
+  if (typeof format == "function") return format;
+  return function(date) {
+    if (!date) return "";
+    if (!date.getMonth) date = new Date(date);
+    return format.replace(
+      formatFlags,
+      (s) => date2str(s, date, locale2)
+    );
+  };
+}
+function isObject(a) {
+  return a && typeof a === "object" && !Array.isArray(a);
+}
+function extend(a, b2) {
+  for (const key in b2) {
+    const from = b2[key];
+    if (isObject(a[key]) && isObject(from)) {
+      a[key] = extend(
+        { ...a[key] },
+        b2[key]
+      );
+    } else {
+      a[key] = b2[key];
+    }
+  }
+  return a;
+}
+function locale(words) {
+  return {
+    getGroup(group) {
+      const block = words[group];
+      return (key) => {
+        return block ? block[key] || key : key;
+      };
+    },
+    getRaw() {
+      return words;
+    },
+    extend(values, optional) {
+      if (!values) return this;
+      let data2;
+      if (optional) {
+        data2 = extend({ ...values }, words);
+      } else {
+        data2 = extend({ ...words }, values);
+      }
+      return locale(data2);
+    }
+  };
+}
+function useWritableProp(propValue) {
+  const [value, setValue] = Pt$2.useState(propValue);
+  const prevPropRef = Pt$2.useRef(propValue);
+  Pt$2.useEffect(() => {
+    if (prevPropRef.current !== propValue) {
+      if (Array.isArray(prevPropRef.current) && Array.isArray(propValue) && prevPropRef.current.length === 0 && propValue.length === 0)
+        return;
+      prevPropRef.current = propValue;
+      setValue(propValue);
+    }
+  }, [propValue]);
+  return [value, setValue];
+}
+function useWritable(writable2, initialValue, name) {
+  const [state, setState] = Pt$2.useState(() => initialValue);
+  if (!writable2) console.warn(`Writable ${name} is not defined`);
+  Pt$2.useEffect(() => {
+    if (!writable2) return;
+    const unsubscribe = writable2.subscribe((newValue) => {
+      setState(() => newValue);
+    });
+    return unsubscribe;
+  }, [writable2]);
+  return state;
+}
+function useStore(store2, name) {
+  const s = store2.getState();
+  const r = store2.getReactiveState();
+  return useWritable(r[name], s[name], name);
+}
+function useStoreLater(store2, name) {
+  const [state, setState] = Pt$2.useState(() => null);
+  Pt$2.useEffect(() => {
+    if (!store2) return;
+    const r = store2.getReactiveState();
+    const wr = r ? r[name] : null;
+    if (!wr) return;
+    const unsubscribe = wr.subscribe((newValue) => setState(() => newValue));
+    return unsubscribe;
+  }, [store2, name]);
+  return state;
+}
+function useWritableWithCounter(writable2, initialValue) {
+  const state = Pt$2.useRef(initialValue);
+  state.current = initialValue;
+  const [counter, setCounter] = Pt$2.useState(1);
+  Pt$2.useEffect(() => {
+    const unsubscribe = writable2.subscribe((newValue) => {
+      state.current = newValue;
+      setCounter((v2) => v2 + 1);
+    });
+    return unsubscribe;
+  }, [writable2]);
+  return [state.current, counter];
+}
+function useStoreWithCounter(store2, name) {
+  const s = store2.getState();
+  const r = store2.getReactiveState();
+  return useWritableWithCounter(r[name], s[name]);
+}
+function snippet(name, arg) {
+  if (typeof name === "function") {
+    if (typeof arg === "object") {
+      return name(arg);
+    } else {
+      return name();
+    }
+  }
+  return name;
+}
+function styleObject(text) {
+  const out = {};
+  text.split(";").forEach((x2) => {
+    const [k2, v2] = x2.split(":");
+    if (v2) {
+      let n = k2.trim();
+      if (n.indexOf("-")) n = n.replace(/-([a-z])/g, (_2, c) => c.toUpperCase());
+      out[n] = v2.trim();
+    }
+  });
+  return out;
+}
+function writable(value) {
+  let _value = value;
+  let listeners = [];
+  const subscribe = (cb) => {
+    listeners.push(cb);
+    cb(_value);
+  };
+  const unsubscribe = (cb) => {
+    listeners = listeners.filter((l) => l !== cb);
+  };
+  const update = (cb) => {
+    _value = cb(_value);
+    listeners.forEach((l) => l(_value));
+  };
+  const set = (v2) => {
+    _value = v2;
+    listeners.forEach((l) => l(_value));
+  };
+  return {
+    subscribe,
+    unsubscribe,
+    set,
+    update
+  };
+}
+function delegateEvent(node, handlers, event) {
+  function handleEvent(ev) {
+    const node2 = locate(ev);
+    if (!node2) return;
+    const id$1 = id(node2.dataset.id);
+    if (typeof handlers === "function") return handlers(id$1, ev);
+    let action;
+    let test = ev.target;
+    while (test != node2) {
+      action = test.dataset ? test.dataset.action : null;
+      if (action) {
+        if (handlers[action]) {
+          handlers[action](id$1, ev);
+          return;
+        }
+      }
+      test = test.parentNode;
+    }
+    if (handlers[event]) handlers[event](id$1, ev);
+  }
+  return env$1.addEvent(node, event, handleEvent);
+}
+function delegateClick(node, handlers) {
+  const result = [delegateEvent(node, handlers, "click")];
+  if (handlers.dblclick)
+    result.push(delegateEvent(node, handlers.dblclick, "dblclick"));
+  return () => {
+    result.forEach((r) => r());
+  };
+}
+const lang$1 = "en-US";
+const calendar$1 = {
+  monthFull: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  monthShort: [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  dayFull: [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  dayShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  hours: "Hours",
+  minutes: "Minutes",
+  done: "Done",
+  clear: "Clear",
+  today: "Today",
+  am: ["am", "AM"],
+  pm: ["pm", "PM"],
+  weekStart: 0,
+  clockFormat: 24
+};
+const core$1 = {
+  ok: "OK",
+  cancel: "Cancel",
+  select: "Select",
+  "No data": "No data",
+  "Rows per page": "Rows per page",
+  "Total pages": "Total pages"
+};
+const formats$1 = {
+  timeFormat: "%H:%i",
+  dateFormat: "%m/%d/%Y",
+  monthYearFormat: "%F %Y",
+  yearFormat: "%Y"
+};
+const data$1 = {
+  core: core$1,
+  calendar: calendar$1,
+  formats: formats$1,
+  lang: lang$1
+};
+function gt$1({
+  value: e = "",
+  id: n = uid$1(),
+  placeholder: t = "",
+  title: a = "",
+  disabled: r = false,
+  error: i = false,
+  readonly: o = false,
+  onChange: s
+}) {
+  const [c, u] = useWritableProp(e), f = Pt$2.useCallback(
+    (m) => {
+      const p = m.target.value;
+      u(p), s && s({ value: p, input: true });
+    },
+    [s]
+  ), d = Pt$2.useCallback(
+    (m) => {
+      const p = m.target.value;
+      u(p), s && s({ value: p });
+    },
+    [s]
+  ), x2 = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    const m = d, p = x2.current;
+    return p.addEventListener("change", m), () => {
+      p && p.removeEventListener("change", m);
+    };
+  }, [d]), /* @__PURE__ */ jsxRuntime.jsx(
+    "textarea",
+    {
+      className: `wx-3yFVAC wx-textarea ${i ? "wx-error" : ""}`,
+      id: n,
+      disabled: r,
+      placeholder: t,
+      readOnly: o,
+      title: a,
+      value: c,
+      onInput: f,
+      ref: x2
+    }
+  );
+}
+function ne$3({
+  type: e = "",
+  css: n = "",
+  icon: t = "",
+  disabled: a = false,
+  title: r = "",
+  text: i = "",
+  children: o,
+  onClick: s
+}) {
+  const c = Pt$2.useMemo(() => {
+    let f = e ? e.split(" ").filter((d) => d !== "").map((d) => "wx-" + d).join(" ") : "";
+    return n + (n ? " " : "") + f;
+  }, [e, n]), u = (f) => {
+    s && s(f);
+  };
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "button",
+    {
+      title: r,
+      className: `wx-2ZWgb4 wx-button ${c} ${t && !o ? "wx-icon" : ""}`,
+      disabled: a,
+      onClick: u,
+      children: [
+        t && /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-2ZWgb4 " + t }),
+        o || i || " "
+      ]
+    }
+  );
+}
+function $e$2({
+  id: e = uid$1(),
+  label: n = "",
+  inputValue: t = "",
+  value: a = false,
+  onChange: r,
+  disabled: i = false
+}) {
+  const [o, s] = useWritableProp(a);
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-2IvefP wx-checkbox", children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      "input",
+      {
+        type: "checkbox",
+        id: e,
+        disabled: i,
+        className: "wx-2IvefP wx-check",
+        checked: o,
+        value: t,
+        onChange: ({ target: u }) => {
+          const f = u.checked;
+          s(f), r && r({ value: f, inputValue: t });
+        }
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsxs("label", { htmlFor: e, className: "wx-2IvefP wx-label", children: [
+      /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-2IvefP wx-before" }),
+      n && /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-2IvefP wx-after", children: n })
+    ] })
+  ] });
+}
+function te$4({
+  position: e = "bottom",
+  align: n = "start",
+  autoFit: t = true,
+  onCancel: a,
+  width: r = "100%",
+  children: i
+}) {
+  const o = Pt$2.useRef(null), [s, c] = Pt$2.useState(e), [u, f] = Pt$2.useState(n);
+  return Pt$2.useEffect(() => {
+    c(e);
+  }, [e]), Pt$2.useEffect(() => {
+    f(n);
+  }, [n]), Pt$2.useEffect(() => {
+    if (t) {
+      const d = o.current;
+      if (d) {
+        const x2 = d.getBoundingClientRect(), m = env$1.getTopNode(d).getBoundingClientRect();
+        x2.right >= m.right && f("end"), x2.bottom >= m.bottom && c("top");
+      }
+    }
+  }, [t, u, s]), Pt$2.useEffect(() => {
+    const d = (x2) => {
+      a && a(x2);
+    };
+    if (o.current)
+      return clickOutside(o.current, d).destroy;
+  }, [a]), /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      ref: o,
+      className: `wx-32GZ52 wx-dropdown wx-${s}-${u}`,
+      style: { width: r },
+      children: i
+    }
+  );
+}
+const le$3 = Pt$2.createContext("willow"), Te$2 = Pt$2.createContext({}), _$2 = Pt$2.createContext(null), yt = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  helpers: Te$2,
+  i18n: _$2,
+  theme: le$3
+}, Symbol.toStringTag, { value: "Module" }));
+function K$5() {
+  return locale(data$1);
+}
+function Ae$1() {
+  let e = null, n = false, t, a, r, i;
+  const o = (x2, m, p, w) => {
+    t = x2, a = m, r = p, i = w;
+  }, s = (x2) => {
+    e = x2, n = e !== null, r(e);
+  }, c = (x2, m) => {
+    if (x2 !== null && t) {
+      const p = t.querySelectorAll(".wx-list > .wx-item")[x2];
+      p && (p.scrollIntoView({ block: "nearest" }), m && m.preventDefault());
+    }
+  }, u = (x2, m) => {
+    const p = x2 === null ? null : Math.max(0, Math.min(e + x2, a.length - 1));
+    p !== e && (s(p), t ? c(p, m) : requestAnimationFrame(() => c(p, m)));
+  };
+  return { move: (x2) => {
+    const m = locateID(x2), p = a.findIndex((w) => w.id == m);
+    p !== e && s(p);
+  }, keydown: (x2, m) => {
+    switch (x2.code) {
+      case "Enter":
+        n ? i() : s(0);
+        break;
+      case "Space":
+        n || s(0);
+        break;
+      case "Escape":
+        r(e = null);
+        break;
+      case "Tab":
+        r(e = null);
+        break;
+      case "ArrowDown":
+        u(n ? 1 : m || 0, x2);
+        break;
+      case "ArrowUp":
+        u(n ? -1 : m || 0, x2);
+        break;
+    }
+  }, init: o, navigate: u };
+}
+function ue$2({
+  items: e = [],
+  children: n,
+  onSelect: t,
+  onReady: a
+}) {
+  const r = Pt$2.useRef(), i = Pt$2.useRef(Ae$1()), [o, s] = Pt$2.useState(null), c = Pt$2.useRef(o), u = (Pt$2.useContext(_$2) || K$5()).getGroup("core"), f = (d) => {
+    d && d.stopPropagation(), t && t({ id: e[c.current]?.id });
+  };
+  return Pt$2.useEffect(() => {
+    i.current.init(
+      r.current,
+      e,
+      (d) => {
+        s(d), c.current = d;
+      },
+      f
+    );
+  }, [e, !!r.current]), Pt$2.useEffect(() => {
+    a && a(i.current);
+  }, []), o === null ? null : /* @__PURE__ */ jsxRuntime.jsx(te$4, { onCancel: () => i.current.navigate(null), children: /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-233fr7 wx-list",
+      ref: r,
+      onClick: f,
+      onMouseMove: i.current.move,
+      children: e.length ? e.map((d, x2) => /* @__PURE__ */ jsxRuntime.jsx(
+        "div",
+        {
+          className: `wx-233fr7 wx-item ${x2 === o ? "wx-focus" : ""}`,
+          "data-id": d.id,
+          children: n ? snippet(n, { option: d }) : d.label
+        },
+        d.id
+      )) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-233fr7 wx-no-data", children: u("No data") })
+    }
+  ) });
+}
+function Vt$1({
+  value: e = "",
+  onValueChange: n,
+  id: t = uid$1(),
+  options: a = [],
+  textOptions: r = null,
+  textField: i = "label",
+  placeholder: o = "",
+  title: s = "",
+  disabled: c = false,
+  error: u = false,
+  clear: f = false,
+  children: d,
+  onChange: x2
+}) {
+  const m = Pt$2.useRef(null), p = Pt$2.useRef(null), [w, h] = useWritableProp(e), [v2, g] = Pt$2.useState(false), [S2, N2] = Pt$2.useState(""), V2 = Pt$2.useRef(null), [M2, L2] = Pt$2.useState(false), k2 = Pt$2.useMemo(() => {
+    if (v2) return S2;
+    if (w || w === 0) {
+      const C2 = (r || a).find((Q2) => Q2.id === w);
+      if (C2) return C2[i];
+    }
+    return "";
+  }, [v2, S2, w, r, a, i]), b2 = Pt$2.useMemo(() => !k2 || !v2 ? a : a.filter(
+    (C2) => C2[i].toLowerCase().includes(k2.toLowerCase())
+  ), [k2, v2, a, i]), D2 = Pt$2.useCallback(
+    () => b2.findIndex((C2) => C2.id === w),
+    [b2, w]
+  ), F2 = Pt$2.useCallback((C2) => {
+    m.current = C2.navigate, p.current = C2.keydown;
+  }, []), H2 = Pt$2.useCallback(
+    (C2, Q2) => {
+      if (C2 || C2 === 0) {
+        let T2 = a.find((O2) => O2.id === C2);
+        if (g(false), Q2 && m.current(null), T2 && w !== T2.id) {
+          const O2 = T2.id;
+          h(O2), n && n(O2), x2 && x2({ value: O2 });
+        }
+      }
+      !M2 && Q2 && V2.current.focus();
+    },
+    [a, w, M2, n, x2]
+  ), I2 = Pt$2.useCallback(
+    ({ id: C2 }) => {
+      H2(C2, true);
+    },
+    [H2]
+  ), R2 = Pt$2.useCallback(
+    (C2) => {
+      C2 && C2.stopPropagation(), h(""), g(false), n && n(""), x2 && x2({ value: "" });
+    },
+    [n, x2]
+  ), A2 = Pt$2.useCallback(
+    (C2) => {
+      if (!a.length) return;
+      if (C2 === "" && f) {
+        R2();
+        return;
+      }
+      let Q2 = a.find((O2) => O2[i] === C2);
+      Q2 || (Q2 = a.find(
+        (O2) => O2[i].toLowerCase().includes(C2.toLowerCase())
+      ));
+      const T2 = Q2 ? Q2.id : w || a[0].id;
+      H2(T2, false);
+    },
+    [a, i, f, w, H2, R2]
+  ), j2 = Pt$2.useCallback(() => {
+    N2(V2.current.value), g(true), b2.length ? m.current(0) : m.current(null);
+  }, [b2.length, m]), z2 = Pt$2.useCallback(() => {
+    L2(true);
+  }, []), Z2 = Pt$2.useCallback(() => {
+    L2(false), setTimeout(() => {
+      M2 || A2(k2);
+    }, 200);
+  }, [M2, A2, k2]);
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: "wx-1j11Jk wx-combo",
+      onClick: () => m.current(D2()),
+      onKeyDown: (C2) => p.current(C2, D2()),
+      title: s,
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "input",
+          {
+            className: "wx-1j11Jk wx-input " + (u ? "wx-error" : ""),
+            id: t,
+            ref: V2,
+            value: k2,
+            disabled: c,
+            placeholder: o,
+            onFocus: z2,
+            onBlur: Z2,
+            onInput: j2
+          }
+        ),
+        f && !c && w ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-1j11Jk wx-icon wxi-close", onClick: R2 }) : /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-1j11Jk wx-icon wxi-angle-down" }),
+        !c && /* @__PURE__ */ jsxRuntime.jsx(ue$2, { items: b2, onReady: F2, onSelect: I2, children: ({ option: C2 }) => /* @__PURE__ */ jsxRuntime.jsx(jsxRuntime.Fragment, { children: d ? d({ option: C2 }) : C2[i] }) })
+      ]
+    }
+  );
+}
+function de$3({
+  value: e = "",
+  id: n = uid$1(),
+  readonly: t = false,
+  focus: a = false,
+  select: r = false,
+  type: i = "text",
+  placeholder: o = "",
+  disabled: s = false,
+  error: c = false,
+  inputStyle: u = {},
+  title: f = "",
+  css: d = "",
+  icon: x2 = "",
+  clear: m = false,
+  onChange: p
+}) {
+  const [w, h] = useWritableProp(e), v2 = Pt$2.useRef(null), g = Pt$2.useMemo(
+    () => x2 && d.indexOf("wx-icon-left") === -1 ? "wx-icon-right " + d : d,
+    [x2, d]
+  ), S2 = Pt$2.useMemo(
+    () => x2 && d.indexOf("wx-icon-left") !== -1,
+    [x2, d]
+  );
+  Pt$2.useEffect(() => {
+    const k2 = setTimeout(() => {
+      a && v2.current && v2.current.focus(), r && v2.current && v2.current.select();
+    }, 1);
+    return () => clearTimeout(k2);
+  }, [a, r]);
+  const N2 = Pt$2.useCallback(
+    (k2) => {
+      const b2 = k2.target.value;
+      h(b2), p && p({ value: b2, input: true });
+    },
+    [p]
+  ), V2 = Pt$2.useCallback(
+    (k2) => p && p({ value: k2.target.value }),
+    [p]
+  );
+  function M2(k2) {
+    k2.stopPropagation(), h(""), p && p({ value: "" });
+  }
+  let L2 = i;
+  return i !== "password" && i !== "number" && (L2 = "text"), Pt$2.useEffect(() => {
+    const k2 = V2, b2 = v2.current;
+    return b2.addEventListener("change", k2), () => {
+      b2 && b2.removeEventListener("change", k2);
+    };
+  }, [V2]), /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-hQ64J4 wx-text ${g} ${c ? "wx-error" : ""} ${s ? "wx-disabled" : ""} ${m ? "wx-clear" : ""}`,
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "input",
+          {
+            className: "wx-hQ64J4 wx-input",
+            ref: v2,
+            id: n,
+            readOnly: t,
+            disabled: s,
+            placeholder: o,
+            type: L2,
+            style: u,
+            title: f,
+            value: w,
+            onInput: N2
+          }
+        ),
+        m && !s && w ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+          /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-hQ64J4 wx-icon wxi-close", onClick: M2 }),
+          S2 && /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-hQ64J4 wx-icon ${x2}` })
+        ] }) : x2 ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-hQ64J4 wx-icon ${x2}` }) : null
+      ]
+    }
+  );
+}
+function Oe$2({ date: e, type: n, part: t, onShift: a }) {
+  const { calendar: r, formats: i } = Pt$2.useContext(_$2).getRaw(), o = e.getFullYear(), s = Pt$2.useMemo(() => {
+    switch (n) {
+      case "month":
+        return dateToString(i.monthYearFormat, r)(e);
+      case "year":
+        return dateToString(i.yearFormat, r)(e);
+      case "duodecade": {
+        const { start: u, end: f } = getDuodecade(o), d = dateToString(i.yearFormat, r);
+        return `${d(new Date(u, 0, 1))} - ${d(new Date(f, 11, 31))}`;
+      }
+      default:
+        return "";
+    }
+  }, [e, n, o, r, i]);
+  function c() {
+    a && a({ diff: 0, type: n });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-8HQVQV wx-header", children: [
+    t !== "right" ? /* @__PURE__ */ jsxRuntime.jsx(
+      "i",
+      {
+        className: "wx-8HQVQV wx-pager wxi-angle-left",
+        onClick: () => a && a({ diff: -1, type: n })
+      }
+    ) : /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-8HQVQV wx-spacer" }),
+    /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-8HQVQV wx-label", onClick: c, children: s }),
+    t !== "left" ? /* @__PURE__ */ jsxRuntime.jsx(
+      "i",
+      {
+        className: "wx-8HQVQV wx-pager wxi-angle-right",
+        onClick: () => a && a({ diff: 1, type: n })
+      }
+    ) : /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-8HQVQV wx-spacer" })
+  ] });
+}
+function we$2({ onClick: e, children: n }) {
+  return /* @__PURE__ */ jsxRuntime.jsx("button", { className: "wx-3s8W4d wx-button", onClick: e, children: n });
+}
+function Ye$1({
+  value: e,
+  current: n,
+  part: t = "",
+  markers: a = null,
+  onCancel: r,
+  onChange: i
+}) {
+  const o = (Pt$2.useContext(_$2) || K$5()).getRaw().calendar, s = (o.weekStart || 7) % 7, c = o.dayShort.slice(s).concat(o.dayShort.slice(0, s)), u = (N2, V2, M2) => new Date(
+    N2.getFullYear(),
+    N2.getMonth() + (V2 || 0),
+    N2.getDate() + (M2 || 0)
+  );
+  let f = t !== "normal";
+  function d(N2) {
+    const V2 = N2.getDay();
+    return V2 === 0 || V2 === 6;
+  }
+  function x2() {
+    const N2 = u(n, 0, 1 - n.getDate());
+    return N2.setDate(N2.getDate() - (N2.getDay() - (s - 7)) % 7), N2;
+  }
+  function m() {
+    const N2 = u(n, 1, -n.getDate());
+    return N2.setDate(N2.getDate() + (6 - N2.getDay() + s) % 7), N2;
+  }
+  const p = Pt$2.useRef(0);
+  function w(N2, V2) {
+    V2.timeStamp !== p.current && (p.current = V2.timeStamp, V2.stopPropagation(), i && i(new Date(new Date(N2))), r && r());
+  }
+  const h = Pt$2.useMemo(() => t == "normal" ? [e ? u(e).valueOf() : 0] : e ? [
+    e.start ? u(e.start).valueOf() : 0,
+    e.end ? u(e.end).valueOf() : 0
+  ] : [0, 0], [t, e]), v2 = Pt$2.useMemo(() => {
+    const N2 = x2(), V2 = m(), M2 = n.getMonth();
+    let L2 = [];
+    for (let k2 = N2; k2 <= V2; k2.setDate(k2.getDate() + 1)) {
+      const b2 = {
+        day: k2.getDate(),
+        in: k2.getMonth() === M2,
+        date: k2.valueOf()
+      };
+      let D2 = "";
+      if (D2 += b2.in ? "" : " wx-inactive", D2 += h.indexOf(b2.date) > -1 ? " wx-selected" : "", f) {
+        const F2 = b2.date == h[0], H2 = b2.date == h[1];
+        F2 && !H2 ? D2 += " wx-left" : H2 && !F2 && (D2 += " wx-right"), b2.date > h[0] && b2.date < h[1] && (D2 += " wx-inrange");
+      }
+      if (D2 += d(k2) ? " wx-weekend" : "", a) {
+        const F2 = a(k2);
+        F2 && (D2 += " " + F2);
+      }
+      L2.push({ ...b2, css: D2 });
+    }
+    return L2;
+  }, [n, h, f, a]), g = Pt$2.useRef(null);
+  let S2 = Pt$2.useRef({});
+  return S2.current.click = w, Pt$2.useEffect(() => {
+    delegateClick$1(g.current, S2.current);
+  }, []), /* @__PURE__ */ jsxRuntime.jsxs("div", { children: [
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-398RBS wx-weekdays", children: c.map((N2) => /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-398RBS wx-weekday", children: N2 }, N2)) }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-398RBS wx-days", ref: g, children: v2.map((N2) => /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        className: `wx-398RBS wx-day ${N2.css} ${N2.in ? "" : "wx-out"}`,
+        "data-id": N2.date,
+        children: N2.day
+      },
+      N2.date
+    )) })
+  ] });
+}
+function We$1({
+  value: e,
+  current: n,
+  part: t,
+  onCancel: a,
+  onChange: r,
+  onShift: i
+}) {
+  const [o, s] = useWritableProp(e || /* @__PURE__ */ new Date()), [c, u] = useWritableProp(n || /* @__PURE__ */ new Date()), f = Pt$2.useContext(_$2).getRaw().calendar, d = f.monthShort || [], x2 = Pt$2.useMemo(() => c.getMonth(), [c]), m = Pt$2.useCallback(
+    (h, v2) => {
+      if (h != null) {
+        v2.stopPropagation();
+        const g = new Date(c);
+        g.setMonth(h), u(g), i && i({ current: g });
+      }
+      t === "normal" && s(new Date(c)), a && a();
+    },
+    [c, t, i, a]
+  ), p = Pt$2.useCallback(() => {
+    const h = new Date(Me$2(o, t) || c);
+    h.setMonth(c.getMonth()), h.setFullYear(c.getFullYear()), r && r(h);
+  }, [o, c, t, r]), w = Pt$2.useCallback(
+    (h) => {
+      const v2 = h.target.closest("[data-id]");
+      if (v2) {
+        const g = parseInt(v2.getAttribute("data-id"), 10);
+        m(g, h);
+      }
+    },
+    [m]
+  );
+  return /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-34U8T8 wx-months", onClick: w, children: d.map((h, v2) => /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        className: "wx-34U8T8 wx-month" + (x2 === v2 ? " wx-current" : ""),
+        "data-id": v2,
+        children: h
+      },
+      v2
+    )) }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-34U8T8 wx-buttons", children: /* @__PURE__ */ jsxRuntime.jsx(we$2, { onClick: p, children: f.done }) })
+  ] });
+}
+const ae$2 = "wx-1XEF33", je$1 = ({ value: e, current: n, onCancel: t, onChange: a, onShift: r, part: i }) => {
+  const o = Pt$2.useContext(_$2).getRaw().calendar, [s, c] = useWritableProp(n), [u, f] = useWritableProp(e), d = Pt$2.useMemo(() => s.getFullYear(), [s]), x2 = Pt$2.useMemo(() => {
+    const { start: v2, end: g } = getDuodecade(d), S2 = [];
+    for (let N2 = v2; N2 <= g; ++N2)
+      S2.push(N2);
+    return S2;
+  }, [d]), m = {
+    click: p
+  };
+  function p(v2, g) {
+    if (v2) {
+      g.stopPropagation();
+      const S2 = new Date(s);
+      S2.setFullYear(v2), c(S2), r && r({ current: S2 });
+    }
+    i === "normal" && f(new Date(s)), t && t();
+  }
+  function w() {
+    const v2 = new Date(Me$2(u, i) || s);
+    v2.setFullYear(s.getFullYear()), a && a(v2);
+  }
+  const h = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    h.current && delegateClick$1(h.current, m);
+  }, []), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: ae$2 + " wx-years", ref: h, children: x2.map((v2, g) => /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        className: ae$2 + ` wx-year ${d == v2 ? "wx-current" : ""} ${g === 0 ? "wx-prev-decade" : ""} ${g === 11 ? "wx-next-decade" : ""}`,
+        "data-id": v2,
+        children: v2
+      },
+      g
+    )) }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: ae$2 + " wx-buttons", children: /* @__PURE__ */ jsxRuntime.jsx(we$2, { onClick: w, children: o.done }) })
+  ] });
+}, pe$3 = {
+  month: {
+    component: Ye$1,
+    next: Ge$2,
+    prev: Je$1
+  },
+  year: {
+    component: We$1,
+    next: _e$2,
+    prev: Qe$1
+  },
+  duodecade: {
+    component: je$1,
+    next: ze$1,
+    prev: Ue$1
+  }
+};
+function Je$1(e) {
+  return e = new Date(e), e.setMonth(e.getMonth() - 1), e;
+}
+function Ge$2(e) {
+  return e = new Date(e), e.setMonth(e.getMonth() + 1), e;
+}
+function Qe$1(e) {
+  return e = new Date(e), e.setFullYear(e.getFullYear() - 1), e;
+}
+function _e$2(e) {
+  return e = new Date(e), e.setFullYear(e.getFullYear() + 1), e;
+}
+function Ue$1(e) {
+  return e = new Date(e), e.setFullYear(e.getFullYear() - 10), e;
+}
+function ze$1(e) {
+  return e = new Date(e), e.setFullYear(e.getFullYear() + 10), e;
+}
+function Me$2(e, n) {
+  let t;
+  if (n === "normal") t = e;
+  else {
+    const { start: a, end: r } = e;
+    n === "left" ? t = a : n == "right" ? t = r : t = a && r;
+  }
+  return t;
+}
+const Ke$2 = ["clear", "today"];
+function Ze$1(e) {
+  if (e === "done") return -1;
+  if (e === "clear") return null;
+  if (e === "today") return /* @__PURE__ */ new Date();
+}
+function re$4({
+  value: e,
+  current: n,
+  onCurrentChange: t,
+  part: a = "normal",
+  markers: r = null,
+  buttons: i,
+  onShift: o,
+  onChange: s
+}) {
+  const c = Pt$2.useContext(_$2).getGroup("calendar"), [u, f] = Pt$2.useState("month"), d = Array.isArray(i) ? i : i ? Ke$2 : [], x2 = (v2, g) => {
+    v2.preventDefault(), s && s({ value: g });
+  }, m = () => {
+    u === "duodecade" ? f("year") : u === "year" && f("month");
+  }, p = (v2) => {
+    const { diff: g, current: S2 } = v2;
+    if (g === 0) {
+      u === "month" ? f("year") : u === "year" && f("duodecade");
+      return;
+    }
+    if (g) {
+      const N2 = pe$3[u];
+      t(g > 0 ? N2.next(n) : N2.prev(n));
+    } else S2 && t(S2);
+    o && o();
+  }, w = (v2) => {
+    f("month"), s && s({ select: true, value: v2 });
+  }, h = Pt$2.useMemo(() => pe$3[u].component, [u]);
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: `wx-2Gr4AS wx-calendar ${a !== "normal" && a !== "both" ? "wx-part" : ""}`,
+      children: /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-2Gr4AS wx-wrap", children: [
+        /* @__PURE__ */ jsxRuntime.jsx(Oe$2, { date: n, part: a, type: u, onShift: p }),
+        /* @__PURE__ */ jsxRuntime.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntime.jsx(
+            h,
+            {
+              value: e,
+              current: n,
+              onCurrentChange: t,
+              part: a,
+              markers: r,
+              onCancel: m,
+              onChange: w,
+              onShift: p
+            }
+          ),
+          u === "month" && d.length > 0 && /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-2Gr4AS wx-buttons", children: d.map((v2) => /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-2Gr4AS wx-button-item", children: /* @__PURE__ */ jsxRuntime.jsx(
+            we$2,
+            {
+              onClick: (g) => x2(g, Ze$1(v2)),
+              children: c(v2)
+            }
+          ) }, v2)) })
+        ] })
+      ] })
+    }
+  );
+}
+function ce$4(e) {
+  let { words: n = null, optional: t = false, children: a } = e, r = Pt$2.useContext(_$2);
+  const i = Pt$2.useMemo(() => {
+    let o = r;
+    return (!o || !o.extend) && (o = locale(data$1)), n !== null && (o = o.extend(n, t)), o;
+  }, [n, t, r]);
+  return /* @__PURE__ */ jsxRuntime.jsx(_$2.Provider, { value: i, children: a });
+}
+function ve$2(e, n, t, a) {
+  if (!e || a) {
+    const r = n ? new Date(n) : /* @__PURE__ */ new Date();
+    r.setDate(1), t(r);
+  } else if (e.getDate() !== 1) {
+    const r = new Date(e);
+    r.setDate(1), t(r);
+  }
+}
+const qe$2 = ["clear", "today"];
+function Xe$1({
+  value: e,
+  current: n,
+  markers: t = null,
+  buttons: a = qe$2,
+  onChange: r
+}) {
+  const [i, o] = useWritableProp(e), [s, c] = useWritableProp(n);
+  Pt$2.useEffect(() => {
+    ve$2(s, i, c, false);
+  }, [i, s]);
+  const u = Pt$2.useCallback(
+    (d) => {
+      const x2 = d.value;
+      x2 ? (o(new Date(x2)), ve$2(s, new Date(x2), c, true)) : o(null), r && r({ value: x2 ? new Date(x2) : null });
+    },
+    [r, s]
+  ), f = Pt$2.useCallback(
+    (d) => {
+      c(d);
+    },
+    [c]
+  );
+  return s ? /* @__PURE__ */ jsxRuntime.jsx(ce$4, { children: /* @__PURE__ */ jsxRuntime.jsx(
+    re$4,
+    {
+      value: i,
+      current: s,
+      markers: t,
+      buttons: a,
+      onChange: u,
+      onCurrentChange: f
+    }
+  ) }) : null;
+}
+const et$1 = ["clear", "today"];
+function $t$1({
+  value: e,
+  id: n = uid$1(),
+  disabled: t = false,
+  error: a = false,
+  width: r = "unset",
+  align: i = "start",
+  placeholder: o = "",
+  format: s = "",
+  buttons: c = et$1,
+  css: u = "",
+  title: f = "",
+  editable: d = false,
+  clear: x2 = false,
+  onChange: m
+}) {
+  const { calendar: p, formats: w } = (Pt$2.useContext(_$2) || K$5()).getRaw(), h = s || w?.dateFormat;
+  let v2 = typeof h == "function" ? h : dateToString(h, p);
+  const [g, S2] = Pt$2.useState(e), [N2, V2] = Pt$2.useState(false);
+  Pt$2.useEffect(() => {
+    S2(e);
+  }, [e]);
+  function M2() {
+    V2(false);
+  }
+  function L2(D2) {
+    const F2 = D2 === g || D2 && g && D2.valueOf() === g.valueOf() || !D2 && !g;
+    S2(D2), F2 || m && m({ value: D2 }), setTimeout(M2, 1);
+  }
+  const k2 = Pt$2.useMemo(
+    () => g ? v2(g) : "",
+    [g, v2]
+  );
+  function b2({ value: D2, input: F2 }) {
+    if (!d && !x2 || F2) return;
+    let H2 = typeof d == "function" ? d(D2) : D2 ? new Date(D2) : null;
+    H2 = isNaN(H2) ? g || null : H2 || null, L2(H2);
+  }
+  return Pt$2.useEffect(() => {
+    const D2 = M2;
+    return window.addEventListener("scroll", D2), () => window.removeEventListener("scroll", D2);
+  }, []), /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-1lKOFG wx-datepicker", onClick: () => V2(true), children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      de$3,
+      {
+        css: u,
+        title: f,
+        value: k2,
+        id: n,
+        readonly: !d,
+        disabled: t,
+        error: a,
+        placeholder: o,
+        onInput: M2,
+        onChange: b2,
+        icon: "wxi-calendar",
+        inputStyle: {
+          cursor: "pointer",
+          width: "100%",
+          paddingRight: "calc(var(--wx-input-icon-size) + var(--wx-input-icon-indent) * 2)"
+        },
+        clear: x2
+      }
+    ),
+    N2 && !t && /* @__PURE__ */ jsxRuntime.jsx(
+      te$4,
+      {
+        onCancel: M2,
+        width: r,
+        align: i,
+        autoFit: !!i,
+        children: /* @__PURE__ */ jsxRuntime.jsx(
+          Xe$1,
+          {
+            buttons: c,
+            value: g,
+            onChange: (D2) => L2(D2.value)
+          }
+        )
+      }
+    )
+  ] });
+}
+function Pt$1({
+  value: e = "",
+  options: n = [],
+  textOptions: t = null,
+  placeholder: a = "",
+  disabled: r = false,
+  error: i = false,
+  title: o = "",
+  textField: s = "label",
+  clear: c = false,
+  children: u,
+  onChange: f
+}) {
+  const d = Pt$2.useRef(null), x2 = Pt$2.useRef(null);
+  let [m, p] = useWritableProp(e);
+  function w(N2) {
+    d.current = N2.navigate, x2.current = N2.keydown;
+  }
+  const h = Pt$2.useMemo(() => m || m === 0 ? (t || n).find((N2) => N2.id === m) : null, [m, t, n]), v2 = Pt$2.useCallback(
+    ({ id: N2 }) => {
+      (N2 || N2 === 0) && (p(N2), d.current(null), f && f({ value: N2 }));
+    },
+    [p, f]
+  ), g = Pt$2.useCallback(
+    (N2) => {
+      N2.stopPropagation(), p(""), f && f({ value: "" });
+    },
+    [p, f]
+  ), S2 = Pt$2.useCallback(() => n.findIndex((N2) => N2.id === m), [n, m]);
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-2YgblL wx-richselect ${i ? "wx-2YgblL wx-error" : ""} ${r ? "wx-2YgblL wx-disabled" : ""} ${u ? "" : "wx-2YgblL wx-nowrap"}`,
+      title: o,
+      onClick: () => d.current(S2()),
+      onKeyDown: (N2) => x2.current(N2, S2()),
+      tabIndex: 0,
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-2YgblL wx-label", children: h ? u ? u(h) : h[s] : a ? /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-2YgblL wx-placeholder", children: a }) : " " }),
+        c && !r && m ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-2YgblL wx-icon wxi-close", onClick: g }) : /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-2YgblL wx-icon wxi-angle-down" }),
+        !r && /* @__PURE__ */ jsxRuntime.jsx(ue$2, { items: n, onReady: w, onSelect: v2, children: ({ option: N2 }) => u ? u(N2) : N2[s] })
+      ]
+    }
+  );
+}
+function Ne$1({
+  id: e = uid$1(),
+  label: n = "",
+  css: t = "",
+  min: a = 0,
+  max: r = 100,
+  value: i = 0,
+  step: o = 1,
+  title: s = "",
+  disabled: c = false,
+  onChange: u
+}) {
+  const [f, d] = useWritableProp(i), x2 = Pt$2.useRef({ value: f, input: f }), m = Pt$2.useMemo(
+    () => (f - a) / (r - a) * 100 + "%",
+    [f, a, r]
+  ), p = Pt$2.useMemo(() => c ? "" : `linear-gradient(90deg, var(--wx-slider-primary) 0% ${m}, var(--wx-slider-background) ${m} 100%)`, [c, m]);
+  function w({ target: g }) {
+    const S2 = g.value * 1;
+    d(S2), u && u({
+      value: S2,
+      previous: x2.current.input,
+      input: true
+    }), x2.current.input = S2;
+  }
+  function h({ target: g }) {
+    const S2 = g.value * 1;
+    d(S2), u && u({ value: S2, previous: x2.current.value }), x2.current.value = S2;
+  }
+  Pt$2.useEffect(() => {
+    d(i);
+  }, [i]);
+  const v2 = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    if (v2.current)
+      return v2.current.addEventListener("change", h), () => {
+        v2.current && v2.current.removeEventListener("change", h);
+      };
+  }, [v2, h]), /* @__PURE__ */ jsxRuntime.jsxs("div", { className: `wx-2EDJ8G wx-slider ${t}`, title: s, children: [
+    n && /* @__PURE__ */ jsxRuntime.jsx("label", { className: "wx-2EDJ8G wx-label", htmlFor: e, children: n }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-2EDJ8G wx-inner", children: /* @__PURE__ */ jsxRuntime.jsx(
+      "input",
+      {
+        id: e,
+        className: "wx-2EDJ8G wx-input",
+        type: "range",
+        min: a,
+        max: r,
+        step: o,
+        disabled: c,
+        value: f,
+        onInput: w,
+        style: { background: p },
+        ref: v2
+      }
+    ) })
+  ] });
+}
+const Et$1 = ({
+  id: e = uid$1(),
+  value: n = 0,
+  step: t = 1,
+  min: a = 0,
+  max: r = 1 / 0,
+  error: i = false,
+  disabled: o = false,
+  readonly: s = false,
+  onChange: c
+}) => {
+  const [u, f] = useWritableProp(n), d = Pt$2.useCallback(() => {
+    if (s || u <= a) return;
+    const w = u - t;
+    f(w), c && c({ value: w });
+  }, [u, s, a, t, c]), x2 = Pt$2.useCallback(() => {
+    if (s || u >= r) return;
+    const w = u + t;
+    f(w), c && c({ value: w });
+  }, [u, s, r, t, c]), m = Pt$2.useCallback(() => {
+    if (!s) {
+      const w = Math.round(Math.min(r, Math.max(u, a)) / t) * t, h = isNaN(w) ? Math.max(a, 0) : w;
+      f(h), c && c({ value: h });
+    }
+  }, [s, u, r, a, t, c]), p = Pt$2.useCallback(
+    (w) => {
+      const h = w.target.value * 1;
+      f(h), c && c({ value: h, input: true });
+    },
+    [c]
+  );
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-22t21n wx-counter ${o ? "wx-disabled" : ""} ${s ? "wx-readonly" : ""} ${i ? "wx-error" : ""}`,
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "button",
+          {
+            "aria-label": "-",
+            className: "wx-22t21n wx-btn wx-btn-dec",
+            disabled: o,
+            onClick: d,
+            children: /* @__PURE__ */ jsxRuntime.jsx(
+              "svg",
+              {
+                className: "wx-22t21n wx-dec",
+                width: "12",
+                height: "2",
+                viewBox: "0 0 12 2",
+                fill: "none",
+                xmlns: "http://www.w3.org/2000/svg",
+                children: /* @__PURE__ */ jsxRuntime.jsx("path", { d: "M11.2501 1.74994H0.750092V0.249939H11.2501V1.74994Z" })
+              }
+            )
+          }
+        ),
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "input",
+          {
+            id: e,
+            type: "text",
+            className: "wx-22t21n wx-input",
+            disabled: o,
+            readOnly: s,
+            required: true,
+            value: u,
+            onBlur: m,
+            onInput: p
+          }
+        ),
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "button",
+          {
+            "aria-label": "-",
+            className: "wx-22t21n wx-btn wx-btn-inc",
+            disabled: o,
+            onClick: x2,
+            children: /* @__PURE__ */ jsxRuntime.jsx(
+              "svg",
+              {
+                className: "wx-22t21n wx-inc",
+                width: "12",
+                height: "12",
+                viewBox: "0 0 12 12",
+                fill: "none",
+                xmlns: "http://www.w3.org/2000/svg",
+                children: /* @__PURE__ */ jsxRuntime.jsx(
+                  "path",
+                  {
+                    d: `M11.2501
+								6.74994H6.75009V11.2499H5.25009V6.74994H0.750092V5.24994H5.25009V0.749939H6.75009V5.24994H11.2501V6.74994Z`
+                  }
+                )
+              }
+            )
+          }
+        )
+      ]
+    }
+  );
+};
+function at$1({ notice: e = {} }) {
+  function n() {
+    e.remove && e.remove();
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-11sNg5 wx-notice wx-${e.type ? e.type : ""}`,
+      role: "status",
+      "aria-live": "polite",
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-11sNg5 wx-text", children: e.text }),
+        /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-11sNg5 wx-button", children: /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-11sNg5 wxi-close", onClick: n }) })
+      ]
+    }
+  );
+}
+function ct$1({ data: e = [] }) {
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-3nwoO9 wx-notices", children: e.map((n) => /* @__PURE__ */ jsxRuntime.jsx(at$1, { notice: n }, n.id)) });
+}
+function ot$1({
+  title: e = "",
+  buttons: n = ["cancel", "ok"],
+  header: t,
+  children: a,
+  footer: r,
+  onConfirm: i,
+  onCancel: o
+}) {
+  const s = (Pt$2.useContext(_$2) || K$5()).getGroup("core"), c = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    c.current?.focus();
+  }, []);
+  function u(d) {
+    switch (d.code) {
+      case "Enter": {
+        const x2 = d.target.tagName;
+        if (x2 === "TEXTAREA" || x2 === "BUTTON") return;
+        i && i({ event: d });
+        break;
+      }
+      case "Escape":
+        o && o({ event: d });
+        break;
+    }
+  }
+  function f(d, x2) {
+    const m = { event: d, button: x2 };
+    x2 === "cancel" ? o && o(m) : i && i(m);
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-1FxkZa wx-modal",
+      ref: c,
+      tabIndex: 0,
+      onKeyDown: u,
+      children: /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-1FxkZa wx-window", children: [
+        t || (e ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-1FxkZa wx-header", children: e }) : null),
+        /* @__PURE__ */ jsxRuntime.jsx("div", { children: a }),
+        r || n && /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-1FxkZa wx-buttons", children: n.map((d) => /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-1FxkZa wx-button", children: /* @__PURE__ */ jsxRuntime.jsx(
+          ne$3,
+          {
+            type: `block ${d === "ok" ? "primary" : "secondary"}`,
+            onClick: (x2) => f(x2, d),
+            children: s(d)
+          }
+        ) }, d)) })
+      ] })
+    }
+  );
+}
+function it$1({ children: e }, n) {
+  const [t, a] = Pt$2.useState(null), [r, i] = Pt$2.useState([]);
+  return Pt$2.useImperativeHandle(
+    n,
+    () => ({
+      showModal: (o) => {
+        const s = { ...o };
+        return a(s), new Promise((c, u) => {
+          s.resolve = (f) => {
+            a(null), c(f);
+          }, s.reject = (f) => {
+            a(null), u(f);
+          };
+        });
+      },
+      showNotice: (o) => {
+        o = { ...o }, o.id = o.id || uid$1(), o.remove = () => i((s) => s.filter((c) => c.id !== o.id)), o.expire != -1 && setTimeout(o.remove, o.expire || 5100), i((s) => [...s, o]);
+      }
+    }),
+    []
+  ), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    e,
+    t && /* @__PURE__ */ jsxRuntime.jsx(
+      ot$1,
+      {
+        title: t.title,
+        buttons: t.buttons,
+        onConfirm: t.resolve,
+        onCancel: t.reject,
+        children: t.message
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsx(ct$1, { data: r })
+  ] });
+}
+Pt$2.forwardRef(it$1);
+function ge$2({
+  label: e = "",
+  position: n = "",
+  css: t = "",
+  error: a = false,
+  type: r = "",
+  required: i = false,
+  children: o
+}) {
+  const s = Pt$2.useMemo(() => uid$1(), []);
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-2oVUvC wx-field wx-${n} ${t} ${a ? "wx-error" : ""} ${i ? "wx-required" : ""}`.trim(),
+      children: [
+        e && /* @__PURE__ */ jsxRuntime.jsx("label", { className: "wx-2oVUvC wx-label", htmlFor: s, children: e }),
+        /* @__PURE__ */ jsxRuntime.jsx("div", { className: `wx-2oVUvC wx-field-control wx-${r}`, children: snippet(o, { id: s }) })
+      ]
+    }
+  );
+}
+const dt$2 = ({
+  value: e = false,
+  type: n = "",
+  icon: t = "",
+  disabled: a = false,
+  iconActive: r = "",
+  onClick: i,
+  title: o = "",
+  css: s = "",
+  text: c = "",
+  textActive: u = "",
+  children: f,
+  active: d,
+  onChange: x2
+}) => {
+  const [m, p] = useWritableProp(e), w = Pt$2.useMemo(() => (m ? "pressed" : "") + (n ? " " + n : ""), [m, n]), h = Pt$2.useCallback(
+    (v2) => {
+      let g = !m;
+      i && i(v2), v2.defaultPrevented || (p(g), x2 && x2({ value: g }));
+    },
+    [m, i, x2]
+  );
+  return m && d ? /* @__PURE__ */ jsxRuntime.jsx(
+    ne$3,
+    {
+      title: o,
+      text: m && u || c,
+      css: s,
+      type: w,
+      icon: m && r || t,
+      onClick: h,
+      disabled: a,
+      children: snippet(d, { value: m })
+    }
+  ) : f ? /* @__PURE__ */ jsxRuntime.jsx(
+    ne$3,
+    {
+      title: o,
+      text: m && u || c,
+      css: s,
+      type: w,
+      icon: m && r || t,
+      onClick: h,
+      disabled: a,
+      children: f
+    }
+  ) : /* @__PURE__ */ jsxRuntime.jsx(
+    ne$3,
+    {
+      title: o,
+      text: m && u || c,
+      css: s,
+      type: w,
+      icon: m && r || t,
+      onClick: h,
+      disabled: a
+    }
+  );
+}, ke$2 = new Date(0, 0, 0, 0, 0);
+function Ot$1({
+  value: e = ke$2,
+  id: n,
+  title: t = "",
+  css: a = "",
+  disabled: r = false,
+  error: i = false,
+  format: o = "",
+  onChange: s
+}) {
+  let [c, u] = useWritableProp(e);
+  const { calendar: f, formats: d } = (Pt$2.useContext(_$2) || K$5()).getRaw(), x2 = f.clockFormat == 12, m = 23, p = 59, w = Pt$2.useMemo(() => {
+    const T2 = o || d?.timeFormat;
+    return typeof T2 == "function" ? T2 : dateToString(T2, f);
+  }, [o, d, f]), h = Pt$2.useMemo(() => w(new Date(0, 0, 0, 1)).indexOf("01") != -1, [w]), v2 = (T2, O2) => (T2 < 10 && O2 ? `0${T2}` : `${T2}`).slice(-2), g = (T2) => v2(T2, true), S2 = (T2) => `${T2}`.replace(/[^\d]/g, "") || 0, N2 = (T2) => x2 && (T2 = T2 % 12, T2 === 0) ? "12" : v2(T2, h), V2 = Pt$2.useCallback((T2, O2) => (T2 = S2(T2), Math.min(T2, O2)), []), [M2, L2] = Pt$2.useState(null), k2 = c || ke$2, b2 = V2(k2.getHours(), m), D2 = V2(k2.getMinutes(), p), F2 = b2 > 12, H2 = N2(b2), I2 = g(D2), R2 = Pt$2.useMemo(
+    () => w(new Date(0, 0, 0, b2, D2)),
+    [b2, D2, w]
+  ), A2 = Pt$2.useCallback(() => {
+    L2(true);
+  }, []), j2 = Pt$2.useCallback(() => {
+    const T2 = new Date(k2);
+    T2.setHours(T2.getHours() + (F2 ? -12 : 12)), u(T2), s && s({ value: T2 });
+  }, [k2, F2, s]), z2 = Pt$2.useCallback(
+    ({ value: T2 }) => {
+      if (k2.getHours() === T2) return;
+      const O2 = new Date(k2);
+      O2.setHours(T2), u(O2), s && s({ value: O2 });
+    },
+    [k2, s]
+  ), Z2 = Pt$2.useCallback(
+    ({ value: T2 }) => {
+      if (k2.getMinutes() === T2) return;
+      const O2 = new Date(k2);
+      O2.setMinutes(T2), u(O2), s && s({ value: O2 });
+    },
+    [k2, s]
+  ), C2 = Pt$2.useCallback(
+    (T2) => (T2 = V2(T2, m), x2 && (T2 = T2 * 1, T2 === 12 && (T2 = 0), F2 && (T2 += 12)), T2),
+    [V2, x2, F2]
+  ), Q2 = Pt$2.useCallback(() => {
+    L2(null);
+  }, []);
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-7f497i wx-timepicker ${i ? "wx-7f497i wx-error" : ""} ${r ? "wx-7f497i wx-disabled" : ""}`,
+      onClick: r ? void 0 : A2,
+      style: { cursor: r ? "default" : "pointer" },
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(
+          de$3,
+          {
+            id: n,
+            css: a,
+            title: t,
+            value: R2,
+            readonly: true,
+            disabled: r,
+            error: i,
+            icon: "wxi-clock",
+            inputStyle: {
+              cursor: "pointer",
+              width: "100%",
+              paddingRight: "calc(var(--wx-input-icon-size) + var(--wx-input-icon-indent) * 2)"
+            }
+          }
+        ),
+        M2 && !r && /* @__PURE__ */ jsxRuntime.jsx(te$4, { onCancel: Q2, width: "unset", children: /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-7f497i wx-wrapper", children: [
+          /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-7f497i wx-timer", children: [
+            /* @__PURE__ */ jsxRuntime.jsx(
+              "input",
+              {
+                className: "wx-7f497i wx-digit",
+                value: H2,
+                onChange: (T2) => {
+                  const O2 = C2(T2.target.value);
+                  z2({ value: O2 });
+                }
+              }
+            ),
+            /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-7f497i wx-separator", children: ":" }),
+            /* @__PURE__ */ jsxRuntime.jsx(
+              "input",
+              {
+                className: "wx-7f497i wx-digit",
+                value: I2,
+                onChange: (T2) => {
+                  const O2 = V2(T2.target.value, p);
+                  Z2({ value: O2 });
+                }
+              }
+            ),
+            x2 && /* @__PURE__ */ jsxRuntime.jsx(
+              dt$2,
+              {
+                value: F2,
+                onClick: j2,
+                active: () => /* @__PURE__ */ jsxRuntime.jsx("span", { children: "pm" }),
+                children: /* @__PURE__ */ jsxRuntime.jsx("span", { children: "am" })
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntime.jsx(ge$2, { width: "unset", children: /* @__PURE__ */ jsxRuntime.jsx(
+            Ne$1,
+            {
+              label: f.hours,
+              value: b2,
+              onChange: z2,
+              max: m
+            }
+          ) }),
+          /* @__PURE__ */ jsxRuntime.jsx(ge$2, { width: "unset", children: /* @__PURE__ */ jsxRuntime.jsx(
+            Ne$1,
+            {
+              label: f.minutes,
+              value: D2,
+              onChange: Z2,
+              max: p
+            }
+          ) })
+        ] }) })
+      ]
+    }
+  );
+}
+function Yt$1({ children: e }) {
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-KgpO9N wx-modal", children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-KgpO9N wx-window", children: e }) });
+}
+function Wt$1({ position: e = "right", children: n, onCancel: t }) {
+  const a = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => clickOutside(a.current, t).destroy, []), /* @__PURE__ */ jsxRuntime.jsx("div", { ref: a, className: `wx-2L733M wx-sidearea wx-pos-${e}`, children: n });
+}
+function jt$1({ theme: e = "", target: n, children: t }) {
+  const a = Pt$2.useRef(null), r = Pt$2.useRef(null), [i, o] = Pt$2.useState(null);
+  a.current || (a.current = document.createElement("div"));
+  const s = Pt$2.useContext(le$3);
+  return Pt$2.useEffect(() => {
+    o(
+      n || wt$2(r.current) || env$1.getTopNode(r.current)
+    );
+  }, [r.current]), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx("span", { ref: r, style: { display: "none" } }),
+    r.current && i ? reactDom.createPortal(
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "div",
+        {
+          className: `wx-3ZWsT0 wx-${e || s}-theme`,
+          children: t
+        }
+      ),
+      i
+    ) : null
+  ] });
+}
+function wt$2(e) {
+  const n = env$1.getTopNode(e);
+  for (; e && e !== n && !e.getAttribute("data-wx-portal-root"); )
+    e = e.parentNode;
+  return e;
+}
+function ft$2() {
+  return /* @__PURE__ */ jsxRuntime.jsx(jsxRuntime.Fragment, {});
+}
+function Jt$1(e) {
+  const { fonts: n = true, children: t } = e;
+  return /* @__PURE__ */ jsxRuntime.jsx(le$3.Provider, { value: "material", children: /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    t && /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-material-theme", children: t }),
+    n && /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "link",
+        {
+          rel: "preconnect",
+          href: "https://cdn.webix.com",
+          crossOrigin: "true"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntime.jsx(ft$2, {}),
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "link",
+        {
+          rel: "stylesheet",
+          href: "https://webix.io/dev/fonts/wxi/wx-icons.css"
+        }
+      )
+    ] })
+  ] }) });
+}
+function Re$2() {
+  return /* @__PURE__ */ jsxRuntime.jsx(jsxRuntime.Fragment, {});
+}
+function Gt$1(e) {
+  const { fonts: n = true, children: t } = e;
+  return /* @__PURE__ */ jsxRuntime.jsx(le$3.Provider, { value: "willow", children: /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    t && t && /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-willow-theme", children: t }),
+    n && /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "link",
+        {
+          rel: "preconnect",
+          href: "https://cdn.webix.com",
+          crossOrigin: "true"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntime.jsx(Re$2, {}),
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "link",
+        {
+          rel: "stylesheet",
+          href: "https://webix.io/dev/fonts/wxi/wx-icons.css"
+        }
+      )
+    ] })
+  ] }) });
+}
+function Qt$1(e) {
+  const { fonts: n = true, children: t } = e;
+  return /* @__PURE__ */ jsxRuntime.jsx(le$3.Provider, { value: "willow-dark", children: /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    t && t && /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-willow-dark-theme", children: t }),
+    n && /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "link",
+        {
+          rel: "preconnect",
+          href: "https://cdn.webix.com",
+          crossOrigin: "true"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntime.jsx(Re$2, {}),
+      /* @__PURE__ */ jsxRuntime.jsx(
+        "link",
+        {
+          rel: "stylesheet",
+          href: "https://webix.io/dev/fonts/wxi/wx-icons.css"
+        }
+      )
+    ] })
+  ] }) });
+}
+setEnv(env$1);
+const en$1 = {
+  gantt: {
+    // Header / sidebar
+    "Task name": "Task name",
+    "Start date": "Start date",
+    "Add task": "Add task",
+    Duration: "Duration",
+    Task: "Task",
+    Milestone: "Milestone",
+    "Summary task": "Summary task",
+    // Sidebar
+    Save: "Save",
+    Delete: "Delete",
+    Name: "Name",
+    Description: "Description",
+    "Select type": "Select type",
+    Type: "Type",
+    "End date": "End date",
+    Progress: "Progress",
+    Predecessors: "Predecessors",
+    Successors: "Successors",
+    "Add task name": "Add task name",
+    "Add description": "Add description",
+    "Select link type": "Select link type",
+    "End-to-start": "End-to-start",
+    "Start-to-start": "Start-to-start",
+    "End-to-end": "End-to-end",
+    "Start-to-end": "Start-to-end",
+    // Context menu / toolbar
+    Add: "Add",
+    "Child task": "Child task",
+    "Task above": "Task above",
+    "Task below": "Task below",
+    "Convert to": "Convert to",
+    Edit: "Edit",
+    Cut: "Cut",
+    Copy: "Copy",
+    Paste: "Paste",
+    Move: "Move",
+    Up: "Up",
+    Down: "Down",
+    Indent: "Indent",
+    Outdent: "Outdent",
+    "Split task": "Split task",
+    // Toolbar
+    "New task": "New task",
+    "Move up": "Move up",
+    "Move down": "Move down"
+  }
+};
+var iid = (/* @__PURE__ */ new Date()).valueOf();
+var uid = () => iid++;
+function isSameObject(left, right) {
+  if (Object.keys(left).length !== Object.keys(right).length) return false;
+  for (const key in right) {
+    const v2 = left[key];
+    const nv = right[key];
+    if (!isSame(v2, nv)) return false;
+  }
+  return true;
+}
+function isSame(v2, nv) {
+  const primitiveValue = typeof v2 === "number" || typeof v2 === "string" || typeof v2 === "boolean" || v2 === null;
+  if (primitiveValue) return v2 === nv;
+  if (typeof v2 !== typeof nv) return false;
+  if ((v2 === null || nv === null) && v2 !== nv) return false;
+  if (v2 instanceof Date && nv instanceof Date && v2.getTime() !== nv.getTime())
+    return false;
+  if (typeof v2 === "object") {
+    if (Array.isArray(v2) && Array.isArray(nv)) {
+      if (v2.length !== nv.length) return false;
+      for (let i = v2.length - 1; i >= 0; i--) {
+        if (!isSame(v2[i], nv[i])) return false;
+      }
+      return true;
+    } else {
+      return isSameObject(v2, nv);
+    }
+  }
+  return v2 === nv;
+}
+function deepCopy(obj) {
+  if (typeof obj !== "object") return obj;
+  if (obj === null) return obj;
+  if (obj instanceof Date) return new Date(obj);
+  if (obj instanceof Array) return obj.map(deepCopy);
+  const out = {};
+  for (const key in obj) {
+    out[key] = deepCopy(obj[key]);
+  }
+  return out;
+}
+var EventBusRouter = class {
+  constructor(dispatch) {
+    this._nextHandler = null;
+    this._dispatch = dispatch;
+    this.exec = this.exec.bind(this);
+  }
+  async exec(name, ev) {
+    this._dispatch(name, ev);
+    if (this._nextHandler) await this._nextHandler.exec(name, ev);
+    return ev;
+  }
+  setNext(next) {
+    return this._nextHandler = next;
+  }
+};
+var kt = (/* @__PURE__ */ new Date()).valueOf(), oe$2 = () => kt++;
+function wt$1() {
+  return "temp://" + kt++;
+}
+var bt = class {
+  constructor(t) {
+    this._data = t, this._pool = /* @__PURE__ */ new Map();
+    for (let e = 0; e < t.length; e++) {
+      const n = t[e];
+      this._pool.set(n.id, n);
+    }
+  }
+  add(t) {
+    t = { id: oe$2(), ...t }, this._data.push(t), this._pool.set(t.id, t);
+  }
+  update(t, e) {
+    const n = this._data.findIndex((s) => s.id == t), a = { ...this._data[n], ...e };
+    this._data[n] = a, this._pool.set(a.id, a);
+  }
+  remove(t) {
+    this._data = this._data.filter((e) => e.id != t), this._pool.delete(t);
+  }
+  filter(t) {
+    this._data = this._data.filter((e) => {
+      const n = t(e);
+      return n || this._pool.delete(e.id), n;
+    });
+  }
+  byId(t) {
+    return this._pool.get(t);
+  }
+  map(t) {
+    return this._data.map(t);
+  }
+  forEach(t) {
+    this._data.forEach(t);
+  }
+}, ce$3 = class ce {
+  constructor(t) {
+    const e = { id: 0, $level: 0, data: [], parent: null }, n = /* @__PURE__ */ new Map();
+    n.set(0, e), this._pool = n, t && t.length && this.parse(t, 0);
+  }
+  parse(t, e) {
+    const n = this._pool;
+    for (let s = 0; s < t.length; s++) {
+      const r = t[s];
+      r.parent = r.parent || e, r.data = null, n.set(r.id, r);
+    }
+    for (let s = 0; s < t.length; s++) {
+      const r = t[s], i = n.get(r.parent);
+      i && (i.data || (i.data = []), i.data.push(r));
+    }
+    const a = n.get(e);
+    this.setLevel(a, a.$level + 1, false);
+  }
+  add(t, e) {
+    const n = this._pool.get(t.parent || 0);
+    t.$level = n.$level + 1, this._pool.set(t.id, t), n.data ? e === -1 ? n.data = [...n.data, t] : _t(n, e, t) : n.data = [t];
+  }
+  addAfter(t, e) {
+    if (!e) return this.add(t, -1);
+    const n = this.byId(e), a = this.byId(n.parent), s = L$1(a, n.id) + 1;
+    t.parent = a.id, t.$level = a.$level + 1, this.add(t, s);
+  }
+  remove(t) {
+    const e = this._pool.get(t);
+    this._remove(e);
+    const n = this._pool.get(e.parent);
+    n.data = n.data.filter((a) => a.id != t), this._clearBranch(n);
+  }
+  _remove(t) {
+    t.data && t.data.forEach((e) => this._remove(e)), this._pool.delete(t.id);
+  }
+  update(t, e) {
+    let n = this._pool.get(t);
+    const a = this._pool.get(n.parent), s = L$1(a, n.id);
+    n = { ...n, ...e }, a && s >= 0 && (a.data[s] = n, a.data = [...a.data]), this._pool.set(n.id, n);
+  }
+  move(t, e, n) {
+    const a = this._pool.get(t), s = e === "child", r = this._pool.get(n), i = r.$level + (s ? 1 : 0);
+    if (!a || !r) return;
+    const o = this._pool.get(a.parent), c = s ? r : this._pool.get(r.parent);
+    c.data || (c.data = []);
+    const u = L$1(o, a.id);
+    ue$1(o, u);
+    const l = s ? c.data.length : L$1(c, r.id) + (e === "after" ? 1 : 0);
+    if (_t(c, l, a), o.id === c.id && u === l) return null;
+    a.parent = c.id, a.$level !== i && (a.$level = i, this.setLevel(a, i + 1, true)), this.update(a.id, a), this._clearBranch(o);
+  }
+  _clearBranch(t) {
+    t.data && !t.data.length && (t.open && delete t.open, this.update(t.id, { data: null }));
+  }
+  toArray() {
+    const t = [], e = this._pool.get(0).data;
+    return e && xt(e, t), t;
+  }
+  byId(t) {
+    return this._pool.get(t);
+  }
+  getBranch(t) {
+    return this._pool.get(t).data;
+  }
+  forEach(t) {
+    this._pool.forEach((e, n) => {
+      n !== 0 && t(e);
+    });
+  }
+  eachChild(t, e) {
+    const n = this.byId(e);
+    !n || !n.data || n.data.forEach((a, s) => {
+      t(this.byId(a.id), s), this.eachChild(t, a.id);
+    });
+  }
+  setLevel(t, e, n) {
+    t.data && (t.data = t.data.map((a) => (n && (a = { ...a }, this._pool.set(a.id, a)), a.$level = e, a.data && this.setLevel(a, e + 1, n), a)));
+  }
+};
+function xt(t, e) {
+  t.forEach((n) => {
+    e.push(n), n.open === true && xt(n.data, e);
+  });
+}
+function ue$1(t, e) {
+  const n = [...t.data];
+  n.splice(e, 1), t.data = n;
+}
+function _t(t, e, n) {
+  const a = [...t.data];
+  a.splice(e, 0, n), t.data = a;
+}
+function L$1(t, e) {
+  return t?.data.findIndex((n) => n.id === e);
+}
+var vt = 2, de$2 = class de {
+  constructor(t) {
+    t && (this._writable = t.writable, this._async = t.async), this._values = {}, this._state = {};
+  }
+  setState(t, e = 0) {
+    const n = {};
+    return this._wrapProperties(t, this._state, this._values, "", n, e), n;
+  }
+  getState() {
+    return this._values;
+  }
+  getReactive() {
+    return this._state;
+  }
+  _wrapProperties(t, e, n, a, s, r) {
+    for (const i in t) {
+      const o = e[i], c = n[i], u = t[i];
+      if (o && (c === u && typeof u != "object" || u instanceof Date && c instanceof Date && c.getTime() === u.getTime())) continue;
+      const l = a + (a ? "." : "") + i;
+      o ? (o.__parse(u, l, s, r) && (n[i] = u), r & vt ? s[l] = o.__trigger : o.__trigger()) : (u && u.__reactive ? e[i] = this._wrapNested(u, u, l, s) : e[i] = this._wrapWritable(u), n[i] = u), s[l] = s[l] || null;
+    }
+  }
+  _wrapNested(t, e, n, a) {
+    const s = this._wrapWritable(t);
+    return this._wrapProperties(t, s, e, n, a, 0), s.__parse = (r, i, o, c) => (this._wrapProperties(r, s, e, i, o, c), false), s;
+  }
+  _wrapWritable(t) {
+    const e = [], n = function() {
+      for (let a = 0; a < e.length; a++) e[a](t);
+    };
+    return { subscribe: (a) => (e.push(a), this._async ? setTimeout(a, 1, t) : a(t), () => {
+      const s = e.indexOf(a);
+      s >= 0 && e.splice(s, 1);
+    }), __trigger: () => {
+      e.length && (this._async ? setTimeout(n, 1) : n());
+    }, __parse: function(a) {
+      return t = a, true;
+    } };
+  }
+}, le$2 = class le {
+  constructor(t, e, n, a) {
+    typeof t == "function" ? this._setter = t : this._setter = t.setState.bind(t), this._routes = e, this._parsers = n, this._prev = {}, this._triggers = /* @__PURE__ */ new Map(), this._sources = /* @__PURE__ */ new Map(), this._routes.forEach((s) => {
+      s.in.forEach((r) => {
+        const i = this._triggers.get(r) || [];
+        i.push(s), this._triggers.set(r, i);
+      }), s.out.forEach((r) => {
+        const i = this._sources.get(r) || {};
+        s.in.forEach((o) => i[o] = true), this._sources.set(r, i);
+      });
+    }), this._routes.forEach((s) => {
+      s.length = Math.max(...s.in.map((r) => St$1(r, this._sources, 1)));
+    }), this._bus = a;
+  }
+  init(t) {
+    const e = {};
+    for (const n in t) if (this._prev[n] !== t[n]) {
+      const a = this._parsers[n];
+      e[n] = a ? a(t[n]) : t[n];
+    }
+    this._prev = this._prev ? { ...this._prev, ...t } : { ...t }, this.setState(e), this._bus && this._bus.exec("init-state", e);
+  }
+  setStateAsync(t) {
+    const e = this._setter(t, vt);
+    return this._async ? Object.assign(this._async.signals, e) : this._async = { signals: e, timer: setTimeout(this._applyState.bind(this), 1) }, e;
+  }
+  _applyState() {
+    const t = this._async;
+    if (t) {
+      this._async = null, this._triggerUpdates(t.signals, []);
+      for (const e in t.signals) {
+        const n = t.signals[e];
+        n && n();
+      }
+    }
+  }
+  setState(t, e = []) {
+    const n = this._setter(t);
+    return this._triggerUpdates(n, e), n;
+  }
+  _triggerUpdates(t, e) {
+    const n = Object.keys(t), a = !e.length;
+    e = e || [];
+    for (let s = 0; s < n.length; s++) {
+      const r = n[s], i = this._triggers.get(r);
+      i && i.forEach((o) => {
+        e.indexOf(o) == -1 && e.push(o);
+      });
+    }
+    a && this._execNext(e);
+  }
+  _execNext(t) {
+    for (; t.length; ) {
+      t.sort((n, a) => n.length < a.length ? 1 : -1);
+      const e = t[t.length - 1];
+      t.splice(t.length - 1), e.exec(t);
+    }
+  }
+};
+function St$1(t, e, n) {
+  const a = e.get(t);
+  if (!a) return n;
+  const s = Object.keys(a).map((r) => St$1(r, e, n + 1));
+  return Math.max(...s);
+}
+var he$1 = class he {
+  constructor() {
+    this._nextHandler = null, this._handlers = {}, this._tag = /* @__PURE__ */ new WeakMap(), this.exec = this.exec.bind(this);
+  }
+  on(t, e, n) {
+    let a = this._handlers[t];
+    a ? n && n.intercept ? a.unshift(e) : a.push(e) : a = this._handlers[t] = [e], n && n.tag && this._tag.set(e, n.tag);
+  }
+  intercept(t, e, n) {
+    this.on(t, e, { ...n, intercept: true });
+  }
+  detach(t) {
+    for (const e in this._handlers) {
+      const n = this._handlers[e];
+      for (let a = n.length - 1; a >= 0; a--) this._tag.get(n[a]) === t && n.splice(a, 1);
+    }
+  }
+  async exec(t, e) {
+    const n = this._handlers[t];
+    if (n) for (let a = 0; a < n.length; a++) {
+      const s = n[a](e);
+      if (s === false || s && s.then && await s === false) return;
+    }
+    return this._nextHandler && await this._nextHandler.exec(t, e), e;
+  }
+  setNext(t) {
+    return this._nextHandler = t;
+  }
+};
+function fe(t, e) {
+  return typeof t == "string" ? t.localeCompare(e, void 0, { numeric: true }) : typeof t == "object" ? t.getTime() - e.getTime() : (t ?? 0) - (e ?? 0);
+}
+function me$2(t, e) {
+  return typeof t == "string" ? -t.localeCompare(e, void 0, { numeric: true }) : typeof e == "object" ? e.getTime() - t.getTime() : (e ?? 0) - (t ?? 0);
+}
+function ge$1({ key: t, order: e }) {
+  const n = e === "asc" ? fe : me$2;
+  return (a, s) => n(a[t], s[t]);
+}
+function pe$2(t) {
+  if (!t || !t.length) return;
+  const e = t.map((n) => ge$1(n));
+  return t.length === 1 ? e[0] : function(n, a) {
+    for (let s = 0; s < e.length; s++) {
+      const r = e[s](n, a);
+      if (r !== 0) return r;
+    }
+    return 0;
+  };
+}
+function ye$1(t, e) {
+  return t.sort(pe$2(e));
+}
+function y(t) {
+  const e = Object.prototype.toString.call(t);
+  return t instanceof Date || typeof t == "object" && e === "[object Date]" ? new t.constructor(+t) : typeof t == "number" || e === "[object Number]" || typeof t == "string" || e === "[object String]" ? new Date(t) : /* @__PURE__ */ new Date(NaN);
+}
+function S$1(t, e) {
+  return t instanceof Date ? new t.constructor(e) : new Date(e);
+}
+function U$3(t, e) {
+  const n = y(t);
+  return isNaN(e) ? S$1(t, NaN) : (e && n.setDate(n.getDate() + e), n);
+}
+function et(t, e) {
+  const n = y(t);
+  if (isNaN(e)) return S$1(t, NaN);
+  if (!e) return n;
+  const a = n.getDate(), s = S$1(t, n.getTime());
+  s.setMonth(n.getMonth() + e + 1, 0);
+  const r = s.getDate();
+  return a >= r ? s : (n.setFullYear(s.getFullYear(), s.getMonth(), a), n);
+}
+function Mt(t, e) {
+  const n = +y(t);
+  return S$1(t, n + e);
+}
+const j = 6048e5, ke$1 = 864e5, Wt = 6e4, Dt = 36e5;
+function we$1(t, e) {
+  return Mt(t, e * Dt);
+}
+let be$1 = {};
+function X() {
+  return be$1;
+}
+function $$1(t, e) {
+  const n = X(), a = e?.weekStartsOn ?? e?.locale?.options?.weekStartsOn ?? n.weekStartsOn ?? n.locale?.options?.weekStartsOn ?? 0, s = y(t), r = s.getDay(), i = (r < a ? 7 : 0) + r - a;
+  return s.setDate(s.getDate() - i), s.setHours(0, 0, 0, 0), s;
+}
+function E$1(t) {
+  return $$1(t, { weekStartsOn: 1 });
+}
+function $t(t) {
+  const e = y(t), n = e.getFullYear(), a = S$1(t, 0);
+  a.setFullYear(n + 1, 0, 4), a.setHours(0, 0, 0, 0);
+  const s = E$1(a), r = S$1(t, 0);
+  r.setFullYear(n, 0, 4), r.setHours(0, 0, 0, 0);
+  const i = E$1(r);
+  return e.getTime() >= s.getTime() ? n + 1 : e.getTime() >= i.getTime() ? n : n - 1;
+}
+function I$1(t) {
+  const e = y(t);
+  return e.setHours(0, 0, 0, 0), e;
+}
+function Q$2(t) {
+  const e = y(t), n = new Date(Date.UTC(e.getFullYear(), e.getMonth(), e.getDate(), e.getHours(), e.getMinutes(), e.getSeconds(), e.getMilliseconds()));
+  return n.setUTCFullYear(e.getFullYear()), +t - +n;
+}
+function nt(t, e) {
+  const n = I$1(t), a = I$1(e), s = +n - Q$2(n), r = +a - Q$2(a);
+  return Math.round((s - r) / ke$1);
+}
+function at(t) {
+  const e = $t(t), n = S$1(t, 0);
+  return n.setFullYear(e, 0, 4), n.setHours(0, 0, 0, 0), E$1(n);
+}
+function xe$1(t, e) {
+  return Mt(t, e * Wt);
+}
+function _e$1(t, e) {
+  const n = e * 3;
+  return et(t, n);
+}
+function Tt(t, e) {
+  const n = e * 7;
+  return U$3(t, n);
+}
+function ve$1(t, e) {
+  return et(t, e * 12);
+}
+function z$1(t, e) {
+  const n = y(t), a = y(e), s = n.getTime() - a.getTime();
+  return s < 0 ? -1 : s > 0 ? 1 : s;
+}
+function Se$1(t, e) {
+  const n = I$1(t), a = I$1(e);
+  return +n == +a;
+}
+function Me$1(t) {
+  return t instanceof Date || typeof t == "object" && Object.prototype.toString.call(t) === "[object Date]";
+}
+function We(t) {
+  if (!Me$1(t) && typeof t != "number") return false;
+  const e = y(t);
+  return !isNaN(Number(e));
+}
+function st(t, e) {
+  const n = E$1(t), a = E$1(e), s = +n - Q$2(n), r = +a - Q$2(a);
+  return Math.round((s - r) / j);
+}
+function De$1(t, e) {
+  const n = y(t), a = y(e), s = n.getFullYear() - a.getFullYear(), r = n.getMonth() - a.getMonth();
+  return s * 12 + r;
+}
+function $e$1(t, e) {
+  const n = y(t), a = y(e);
+  return n.getFullYear() - a.getFullYear();
+}
+function rt$1(t) {
+  return (e) => {
+    const n = (t ? Math[t] : Math.trunc)(e);
+    return n === 0 ? 0 : n;
+  };
+}
+function Ct(t, e) {
+  return +y(t) - +y(e);
+}
+function Te$1(t, e, n) {
+  const a = Ct(t, e) / Dt;
+  return rt$1(n?.roundingMethod)(a);
+}
+function Ce$1(t, e, n) {
+  const a = Ct(t, e) / Wt;
+  return rt$1(n?.roundingMethod)(a);
+}
+function It(t) {
+  const e = y(t);
+  return e.setHours(23, 59, 59, 999), e;
+}
+function it(t) {
+  const e = y(t), n = e.getMonth();
+  return e.setFullYear(e.getFullYear(), n + 1, 0), e.setHours(23, 59, 59, 999), e;
+}
+function Ie$1(t) {
+  const e = y(t);
+  return +It(e) == +it(e);
+}
+function Pt(t, e) {
+  const n = y(t), a = y(e), s = z$1(n, a), r = Math.abs(De$1(n, a));
+  let i;
+  if (r < 1) i = 0;
+  else {
+    n.getMonth() === 1 && n.getDate() > 27 && n.setDate(30), n.setMonth(n.getMonth() - s * r);
+    let o = z$1(n, a) === -s;
+    Ie$1(y(t)) && r === 1 && z$1(t, a) === 1 && (o = false), i = s * (r - Number(o));
+  }
+  return i === 0 ? 0 : i;
+}
+function Pe(t, e, n) {
+  const a = Pt(t, e) / 3;
+  return rt$1(n?.roundingMethod)(a);
+}
+function Ee$1(t, e) {
+  const n = y(t), a = y(e), s = z$1(n, a), r = Math.abs($e$1(n, a));
+  n.setFullYear(1584), a.setFullYear(1584);
+  const i = z$1(n, a) === -s, o = s * (r - +i);
+  return o === 0 ? 0 : o;
+}
+function H$3(t) {
+  const e = y(t), n = e.getMonth(), a = n - n % 3;
+  return e.setMonth(a, 1), e.setHours(0, 0, 0, 0), e;
+}
+function Et(t) {
+  const e = y(t);
+  return e.setDate(1), e.setHours(0, 0, 0, 0), e;
+}
+function Oe$1(t) {
+  const e = y(t), n = e.getFullYear();
+  return e.setFullYear(n + 1, 0, 0), e.setHours(23, 59, 59, 999), e;
+}
+function Ot(t) {
+  const e = y(t), n = S$1(t, 0);
+  return n.setFullYear(e.getFullYear(), 0, 1), n.setHours(0, 0, 0, 0), n;
+}
+function Ye(t) {
+  const e = y(t);
+  return e.setMinutes(59, 59, 999), e;
+}
+function Ne(t, e) {
+  const n = e?.weekStartsOn, a = y(t), s = a.getDay(), r = (s < n ? -7 : 0) + 6 - (s - n);
+  return a.setDate(a.getDate() + r), a.setHours(23, 59, 59, 999), a;
+}
+function ot(t) {
+  const e = y(t), n = e.getMonth(), a = n - n % 3 + 3;
+  return e.setMonth(a, 0), e.setHours(23, 59, 59, 999), e;
+}
+const ze = { lessThanXSeconds: { one: "less than a second", other: "less than {{count}} seconds" }, xSeconds: { one: "1 second", other: "{{count}} seconds" }, halfAMinute: "half a minute", lessThanXMinutes: { one: "less than a minute", other: "less than {{count}} minutes" }, xMinutes: { one: "1 minute", other: "{{count}} minutes" }, aboutXHours: { one: "about 1 hour", other: "about {{count}} hours" }, xHours: { one: "1 hour", other: "{{count}} hours" }, xDays: { one: "1 day", other: "{{count}} days" }, aboutXWeeks: { one: "about 1 week", other: "about {{count}} weeks" }, xWeeks: { one: "1 week", other: "{{count}} weeks" }, aboutXMonths: { one: "about 1 month", other: "about {{count}} months" }, xMonths: { one: "1 month", other: "{{count}} months" }, aboutXYears: { one: "about 1 year", other: "about {{count}} years" }, xYears: { one: "1 year", other: "{{count}} years" }, overXYears: { one: "over 1 year", other: "over {{count}} years" }, almostXYears: { one: "almost 1 year", other: "almost {{count}} years" } }, He = (t, e, n) => {
+  let a;
+  const s = ze[t];
+  return typeof s == "string" ? a = s : e === 1 ? a = s.one : a = s.other.replace("{{count}}", e.toString()), n?.addSuffix ? n.comparison && n.comparison > 0 ? "in " + a : a + " ago" : a;
+};
+function ct(t) {
+  return (e = {}) => {
+    const n = e.width ? String(e.width) : t.defaultWidth;
+    return t.formats[n] || t.formats[t.defaultWidth];
+  };
+}
+const Ae = { full: "EEEE, MMMM do, y", long: "MMMM do, y", medium: "MMM d, y", short: "MM/dd/yyyy" }, Fe$1 = { full: "h:mm:ss a zzzz", long: "h:mm:ss a z", medium: "h:mm:ss a", short: "h:mm a" }, qe$1 = { full: "{{date}} 'at' {{time}}", long: "{{date}} 'at' {{time}}", medium: "{{date}}, {{time}}", short: "{{date}}, {{time}}" }, Be = { date: ct({ formats: Ae, defaultWidth: "full" }), time: ct({ formats: Fe$1, defaultWidth: "full" }), dateTime: ct({ formats: qe$1, defaultWidth: "full" }) }, Le = { lastWeek: "'last' eeee 'at' p", yesterday: "'yesterday at' p", today: "'today at' p", tomorrow: "'tomorrow at' p", nextWeek: "eeee 'at' p", other: "P" }, Ue = (t, e, n, a) => Le[t];
+function A$1(t) {
+  return (e, n) => {
+    const a = n?.context ? String(n.context) : "standalone";
+    let s;
+    if (a === "formatting" && t.formattingValues) {
+      const i = t.defaultFormattingWidth || t.defaultWidth, o = n?.width ? String(n.width) : i;
+      s = t.formattingValues[o] || t.formattingValues[i];
+    } else {
+      const i = t.defaultWidth, o = n?.width ? String(n.width) : t.defaultWidth;
+      s = t.values[o] || t.values[i];
+    }
+    const r = t.argumentCallback ? t.argumentCallback(e) : e;
+    return s[r];
+  };
+}
+const je = { narrow: ["B", "A"], abbreviated: ["BC", "AD"], wide: ["Before Christ", "Anno Domini"] }, Xe = { narrow: ["1", "2", "3", "4"], abbreviated: ["Q1", "Q2", "Q3", "Q4"], wide: ["1st quarter", "2nd quarter", "3rd quarter", "4th quarter"] }, Qe = { narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], abbreviated: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], wide: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }, Ge$1 = { narrow: ["S", "M", "T", "W", "T", "F", "S"], short: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], abbreviated: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], wide: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] }, Re$1 = { narrow: { am: "a", pm: "p", midnight: "mi", noon: "n", morning: "morning", afternoon: "afternoon", evening: "evening", night: "night" }, abbreviated: { am: "AM", pm: "PM", midnight: "midnight", noon: "noon", morning: "morning", afternoon: "afternoon", evening: "evening", night: "night" }, wide: { am: "a.m.", pm: "p.m.", midnight: "midnight", noon: "noon", morning: "morning", afternoon: "afternoon", evening: "evening", night: "night" } }, Je = { narrow: { am: "a", pm: "p", midnight: "mi", noon: "n", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening", night: "at night" }, abbreviated: { am: "AM", pm: "PM", midnight: "midnight", noon: "noon", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening", night: "at night" }, wide: { am: "a.m.", pm: "p.m.", midnight: "midnight", noon: "noon", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening", night: "at night" } }, Ve$2 = (t, e) => {
+  const n = Number(t), a = n % 100;
+  if (a > 20 || a < 10) switch (a % 10) {
+    case 1:
+      return n + "st";
+    case 2:
+      return n + "nd";
+    case 3:
+      return n + "rd";
+  }
+  return n + "th";
+}, Ke$1 = { ordinalNumber: Ve$2, era: A$1({ values: je, defaultWidth: "wide" }), quarter: A$1({ values: Xe, defaultWidth: "wide", argumentCallback: (t) => t - 1 }), month: A$1({ values: Qe, defaultWidth: "wide" }), day: A$1({ values: Ge$1, defaultWidth: "wide" }), dayPeriod: A$1({ values: Re$1, defaultWidth: "wide", formattingValues: Je, defaultFormattingWidth: "wide" }) };
+function F$1(t) {
+  return (e, n = {}) => {
+    const a = n.width, s = a && t.matchPatterns[a] || t.matchPatterns[t.defaultMatchWidth], r = e.match(s);
+    if (!r) return null;
+    const i = r[0], o = a && t.parsePatterns[a] || t.parsePatterns[t.defaultParseWidth], c = Array.isArray(o) ? tn(o, (h) => h.test(i)) : Ze(o, (h) => h.test(i));
+    let u;
+    u = t.valueCallback ? t.valueCallback(c) : c, u = n.valueCallback ? n.valueCallback(u) : u;
+    const l = e.slice(i.length);
+    return { value: u, rest: l };
+  };
+}
+function Ze(t, e) {
+  for (const n in t) if (Object.prototype.hasOwnProperty.call(t, n) && e(t[n])) return n;
+}
+function tn(t, e) {
+  for (let n = 0; n < t.length; n++) if (e(t[n])) return n;
+}
+function en(t) {
+  return (e, n = {}) => {
+    const a = e.match(t.matchPattern);
+    if (!a) return null;
+    const s = a[0], r = e.match(t.parsePattern);
+    if (!r) return null;
+    let i = t.valueCallback ? t.valueCallback(r[0]) : r[0];
+    i = n.valueCallback ? n.valueCallback(i) : i;
+    const o = e.slice(s.length);
+    return { value: i, rest: o };
+  };
+}
+const nn = /^(\d+)(th|st|nd|rd)?/i, an = /\d+/i, sn = { narrow: /^(b|a)/i, abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i, wide: /^(before christ|before common era|anno domini|common era)/i }, rn = { any: [/^b/i, /^(a|c)/i] }, on$1 = { narrow: /^[1234]/i, abbreviated: /^q[1234]/i, wide: /^[1234](th|st|nd|rd)? quarter/i }, cn = { any: [/1/i, /2/i, /3/i, /4/i] }, un = { narrow: /^[jfmasond]/i, abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i, wide: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i }, dn = { narrow: [/^j/i, /^f/i, /^m/i, /^a/i, /^m/i, /^j/i, /^j/i, /^a/i, /^s/i, /^o/i, /^n/i, /^d/i], any: [/^ja/i, /^f/i, /^mar/i, /^ap/i, /^may/i, /^jun/i, /^jul/i, /^au/i, /^s/i, /^o/i, /^n/i, /^d/i] }, ln = { narrow: /^[smtwf]/i, short: /^(su|mo|tu|we|th|fr|sa)/i, abbreviated: /^(sun|mon|tue|wed|thu|fri|sat)/i, wide: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i }, hn$1 = { narrow: [/^s/i, /^m/i, /^t/i, /^w/i, /^t/i, /^f/i, /^s/i], any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i] }, fn$1 = { narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i, any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i }, mn$1 = { any: { am: /^a/i, pm: /^p/i, midnight: /^mi/i, noon: /^no/i, morning: /morning/i, afternoon: /afternoon/i, evening: /evening/i, night: /night/i } }, gn$1 = { ordinalNumber: en({ matchPattern: nn, parsePattern: an, valueCallback: (t) => parseInt(t, 10) }), era: F$1({ matchPatterns: sn, defaultMatchWidth: "wide", parsePatterns: rn, defaultParseWidth: "any" }), quarter: F$1({ matchPatterns: on$1, defaultMatchWidth: "wide", parsePatterns: cn, defaultParseWidth: "any", valueCallback: (t) => t + 1 }), month: F$1({ matchPatterns: un, defaultMatchWidth: "wide", parsePatterns: dn, defaultParseWidth: "any" }), day: F$1({ matchPatterns: ln, defaultMatchWidth: "wide", parsePatterns: hn$1, defaultParseWidth: "any" }), dayPeriod: F$1({ matchPatterns: fn$1, defaultMatchWidth: "any", parsePatterns: mn$1, defaultParseWidth: "any" }) }, pn$1 = { code: "en-US", formatDistance: He, formatLong: Be, formatRelative: Ue, localize: Ke$1, match: gn$1, options: { weekStartsOn: 0, firstWeekContainsDate: 1 } };
+function yn$1(t) {
+  const e = y(t);
+  return nt(e, Ot(e)) + 1;
+}
+function kn$1(t) {
+  const e = y(t), n = +E$1(e) - +at(e);
+  return Math.round(n / j) + 1;
+}
+function Yt(t, e) {
+  const n = y(t), a = n.getFullYear(), s = X(), r = e?.firstWeekContainsDate ?? e?.locale?.options?.firstWeekContainsDate ?? s.firstWeekContainsDate ?? s.locale?.options?.firstWeekContainsDate ?? 1, i = S$1(t, 0);
+  i.setFullYear(a + 1, 0, r), i.setHours(0, 0, 0, 0);
+  const o = $$1(i, e), c = S$1(t, 0);
+  c.setFullYear(a, 0, r), c.setHours(0, 0, 0, 0);
+  const u = $$1(c, e);
+  return n.getTime() >= o.getTime() ? a + 1 : n.getTime() >= u.getTime() ? a : a - 1;
+}
+function wn$1(t, e) {
+  const n = X(), a = e?.firstWeekContainsDate ?? e?.locale?.options?.firstWeekContainsDate ?? n.firstWeekContainsDate ?? n.locale?.options?.firstWeekContainsDate ?? 1, s = Yt(t, e), r = S$1(t, 0);
+  return r.setFullYear(s, 0, a), r.setHours(0, 0, 0, 0), $$1(r, e);
+}
+function bn$1(t, e) {
+  const n = y(t), a = +$$1(n, e) - +wn$1(n, e);
+  return Math.round(a / j) + 1;
+}
+function b$1(t, e) {
+  const n = t < 0 ? "-" : "", a = Math.abs(t).toString().padStart(e, "0");
+  return n + a;
+}
+const T$1 = { y(t, e) {
+  const n = t.getFullYear(), a = n > 0 ? n : 1 - n;
+  return b$1(e === "yy" ? a % 100 : a, e.length);
+}, M(t, e) {
+  const n = t.getMonth();
+  return e === "M" ? String(n + 1) : b$1(n + 1, 2);
+}, d(t, e) {
+  return b$1(t.getDate(), e.length);
+}, a(t, e) {
+  const n = t.getHours() / 12 >= 1 ? "pm" : "am";
+  switch (e) {
+    case "a":
+    case "aa":
+      return n.toUpperCase();
+    case "aaa":
+      return n;
+    case "aaaaa":
+      return n[0];
+    case "aaaa":
+    default:
+      return n === "am" ? "a.m." : "p.m.";
+  }
+}, h(t, e) {
+  return b$1(t.getHours() % 12 || 12, e.length);
+}, H(t, e) {
+  return b$1(t.getHours(), e.length);
+}, m(t, e) {
+  return b$1(t.getMinutes(), e.length);
+}, s(t, e) {
+  return b$1(t.getSeconds(), e.length);
+}, S(t, e) {
+  const n = e.length, a = t.getMilliseconds(), s = Math.trunc(a * Math.pow(10, n - 3));
+  return b$1(s, e.length);
+} }, O = { midnight: "midnight", noon: "noon", morning: "morning", afternoon: "afternoon", evening: "evening", night: "night" }, Nt$1 = { G: function(t, e, n) {
+  const a = t.getFullYear() > 0 ? 1 : 0;
+  switch (e) {
+    case "G":
+    case "GG":
+    case "GGG":
+      return n.era(a, { width: "abbreviated" });
+    case "GGGGG":
+      return n.era(a, { width: "narrow" });
+    case "GGGG":
+    default:
+      return n.era(a, { width: "wide" });
+  }
+}, y: function(t, e, n) {
+  if (e === "yo") {
+    const a = t.getFullYear(), s = a > 0 ? a : 1 - a;
+    return n.ordinalNumber(s, { unit: "year" });
+  }
+  return T$1.y(t, e);
+}, Y: function(t, e, n, a) {
+  const s = Yt(t, a), r = s > 0 ? s : 1 - s;
+  if (e === "YY") {
+    const i = r % 100;
+    return b$1(i, 2);
+  }
+  return e === "Yo" ? n.ordinalNumber(r, { unit: "year" }) : b$1(r, e.length);
+}, R: function(t, e) {
+  const n = $t(t);
+  return b$1(n, e.length);
+}, u: function(t, e) {
+  const n = t.getFullYear();
+  return b$1(n, e.length);
+}, Q: function(t, e, n) {
+  const a = Math.ceil((t.getMonth() + 1) / 3);
+  switch (e) {
+    case "Q":
+      return String(a);
+    case "QQ":
+      return b$1(a, 2);
+    case "Qo":
+      return n.ordinalNumber(a, { unit: "quarter" });
+    case "QQQ":
+      return n.quarter(a, { width: "abbreviated", context: "formatting" });
+    case "QQQQQ":
+      return n.quarter(a, { width: "narrow", context: "formatting" });
+    case "QQQQ":
+    default:
+      return n.quarter(a, { width: "wide", context: "formatting" });
+  }
+}, q: function(t, e, n) {
+  const a = Math.ceil((t.getMonth() + 1) / 3);
+  switch (e) {
+    case "q":
+      return String(a);
+    case "qq":
+      return b$1(a, 2);
+    case "qo":
+      return n.ordinalNumber(a, { unit: "quarter" });
+    case "qqq":
+      return n.quarter(a, { width: "abbreviated", context: "standalone" });
+    case "qqqqq":
+      return n.quarter(a, { width: "narrow", context: "standalone" });
+    case "qqqq":
+    default:
+      return n.quarter(a, { width: "wide", context: "standalone" });
+  }
+}, M: function(t, e, n) {
+  const a = t.getMonth();
+  switch (e) {
+    case "M":
+    case "MM":
+      return T$1.M(t, e);
+    case "Mo":
+      return n.ordinalNumber(a + 1, { unit: "month" });
+    case "MMM":
+      return n.month(a, { width: "abbreviated", context: "formatting" });
+    case "MMMMM":
+      return n.month(a, { width: "narrow", context: "formatting" });
+    case "MMMM":
+    default:
+      return n.month(a, { width: "wide", context: "formatting" });
+  }
+}, L: function(t, e, n) {
+  const a = t.getMonth();
+  switch (e) {
+    case "L":
+      return String(a + 1);
+    case "LL":
+      return b$1(a + 1, 2);
+    case "Lo":
+      return n.ordinalNumber(a + 1, { unit: "month" });
+    case "LLL":
+      return n.month(a, { width: "abbreviated", context: "standalone" });
+    case "LLLLL":
+      return n.month(a, { width: "narrow", context: "standalone" });
+    case "LLLL":
+    default:
+      return n.month(a, { width: "wide", context: "standalone" });
+  }
+}, w: function(t, e, n, a) {
+  const s = bn$1(t, a);
+  return e === "wo" ? n.ordinalNumber(s, { unit: "week" }) : b$1(s, e.length);
+}, I: function(t, e, n) {
+  const a = kn$1(t);
+  return e === "Io" ? n.ordinalNumber(a, { unit: "week" }) : b$1(a, e.length);
+}, d: function(t, e, n) {
+  return e === "do" ? n.ordinalNumber(t.getDate(), { unit: "date" }) : T$1.d(t, e);
+}, D: function(t, e, n) {
+  const a = yn$1(t);
+  return e === "Do" ? n.ordinalNumber(a, { unit: "dayOfYear" }) : b$1(a, e.length);
+}, E: function(t, e, n) {
+  const a = t.getDay();
+  switch (e) {
+    case "E":
+    case "EE":
+    case "EEE":
+      return n.day(a, { width: "abbreviated", context: "formatting" });
+    case "EEEEE":
+      return n.day(a, { width: "narrow", context: "formatting" });
+    case "EEEEEE":
+      return n.day(a, { width: "short", context: "formatting" });
+    case "EEEE":
+    default:
+      return n.day(a, { width: "wide", context: "formatting" });
+  }
+}, e: function(t, e, n, a) {
+  const s = t.getDay(), r = (s - a.weekStartsOn + 8) % 7 || 7;
+  switch (e) {
+    case "e":
+      return String(r);
+    case "ee":
+      return b$1(r, 2);
+    case "eo":
+      return n.ordinalNumber(r, { unit: "day" });
+    case "eee":
+      return n.day(s, { width: "abbreviated", context: "formatting" });
+    case "eeeee":
+      return n.day(s, { width: "narrow", context: "formatting" });
+    case "eeeeee":
+      return n.day(s, { width: "short", context: "formatting" });
+    case "eeee":
+    default:
+      return n.day(s, { width: "wide", context: "formatting" });
+  }
+}, c: function(t, e, n, a) {
+  const s = t.getDay(), r = (s - a.weekStartsOn + 8) % 7 || 7;
+  switch (e) {
+    case "c":
+      return String(r);
+    case "cc":
+      return b$1(r, e.length);
+    case "co":
+      return n.ordinalNumber(r, { unit: "day" });
+    case "ccc":
+      return n.day(s, { width: "abbreviated", context: "standalone" });
+    case "ccccc":
+      return n.day(s, { width: "narrow", context: "standalone" });
+    case "cccccc":
+      return n.day(s, { width: "short", context: "standalone" });
+    case "cccc":
+    default:
+      return n.day(s, { width: "wide", context: "standalone" });
+  }
+}, i: function(t, e, n) {
+  const a = t.getDay(), s = a === 0 ? 7 : a;
+  switch (e) {
+    case "i":
+      return String(s);
+    case "ii":
+      return b$1(s, e.length);
+    case "io":
+      return n.ordinalNumber(s, { unit: "day" });
+    case "iii":
+      return n.day(a, { width: "abbreviated", context: "formatting" });
+    case "iiiii":
+      return n.day(a, { width: "narrow", context: "formatting" });
+    case "iiiiii":
+      return n.day(a, { width: "short", context: "formatting" });
+    case "iiii":
+    default:
+      return n.day(a, { width: "wide", context: "formatting" });
+  }
+}, a: function(t, e, n) {
+  const a = t.getHours() / 12 >= 1 ? "pm" : "am";
+  switch (e) {
+    case "a":
+    case "aa":
+      return n.dayPeriod(a, { width: "abbreviated", context: "formatting" });
+    case "aaa":
+      return n.dayPeriod(a, { width: "abbreviated", context: "formatting" }).toLowerCase();
+    case "aaaaa":
+      return n.dayPeriod(a, { width: "narrow", context: "formatting" });
+    case "aaaa":
+    default:
+      return n.dayPeriod(a, { width: "wide", context: "formatting" });
+  }
+}, b: function(t, e, n) {
+  const a = t.getHours();
+  let s;
+  switch (a === 12 ? s = O.noon : a === 0 ? s = O.midnight : s = a / 12 >= 1 ? "pm" : "am", e) {
+    case "b":
+    case "bb":
+      return n.dayPeriod(s, { width: "abbreviated", context: "formatting" });
+    case "bbb":
+      return n.dayPeriod(s, { width: "abbreviated", context: "formatting" }).toLowerCase();
+    case "bbbbb":
+      return n.dayPeriod(s, { width: "narrow", context: "formatting" });
+    case "bbbb":
+    default:
+      return n.dayPeriod(s, { width: "wide", context: "formatting" });
+  }
+}, B: function(t, e, n) {
+  const a = t.getHours();
+  let s;
+  switch (a >= 17 ? s = O.evening : a >= 12 ? s = O.afternoon : a >= 4 ? s = O.morning : s = O.night, e) {
+    case "B":
+    case "BB":
+    case "BBB":
+      return n.dayPeriod(s, { width: "abbreviated", context: "formatting" });
+    case "BBBBB":
+      return n.dayPeriod(s, { width: "narrow", context: "formatting" });
+    case "BBBB":
+    default:
+      return n.dayPeriod(s, { width: "wide", context: "formatting" });
+  }
+}, h: function(t, e, n) {
+  if (e === "ho") {
+    let a = t.getHours() % 12;
+    return a === 0 && (a = 12), n.ordinalNumber(a, { unit: "hour" });
+  }
+  return T$1.h(t, e);
+}, H: function(t, e, n) {
+  return e === "Ho" ? n.ordinalNumber(t.getHours(), { unit: "hour" }) : T$1.H(t, e);
+}, K: function(t, e, n) {
+  const a = t.getHours() % 12;
+  return e === "Ko" ? n.ordinalNumber(a, { unit: "hour" }) : b$1(a, e.length);
+}, k: function(t, e, n) {
+  let a = t.getHours();
+  return a === 0 && (a = 24), e === "ko" ? n.ordinalNumber(a, { unit: "hour" }) : b$1(a, e.length);
+}, m: function(t, e, n) {
+  return e === "mo" ? n.ordinalNumber(t.getMinutes(), { unit: "minute" }) : T$1.m(t, e);
+}, s: function(t, e, n) {
+  return e === "so" ? n.ordinalNumber(t.getSeconds(), { unit: "second" }) : T$1.s(t, e);
+}, S: function(t, e) {
+  return T$1.S(t, e);
+}, X: function(t, e, n) {
+  const a = t.getTimezoneOffset();
+  if (a === 0) return "Z";
+  switch (e) {
+    case "X":
+      return Ht(a);
+    case "XXXX":
+    case "XX":
+      return P$2(a);
+    case "XXXXX":
+    case "XXX":
+    default:
+      return P$2(a, ":");
+  }
+}, x: function(t, e, n) {
+  const a = t.getTimezoneOffset();
+  switch (e) {
+    case "x":
+      return Ht(a);
+    case "xxxx":
+    case "xx":
+      return P$2(a);
+    case "xxxxx":
+    case "xxx":
+    default:
+      return P$2(a, ":");
+  }
+}, O: function(t, e, n) {
+  const a = t.getTimezoneOffset();
+  switch (e) {
+    case "O":
+    case "OO":
+    case "OOO":
+      return "GMT" + zt(a, ":");
+    case "OOOO":
+    default:
+      return "GMT" + P$2(a, ":");
+  }
+}, z: function(t, e, n) {
+  const a = t.getTimezoneOffset();
+  switch (e) {
+    case "z":
+    case "zz":
+    case "zzz":
+      return "GMT" + zt(a, ":");
+    case "zzzz":
+    default:
+      return "GMT" + P$2(a, ":");
+  }
+}, t: function(t, e, n) {
+  const a = Math.trunc(t.getTime() / 1e3);
+  return b$1(a, e.length);
+}, T: function(t, e, n) {
+  const a = t.getTime();
+  return b$1(a, e.length);
+} };
+function zt(t, e = "") {
+  const n = t > 0 ? "-" : "+", a = Math.abs(t), s = Math.trunc(a / 60), r = a % 60;
+  return r === 0 ? n + String(s) : n + String(s) + e + b$1(r, 2);
+}
+function Ht(t, e) {
+  return t % 60 === 0 ? (t > 0 ? "-" : "+") + b$1(Math.abs(t) / 60, 2) : P$2(t, e);
+}
+function P$2(t, e = "") {
+  const n = t > 0 ? "-" : "+", a = Math.abs(t), s = b$1(Math.trunc(a / 60), 2), r = b$1(a % 60, 2);
+  return n + s + e + r;
+}
+const At = (t, e) => {
+  switch (t) {
+    case "P":
+      return e.date({ width: "short" });
+    case "PP":
+      return e.date({ width: "medium" });
+    case "PPP":
+      return e.date({ width: "long" });
+    case "PPPP":
+    default:
+      return e.date({ width: "full" });
+  }
+}, Ft = (t, e) => {
+  switch (t) {
+    case "p":
+      return e.time({ width: "short" });
+    case "pp":
+      return e.time({ width: "medium" });
+    case "ppp":
+      return e.time({ width: "long" });
+    case "pppp":
+    default:
+      return e.time({ width: "full" });
+  }
+}, xn$1 = (t, e) => {
+  const n = t.match(/(P+)(p+)?/) || [], a = n[1], s = n[2];
+  if (!s) return At(t, e);
+  let r;
+  switch (a) {
+    case "P":
+      r = e.dateTime({ width: "short" });
+      break;
+    case "PP":
+      r = e.dateTime({ width: "medium" });
+      break;
+    case "PPP":
+      r = e.dateTime({ width: "long" });
+      break;
+    case "PPPP":
+    default:
+      r = e.dateTime({ width: "full" });
+      break;
+  }
+  return r.replace("{{date}}", At(a, e)).replace("{{time}}", Ft(s, e));
+}, _n = { p: Ft, P: xn$1 }, vn$1 = /^D+$/, Sn$1 = /^Y+$/, Mn$1 = ["D", "DD", "YY", "YYYY"];
+function Wn$1(t) {
+  return vn$1.test(t);
+}
+function Dn$1(t) {
+  return Sn$1.test(t);
+}
+function $n$1(t, e, n) {
+  const a = Tn$1(t, e, n);
+  if (console.warn(a), Mn$1.includes(t)) throw new RangeError(a);
+}
+function Tn$1(t, e, n) {
+  const a = t[0] === "Y" ? "years" : "days of the month";
+  return `Use \`${t.toLowerCase()}\` instead of \`${t}\` (in \`${e}\`) for formatting ${a} to the input \`${n}\`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md`;
+}
+const Cn$1 = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g, In$1 = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g, Pn$1 = /^'([^]*?)'?$/, En$1 = /''/g, On$1 = /[a-zA-Z]/;
+function G$2(t, e, n) {
+  const a = X(), s = n?.locale ?? a.locale ?? pn$1, r = n?.firstWeekContainsDate ?? n?.locale?.options?.firstWeekContainsDate ?? a.firstWeekContainsDate ?? a.locale?.options?.firstWeekContainsDate ?? 1, i = n?.weekStartsOn ?? n?.locale?.options?.weekStartsOn ?? a.weekStartsOn ?? a.locale?.options?.weekStartsOn ?? 0, o = y(t);
+  if (!We(o)) throw new RangeError("Invalid time value");
+  let c = e.match(In$1).map((l) => {
+    const h = l[0];
+    if (h === "p" || h === "P") {
+      const d = _n[h];
+      return d(l, s.formatLong);
+    }
+    return l;
+  }).join("").match(Cn$1).map((l) => {
+    if (l === "''") return { isToken: false, value: "'" };
+    const h = l[0];
+    if (h === "'") return { isToken: false, value: Yn$1(l) };
+    if (Nt$1[h]) return { isToken: true, value: l };
+    if (h.match(On$1)) throw new RangeError("Format string contains an unescaped latin alphabet character `" + h + "`");
+    return { isToken: false, value: l };
+  });
+  s.localize.preprocessor && (c = s.localize.preprocessor(o, c));
+  const u = { firstWeekContainsDate: r, weekStartsOn: i, locale: s };
+  return c.map((l) => {
+    if (!l.isToken) return l.value;
+    const h = l.value;
+    (!n?.useAdditionalWeekYearTokens && Dn$1(h) || !n?.useAdditionalDayOfYearTokens && Wn$1(h)) && $n$1(h, e, String(t));
+    const d = Nt$1[h[0]];
+    return d(o, h, s.localize, u);
+  }).join("");
+}
+function Yn$1(t) {
+  const e = t.match(Pn$1);
+  return e ? e[1].replace(En$1, "'") : t;
+}
+function qt(t) {
+  const e = y(t), n = e.getFullYear(), a = e.getMonth(), s = S$1(t, 0);
+  return s.setFullYear(n, a + 1, 0), s.setHours(0, 0, 0, 0), s.getDate();
+}
+function Nn$1(t) {
+  const e = y(t).getFullYear();
+  return e % 400 === 0 || e % 4 === 0 && e % 100 !== 0;
+}
+function Bt(t) {
+  const e = y(t);
+  return String(new Date(e)) === "Invalid Date" ? NaN : Nn$1(e) ? 366 : 365;
+}
+function zn$1(t) {
+  const e = at(t), n = +at(Tt(e, 60)) - +e;
+  return Math.round(n / j);
+}
+function Y$2(t, e) {
+  const n = y(t), a = y(e);
+  return +n == +a;
+}
+function Hn$1(t) {
+  const e = y(t);
+  return e.setMinutes(0, 0, 0), e;
+}
+function An$1(t, e, n) {
+  const a = $$1(t, n), s = $$1(e, n);
+  return +a == +s;
+}
+function Fn(t, e) {
+  const n = y(t), a = y(e);
+  return n.getFullYear() === a.getFullYear() && n.getMonth() === a.getMonth();
+}
+function qn(t, e) {
+  const n = H$3(t), a = H$3(e);
+  return +n == +a;
+}
+function Bn(t, e) {
+  const n = y(t), a = y(e);
+  return n.getFullYear() === a.getFullYear();
+}
+const ut$2 = 8, Lt = 4, Ln$1 = 3, Ut = 7, Un = ut$2 + Lt;
+function jt(t, e) {
+  (t.open || t.type != "summary") && t.data?.forEach((n) => {
+    n.$x += e, jt(n, e);
+  });
+}
+function dt$1(t, e, n, a) {
+  const s = t.getSummaryId(e.id);
+  if (s) {
+    const r = t.byId(s), i = { xMin: 1 / 0, xMax: 0 };
+    Xt(r, i, n, a), r.$x = i.xMin, r.$w = i.xMax - i.xMin, dt$1(t, r, n, a);
+  }
+}
+function Xt(t, e, n, a) {
+  const { lengthUnit: s, start: r } = n;
+  t.data?.forEach((i) => {
+    if (!i.unscheduled) {
+      typeof i.$x > "u" && (i.$x = Math.round(n.diff(i.start, r, s) * a), i.$w = Math.round(n.diff(i.end, i.start, s, true) * a));
+      const o = i.type === "milestone" && i.$h ? i.$h / 2 : 0;
+      e.xMin > i.$x && (e.xMin = i.$x + o);
+      const c = i.$x + i.$w - o;
+      e.xMax < c && (e.xMax = c);
+    }
+    i.type !== "summary" && Xt(i, e, n, a);
+  });
+}
+function lt(t, e) {
+  let n;
+  e && (n = e.filter((s) => s.parent == t.id));
+  const a = { data: n, ...t };
+  if (a.data?.length) a.data.forEach((s) => {
+    if (s.unscheduled && !s.data) return;
+    (e || s.type != "summary" && s.data) && (s.unscheduled && (s = { ...s, start: void 0, end: void 0 }), s = lt(s, e)), s.start && (!a.start || a.start > s.start) && (a.start = new Date(s.start));
+    const r = s.type === "milestone" ? s.start : s.end;
+    r && (!a.end || a.end < r) && (a.end = new Date(r));
+  });
+  else if (t.type === "summary") throw Error("Summary tasks must have start and end dates if they have no subtasks");
+  return a;
+}
+function jn(t, e, n, a, s, r) {
+  return Qt(t, e, n, a, s, r, false), r && Qt(t, e, n, a, s, r, true), t;
+}
+function Qt(t, e, n, a, s, r, i) {
+  const { start: o, end: c, lengthUnit: u, diff: l } = s, h = (i ? "base_" : "") + "start", d = (i ? "base_" : "") + "end", p = "$x" + (i ? "_base" : ""), m = "$y" + (i ? "_base" : ""), f = "$w" + (i ? "_base" : ""), k2 = "$h" + (i ? "_base" : ""), g = "$skip" + (i ? "_baseline" : "");
+  let w = t[h], x2 = t[d];
+  if (i && !w) {
+    t[g] = true;
+    return;
+  }
+  t[h] < o && (t[d] < o || Y$2(t[d], o)) ? w = x2 = o : t[h] > c && (w = x2 = c), t[p] = Math.round(l(w, o, u) * n), t[m] = i ? t.$y + t.$h + Lt : a * e + Ln$1, t[f] = Math.round(l(x2, w, u, true) * n), t[k2] = i ? ut$2 : r ? a - Ut - Un : a - Ut, t.type === "milestone" && (t[p] = t[p] - t.$h / 2, t[f] = t.$h, i && (t[m] = t.$y + ut$2, t[f] = t[k2] = t.$h)), t.unscheduled && !i ? t.$skip = true : t[g] = Y$2(w, x2);
+}
+class Xn extends ce$3 {
+  _sort;
+  constructor(e) {
+    super(), this.parse(e, 0);
+  }
+  parse(e, n) {
+    if (!e || !e.length) return;
+    const a = e.map((s) => this.normalizeTask(s, e));
+    super.parse(a, n), this._sort && this.sortBranch(this._sort, n);
+  }
+  getBranch(e) {
+    const n = this._pool.get(e);
+    return this._pool.get(n.parent || 0).data;
+  }
+  contains(e, n) {
+    const a = this._pool.get(e).data;
+    let s = false;
+    if (a) for (let r = 0; r < a.length; r++) {
+      if (a[r].id === n) {
+        s = true;
+        break;
+      }
+      if (a[r].data && (s = this.contains(a[r].id, n), s)) break;
+    }
+    return s;
+  }
+  getIndexById(e) {
+    return this.getBranch(e).findIndex((n) => n.id === e);
+  }
+  add(e, n) {
+    const a = this.normalizeTask(e);
+    return super.add(a, n), a;
+  }
+  copy(e, n, a) {
+    const s = this.add({ ...e, id: null, data: null, parent: n }, a);
+    let r = [[e.id, s.id]];
+    return e.data?.forEach((i, o) => {
+      const c = this.copy(i, s.id, o);
+      r = r.concat(c);
+    }), r;
+  }
+  normalizeTask(e, n) {
+    const a = e.id || wt$1(), s = e.parent || 0, r = e.text || "", i = e.type || "task", o = e.progress || 0, c = e.details || "", u = { ...e, id: a, text: r, parent: s, progress: o, type: i, details: c };
+    if (u.type === "summary" && !(u.start && u.end)) {
+      const { start: l, end: h } = lt({ ...u }, n);
+      u.start = l, u.end = h;
+    }
+    return u;
+  }
+  getSummaryId(e) {
+    const n = this._pool.get(e);
+    if (!n.parent) return null;
+    const a = this._pool.get(n.parent);
+    return a.type === "summary" ? a.id : this.getSummaryId(a.id);
+  }
+  sort(e) {
+    this._sort = e, e && this.sortBranch(e, 0);
+  }
+  sortBranch(e, n) {
+    const a = this._pool.get(n || 0).data;
+    a && (ye$1(a, e), a.forEach((s) => {
+      this.sortBranch(e, s.id);
+    }));
+  }
+  serialize() {
+    const e = [], n = this._pool.get(0).data;
+    return n && Gt(n, e), e;
+  }
+}
+function Gt(t, e) {
+  t.forEach((n) => {
+    e.push(n), n.data && Gt(n.data, e);
+  });
+}
+const ht$1 = { year: Ee$1, quarter: Pe, month: Pt, week: st, day: nt, hour: Te$1, minute: Ce$1 }, C$1 = { year: { quarter: 4, month: 12, week: zn$1, day: Qn, hour: Gn }, quarter: { month: 3, week: Rn$1, day: Rt$1, hour: Jn$1 }, month: { week: Vn$1, day: Kn$1, hour: Zn }, week: { day: 7, hour: 24 * 7 }, day: { hour: 24 }, hour: { minute: 60 } };
+function Qn(t) {
+  return t ? Bt(t) : 365;
+}
+function Gn(t) {
+  return Bt(t) * 24;
+}
+function Rn$1(t) {
+  const e = H$3(t), n = U$3(I$1(ot(t)), 1);
+  return st(n, e);
+}
+function Rt$1(t) {
+  if (t) {
+    const e = H$3(t), n = ot(t);
+    return nt(n, e) + 1;
+  }
+  return 91;
+}
+function Jn$1(t) {
+  return Rt$1(t) * 24;
+}
+function Vn$1(t) {
+  if (t) {
+    const e = Et(t), n = U$3(I$1(it(t)), 1);
+    return st(n, e);
+  }
+  return 5;
+}
+function Kn$1(t) {
+  return t ? qt(t) : 30;
+}
+function Zn(t) {
+  return qt(t) * 24;
+}
+function R$1(t, e, n) {
+  const a = C$1[t][e];
+  return a ? typeof a == "number" ? a : a(n) : 1;
+}
+function ta(t, e) {
+  return t === e || !!(C$1[t] && C$1[t][e]);
+}
+const J$2 = { year: ve$1, quarter: _e$1, month: et, week: Tt, day: U$3, hour: we$1, minute: xe$1 };
+function V$2(t) {
+  return (e, n, a, s) => !C$1[t][a] || typeof C$1[t][a] == "number" || Kt(t, e, n) ? q$3(t, e, n, a, s) : ea(e, n, t, a, s);
+}
+function q$3(t, e, n, a, s) {
+  const r = a || t;
+  let i = n, o = e;
+  if (s && (i = D$1(r, n), o = D$1(r, e), o < e && (o = M$1(r)(o, 1))), t !== r) {
+    const c = ht$1[r](o, i), u = R$1(t, r, n);
+    return c / u;
+  } else return ht$1[r](o, i);
+}
+function ea(t, e, n, a, s) {
+  let r = 0;
+  const i = D$1(n, e);
+  if (e > i) {
+    const c = J$2[n](i, 1);
+    r = q$3(n, c, e, a), e = c;
+  }
+  let o = 0;
+  return Kt(n, e, t) || (o = q$3(n, D$1(n, t), e), e = J$2[n](e, o)), o += r + q$3(n, t, e, a), !o && s && (o = q$3(n, t, e, a, s)), o;
+}
+function M$1(t) {
+  return J$2[t];
+}
+const Jt = { year: Ot, quarter: H$3, month: Et, week: (t) => $$1(t, { weekStartsOn: 1 }), day: I$1, hour: Hn$1 };
+function D$1(t, e) {
+  const n = Jt[t];
+  return n ? n(e) : new Date(e);
+}
+const na = { year: Oe$1, quarter: ot, month: it, week: (t) => Ne(t, { weekStartsOn: 1 }), day: It, hour: Ye }, Vt = { year: Bn, quarter: qn, month: Fn, week: (t, e) => An$1(t, e, { weekStartsOn: 1 }), day: Se$1 };
+function Kt(t, e, n) {
+  const a = Vt[t];
+  return a ? a(e, n) : false;
+}
+const aa = { start: Jt, end: na, add: J$2, isSame: Vt, diff: ht$1, smallerCount: C$1 }, Zt = (t) => typeof t == "function" ? t(/* @__PURE__ */ new Date()) : t;
+function sa(t, e) {
+  for (const n in e) {
+    if (n === "smallerCount") {
+      const a = Object.keys(e[n]).sort((o, c) => W$2.indexOf(o) - W$2.indexOf(c)).shift();
+      let s = W$2.indexOf(a);
+      const r = e[n][a], i = Zt(r);
+      for (let o = s - 1; o >= 0; o--) {
+        const c = W$2[o], u = Zt(C$1[c][a]);
+        if (i <= u) break;
+        s = o;
+      }
+      W$2.splice(s, 0, t);
+    }
+    if (n === "biggerCount") for (const a in e[n]) C$1[a][t] = e[n][a];
+    else aa[n][t] = e[n];
+  }
+}
+function N$1(t) {
+  const e = /* @__PURE__ */ new Date();
+  return t.map((n) => ({ item: n, len: M$1(n.unit)(e, 1) })).sort((n, a) => n.len < a.len ? -1 : 1)[0].item;
+}
+const W$2 = ["year", "quarter", "month", "week", "day", "hour"], K$4 = { year: "yyyy", quarter: "QQQ", month: "MMM", week: "w", day: "MMM d", hour: "HH:mm" }, ft$1 = 50, mt = 300;
+function ra(t, e, n, a, s) {
+  let r = t, i = e, o = false, c = false;
+  s && s.forEach((l) => {
+    (!t || n) && (!r || l.start <= r) && (r = l.start, o = true);
+    const h = l.type === "milestone" ? l.start : l.end;
+    (!e || n) && (!i || h >= i) && (i = h, c = true);
+  });
+  const u = M$1(a || "day");
+  return r ? o && (r = u(r, -1)) : i ? r = u(i, -30) : r = /* @__PURE__ */ new Date(), i ? c && (i = u(i, 1)) : i = u(r, 30), { _start: r, _end: i };
+}
+function ia(t, e, n, a, s, r) {
+  const i = N$1(r).unit, o = V$2(i), c = o(e, t, "", true), u = D$1(i, e);
+  t = D$1(i, t), e = u < e ? M$1(i)(u, 1) : u;
+  const l = c * a, h = s * r.length, d = r.map((m) => {
+    const f = [], k2 = M$1(m.unit);
+    let g = D$1(m.unit, t);
+    for (; g < e; ) {
+      let w = k2(g, m.step);
+      g < t && (g = t), w > e && (w = e);
+      const x2 = o(w, g, "", true) * a, v2 = typeof m.format == "function" ? m.format(g, w) : G$2(g, m.format, { firstWeekContainsDate: 4, weekStartsOn: 1 });
+      let _2 = "";
+      m.css && (_2 += typeof m.css == "function" ? m.css(g) : m.css), f.push({ width: x2, value: v2, date: g, css: _2, unit: m.unit }), g = w;
+    }
+    return { cells: f, add: k2, height: s };
+  });
+  let p = a;
+  return i !== n && (p = Math.round(p / R$1(i, n)) || 1), { rows: d, width: l, height: h, diff: o, start: t, end: e, lengthUnit: n, minUnit: i, lengthUnitWidth: p };
+}
+function oa(t, e, n) {
+  const a = typeof t == "boolean" ? {} : t, s = W$2.indexOf(N$1(e).unit);
+  if (typeof a.level > "u" && (a.level = s), a.levels) a.levels.forEach((o) => {
+    o.minCellWidth || (o.minCellWidth = Z$3(a.minCellWidth, ft$1)), o.maxCellWidth || (o.maxCellWidth = Z$3(a.maxCellWidth, mt));
+  });
+  else {
+    const o = [], c = e.length || 1, u = Z$3(a.minCellWidth, ft$1), l = Z$3(a.maxCellWidth, mt);
+    e.forEach((h) => {
+      h.format && !K$4[h.unit] && (K$4[h.unit] = h.format);
+    }), W$2.forEach((h, d) => {
+      if (d === s) o.push({ minCellWidth: u, maxCellWidth: l, scales: e });
+      else {
+        const p = [];
+        if (d) for (let m = c - 1; m > 0; m--) {
+          const f = W$2[d - m];
+          f && p.push({ unit: f, step: 1, format: K$4[f] });
+        }
+        p.push({ unit: h, step: 1, format: K$4[h] }), o.push({ minCellWidth: u, maxCellWidth: l, scales: p });
+      }
+    }), a.levels = o;
+  }
+  a.levels[a.level] || (a.level = 0);
+  const r = a.levels[a.level], i = Math.min(Math.max(n, r.minCellWidth), r.maxCellWidth);
+  return { _zoom: a, scales: r.scales, cellWidth: i };
+}
+function ca(t, e, n, a, s, r, i) {
+  t.level = n;
+  let o;
+  const c = a.scales || a, u = N$1(c).unit, l = ua(u, s);
+  if (e === -1) {
+    const p = R$1(u, s);
+    o = i * p;
+  } else {
+    const p = R$1(N$1(r).unit, u);
+    o = Math.round(i / p);
+  }
+  const h = a.minCellWidth ?? ft$1, d = a.maxCellWidth ?? mt;
+  return { scales: c, cellWidth: Math.min(d, Math.max(h, o)), lengthUnit: l, zoom: t };
+}
+function ua(t, e) {
+  const n = W$2.indexOf(t), a = W$2.indexOf(e);
+  return a >= n ? t === "hour" ? "hour" : "day" : W$2[a];
+}
+function Z$3(t, e) {
+  return t ?? e;
+}
+const gt = 20, da = function(t, e, n, a, s) {
+  const r = Math.round(a / 2) - 3;
+  if (!e || !n || !e.$y || !n.$y || e.$skip || n.$skip) return t.$p = "", t;
+  let i = false, o = false;
+  switch (t.type) {
+    case "e2s":
+      o = true;
+      break;
+    case "s2s":
+      i = true, o = true;
+      break;
+    case "s2e":
+      i = true;
+      break;
+  }
+  const c = i ? e.$x : e.$x + e.$w, u = s ? e.$y - 7 : e.$y, l = o ? n.$x : n.$x + n.$w, h = s ? n.$y - 7 : n.$y;
+  if (c !== l || u !== h) {
+    const d = la(c, u + r, l, h + r, i, o, a / 2, s), p = ha(l, h + r, o);
+    t.$p = `${d},${p}`;
+  }
+  return t;
+};
+function la(t, e, n, a, s, r, i, o) {
+  const c = gt * (s ? -1 : 1), u = gt * (r ? -1 : 1), l = t + c, h = n + u, d = [t, e, l, e, 0, 0, 0, 0, h, a, n, a], p = h - l;
+  let m = a - e;
+  const f = r === s;
+  return f || (h <= t + gt - 2 && r || h > t && !r) && (m = o ? m - i + 6 : m - i), f && r && l > h || f && !r && l < h ? (d[4] = d[2] + p, d[5] = d[3], d[6] = d[4], d[7] = d[5] + m) : (d[4] = d[2], d[5] = d[3] + m, d[6] = d[4] + p, d[7] = d[5]), d.join(",");
+}
+function ha(t, e, n) {
+  return n ? `${t - 5},${e - 3},${t - 5},${e + 3},${t},${e}` : `${t + 5},${e + 3},${t + 5},${e - 3},${t},${e}`;
+}
+const te$3 = ["start", "end", "duration"];
+function ma(t, e) {
+  const { type: n, unscheduled: a } = t;
+  return a || n === "summary" ? !te$3.includes(e) : n === "milestone" ? !["end", "duration"].includes(e) : true;
+}
+function ga(t, e) {
+  return typeof e == "function" ? e : te$3.includes(t) ? (typeof e == "string" && (e = { type: e, config: {} }), e.config || (e.config = {}), e.type === "datepicker" && (e.config.buttons = ["today"]), (n, a) => ma(n, a.id) ? e : null) : e;
+}
+function pa(t) {
+  return !t || !t.length ? [] : t.map((e) => {
+    const n = e.align || "left", a = e.id === "add-task", s = !a && e.flexgrow ? e.flexgrow : null, r = s ? 1 : e.width || (a ? 50 : 120);
+    let i = e.template;
+    if (!i) switch (e.id) {
+      case "start":
+        i = (c) => G$2(c, "dd-MM-yyyy");
+        break;
+      case "end":
+        i = (c) => c ? G$2(c, "dd-MM-yyyy") : "-";
+        break;
+    }
+    const o = e.editor && ga(e.id, e.editor);
+    return { width: r, align: n, header: e.header, id: e.id, template: i, ...s && { flexgrow: s }, cell: e.cell, resize: e.resize ?? true, sort: e.sort ?? !a, ...o && { editor: o }, ...e.options && { options: e.options } };
+  });
+}
+const ya = [{ id: "text", header: "Task name", flexgrow: 1, sort: true }, { id: "start", header: "Start date", align: "center", sort: true }, { id: "duration", header: "Duration", width: 100, align: "center", sort: true }, { id: "add-task", header: "Add task", width: 50, align: "center", sort: false, resize: false }];
+function ka() {
+  let t = true;
+  return t = false, t;
+}
+function B$2(t, e, n, a) {
+  const { selected: s, tasks: r } = t.getState(), i = s.length, o = !i && e === "add-task", c = ["edit-task", "paste-task"], u = ["copy-task", "cut-task"], l = ["copy-task", "cut-task", "delete-task", "indent-task:remove", "move-task:down"], h = ["indent-task:add", "move-task:down", "move-task:up"], d = { "indent-task:remove": 2 }, p = { parent: h.includes(e), level: d[e] };
+  if (n = n || (i ? s[s.length - 1] : null), !(!n && !o)) {
+    if (e !== "paste-task" && (t._temp = null), c.includes(e) || o || s.length === 1) ee$2(t, e, n, a);
+    else if (i) {
+      const m = u.includes(e) ? s : wa(s, r, p);
+      l.includes(e) && m.reverse(), m.forEach((f) => ee$2(t, e, f, a));
+    }
+  }
+}
+function wa(t, e, n) {
+  let a = t.map((s) => {
+    const r = e.byId(s);
+    return { id: s, level: r.$level, parent: r.parent, index: e.getIndexById(s) };
+  });
+  return (n.parent || n.level) && (a = a.filter((s) => n.level && s.level <= n.level || !t.includes(s.parent))), a.sort((s, r) => s.level - r.level || s.index - r.index), a.map((s) => s.id);
+}
+function ee$2(t, e, n, a) {
+  const s = t.exec ? t.exec : t.in.exec;
+  let r = e.split(":")[0], i = e.split(":")[1], o = { id: n }, c = {};
+  if (r == "copy-task" || r == "cut-task") {
+    t._temp || (t._temp = []), t._temp.push({ id: n, cut: r == "cut-task" });
+    return;
+  } else if (r == "paste-task") {
+    t._temp && t._temp.length && (t._temp.forEach((u) => {
+      s(u.cut ? "move-task" : "copy-task", { id: u.id, target: n, mode: "after" });
+    }), t._temp = null);
+    return;
+  } else r === "add-task" ? (c = { task: { type: "task", text: a("New Task") }, target: n }, o = {}) : r === "edit-task" ? r = "show-editor" : r === "convert-task" ? (r = "update-task", c = { task: { type: i } }, i = void 0) : r === "indent-task" && (i = i === "add");
+  typeof i < "u" && (c = { mode: i, ...c }), o = { ...o, ...c }, s(r, o);
+}
+function ne$2(t, e) {
+  return t.some((n) => n.data ? ne$2(n.data, e) : n.id === e);
+}
+const ba = (t) => M$1(t), xa = (t) => V$2(t);
+function ae$1(t, e, n) {
+  se$3(t, e), t.base_start && se$3(t, e, true), tt(e, n);
+}
+function tt(t, e, n, a) {
+  t.unscheduled || (n && _a(t, a), re$3(t, e)), t.base_start && re$3(t, e, true);
+}
+function se$3(t, e, n = false) {
+  e.type = e.type || t.type;
+  const [a, s, r] = ie$1(n);
+  e.type !== "milestone" ? (t[s] && e[a] || (e[a] = t[a]), e[a] && !(e[r] || e[s]) ? (e[s] = t[s] > e[a] ? t[s] : null, e[s] || (e[r] = 1)) : e[s] && !(e[r] || e[a]) ? (e[a] = t[a] < e[s] ? t[a] : e[s], e[a] === e[s] && (e[r] = 1, delete e[s])) : e[r] && !(e[a] || e[s]) && (e[a] = t[a])) : (e[s] && delete e[s], t[s] && delete t[s]);
+}
+function re$3(t, e = "day", n) {
+  const [a, s, r] = ie$1(n);
+  t.type === "milestone" ? t[r] = 0 : t[a] && (t[r] ? t[s] || (t[s] = ba(e)(t[a], t[r])) : t[s] ? t[r] = xa(e)(t[s], t[a]) : (t[s] = t[a], t[r] = 0));
+}
+function ie$1(t) {
+  return t ? ["base_start", "base_end", "base_duration"] : ["start", "end", "duration"];
+}
+function _a(t, e) {
+  e === "duration" && (t.end = null), t.start && t.end && (t.start >= t.end ? t.end = null : t.duration = null), t.base_start && t.base_end && (t.base_start >= t.base_end ? t.base_end = null : t.base_duration = null);
+}
+class va extends de$2 {
+  in;
+  _router;
+  constructor(e) {
+    super({ writable: e, async: false }), this._router = new le$2(super.setState.bind(this), [{ in: ["tasks", "start", "end", "scales", "autoScale"], out: ["_start", "_end"], exec: (s) => {
+      const { _end: r, _start: i, start: o, end: c, tasks: u, scales: l, autoScale: h } = this.getState();
+      if (!o || !c || h) {
+        const d = N$1(l).unit, p = ra(o, c, h, d, u);
+        (p._end != r || p._start != i) && this.setState(p, s);
+      } else this.setState({ _start: o, _end: c }, s);
+    } }, { in: ["_start", "_end", "cellWidth", "scaleHeight", "scales", "lengthUnit"], out: ["_scales"], exec: (s) => {
+      const r = this.getState();
+      let { lengthUnit: i } = r;
+      const { _start: o, _end: c, cellWidth: u, scaleHeight: l, scales: h } = r, d = N$1(h).unit;
+      ta(d, i) || (i = d);
+      const p = ia(o, c, i, u, l, h);
+      this.setState({ _scales: p }, s);
+    } }, { in: ["_scales", "tasks", "cellHeight", "baselines"], out: ["_tasks"], exec: (s) => {
+      const { cellWidth: r, cellHeight: i, tasks: o, _scales: c, baselines: u } = this.getState(), l = o.toArray().map((h, d) => jn(h, d, r, i, c, u));
+      this.setState({ _tasks: l }, s);
+    } }, { in: ["_tasks", "links", "cellHeight"], out: ["_links"], exec: (s) => {
+      const { tasks: r, links: i, cellHeight: o, baselines: c } = this.getState(), u = i.map((l) => {
+        const h = r.byId(l.source), d = r.byId(l.target);
+        return da(l, h, d, o, c);
+      }).filter((l) => l !== null);
+      this.setState({ _links: u }, s);
+    } }, { in: ["tasks", "activeTask"], out: ["_activeTask"], exec: (s) => {
+      const { tasks: r, activeTask: i } = this.getState();
+      this.setState({ _activeTask: r.byId(i) || null }, s);
+    } }, { in: ["tasks", "selected"], out: ["_selected"], exec: (s) => {
+      const { tasks: r, selected: i } = this.getState(), o = i.map((c) => r.byId(c)).filter((c) => !!c);
+      this.setState({ _selected: o }, s);
+    } }, { in: ["start", "end"], out: ["cellWidth"], exec: (s) => {
+      const { _cellWidth: r, cellWidth: i } = this.getState();
+      r != i && this.setState({ cellWidth: r }, s);
+    } }, { in: ["markers", "_scales", "cellWidth"], out: ["_markers"], exec: (s) => {
+      const { markers: r, _scales: i, cellWidth: o } = this.getState(), { start: c, diff: u } = i, l = r.map((h) => (h.left = u(h.start, c) * o, h));
+      this.setState({ _markers: l }, s);
+    } }], { tasks: (s) => new Xn(s), links: (s) => new bt(s), columns: (s) => pa(s) });
+    const n = this.in = new he$1();
+    n.on("show-editor", ({ id: s }) => {
+      this.setStateAsync({ activeTask: s });
+    }), n.on("select-task", ({ id: s, toggle: r, range: i, show: o }) => {
+      const { selected: c, _tasks: u, activeTask: l } = this.getState();
+      let h = false, d;
+      if (c.length && (r || i)) {
+        const m = [...c];
+        if (i) {
+          const f = m[m.length - 1], k2 = u.findIndex((_2) => _2.id == f), g = u.findIndex((_2) => _2.id == s), w = Math.min(k2, g), x2 = Math.max(k2, g) + 1, v2 = u.slice(w, x2).map((_2) => _2.id);
+          k2 > g && v2.reverse(), v2.forEach((_2) => {
+            m.includes(_2) || m.push(_2);
+          });
+        } else if (r) {
+          const f = m.findIndex((k2) => k2 == s);
+          f === -1 ? m.push(s) : (h = true, m.splice(f, 1));
+        }
+        d = m;
+      } else d = [s];
+      const p = { selected: d };
+      o && d.length && (p._scrollTask = { id: d[0], mode: o }), this.setStateAsync(p), !h && l && l != s && n.exec("show-editor", { id: s });
+    }), n.on("delete-link", ({ id: s }) => {
+      const { links: r } = this.getState();
+      r.remove(s), this.setStateAsync({ links: r });
+    }), n.on("update-link", (s) => {
+      const { links: r } = this.getState(), { id: i, link: o } = s;
+      r.update(i, o), this.setStateAsync({ links: r }), s.link = r.byId(i);
+    }), n.on("add-link", (s) => {
+      const { link: r } = s, { links: i } = this.getState();
+      !r.source || !r.target || (r.type || (r.type = "e2s"), r.id = r.id || wt$1(), i.add(r), this.setStateAsync({ links: i }), s.id = r.id, s.link = i.byId(r.id));
+    });
+    let a = null;
+    n.on("move-task", (s) => {
+      const { tasks: r } = this.getState();
+      let { mode: i, target: o } = s;
+      const { id: c, inProgress: u } = s, l = r.byId(c);
+      if (typeof u > "u" ? s.source = l.parent : s.source = a = a ?? l.parent, u === false) {
+        r.update(l.id, { $reorder: false }), this.setState({ tasks: r }), a = null;
+        return;
+      }
+      if (o === c || r.contains(c, o)) {
+        s.skipProvider = true;
+        return;
+      }
+      if (i === "up" || i === "down") {
+        const h = r.getBranch(c);
+        let d = r.getIndexById(c);
+        if (i === "up") {
+          const p = l.parent === 0;
+          if (d === 0 && p) {
+            s.skipProvider = true;
+            return;
+          }
+          d -= 1, i = "before";
+        } else if (i === "down") {
+          const p = d === h.length - 1, m = l.parent === 0;
+          if (p && m) {
+            s.skipProvider = true;
+            return;
+          }
+          d += 1, i = "after";
+        }
+        if (o = h[d] && h[d].id || l.parent, o) {
+          const p = r.getBranch(o);
+          let m = r.getIndexById(o), f = p[m];
+          if (f.data) {
+            if (i === "before") {
+              if (f.parent === l.parent) {
+                for (; f.data; ) f.open || n.exec("open-task", { id: f.id, mode: true }), f = f.data[f.data.length - 1];
+                o = f.id;
+              }
+            } else if (i === "after") {
+              let w;
+              f.parent === l.parent ? (w = f, f = f.data[0], o = f.id, i = "before") : p.length - 1 !== m && (w = f, m += 1, f = p[m], l.$level > f.$level && f.data ? (w = f, f = f.data[0], o = f.id, i = "before") : o = f.id), w && !w.open && n.exec("open-task", { id: w.id, mode: true });
+            }
+          }
+          const k2 = r.getSummaryId(l.id);
+          r.move(c, i, o);
+          const g = r.getSummaryId(c);
+          k2 != g && (k2 && this.resetSummaryDates(k2, "move-task"), g && this.resetSummaryDates(g, "move-task"));
+        }
+      } else {
+        const h = r.byId(o);
+        let d = h, p = false;
+        for (; d.$level > l.$level; ) d = r.byId(d.parent), d.id === c && (p = true);
+        if (p) return;
+        const m = r.getSummaryId(l.id);
+        if (r.move(c, i, o), i == "child") {
+          let k2 = h;
+          for (; k2.id !== 0 && !k2.open; ) n.exec("open-task", { id: k2.id, mode: true }), k2 = r.byId(k2.parent);
+        }
+        const f = r.getSummaryId(c);
+        m != f && (m && this.resetSummaryDates(m, "move-task"), f && this.resetSummaryDates(f, "move-task"));
+      }
+      u ? this.setState({ tasks: r }) : this.setStateAsync({ tasks: r }), s.target = o, s.mode = i;
+    }), n.on("drag-task", (s) => {
+      const { id: r, width: i, left: o, top: c, inProgress: u } = s, l = this.getState(), { tasks: h, _tasks: d, _selected: p, _scales: m, cellWidth: f } = l, k2 = { _tasks: d, _selected: p }, g = h.byId(r);
+      typeof i < "u" && (g.$w = i, dt$1(h, g, m, f)), typeof o < "u" && (g.type === "summary" && jt(g, o - g.$x), g.$x = o, dt$1(h, g, m, f)), typeof c < "u" && (g.$y = c + 4, g.$reorder = u), typeof i < "u" && (g.$w = i), typeof o < "u" && (g.$x = o), typeof c < "u" && (g.$y = c + 4, g.$reorder = u), this.setState(k2);
+    }), n.on("update-task", (s) => {
+      const { id: r, task: i, eventSource: o } = s;
+      let c = s.diff;
+      const { tasks: u, _scales: l, durationUnit: h } = this.getState(), d = u.byId(r);
+      if (o === "add-task" || o === "copy-task" || o === "move-task" || o === "update-task" || o === "delete-task") {
+        ae$1(d, i, h), u.update(r, i);
+        return;
+      }
+      const p = l.lengthUnit, m = M$1(p), f = V$2(p);
+      if (c && (i.start && (i.start = m(i.start, c)), i.end && (i.end = m(i.end, c))), i.start && i.end) {
+        if ((!Y$2(i.start, d.start) || !Y$2(i.end, d.end)) && d.type === "summary" && (!i.type || i.type === "summary") && d.data?.length) {
+          if (!c && (c = f(i.start, d.start), f(i.end, d.end) !== c)) return;
+          this.moveSummaryKids(d, (g) => m(g, c), "update-task");
+        }
+      } else if (d.type == "summary" && (i.start && !i.end || i.end && !i.start || i.duration)) return;
+      ae$1(d, i, h), u.update(r, i), i.type === "summary" && d.type !== "summary" && this.resetSummaryDates(r, "update-task");
+      const k2 = u.getSummaryId(r);
+      k2 && this.resetSummaryDates(k2, "update-task"), this.setStateAsync({ tasks: u }), s.task = u.byId(r);
+    }), n.on("add-task", (s) => {
+      const { tasks: r, _scales: i, baselines: o, unscheduledTasks: c, durationUnit: u } = this.getState(), { target: l, mode: h, task: d, show: p } = s;
+      d.unscheduled = c;
+      let m = -1, f, k2;
+      if (l ? (k2 = r.byId(l), h == "child" ? (f = k2, d.parent = f.id) : (k2.parent !== null && (f = r.byId(k2.parent), d.parent = f.id), m = r.getIndexById(l), h == "after" && (m += 1))) : d.parent && (f = r.byId(d.parent)), !d.start) {
+        if (f?.start) d.start = new Date(f.start.valueOf());
+        else if (k2) d.start = new Date(k2.start.valueOf());
+        else {
+          const x2 = r.getBranch(0);
+          let v2;
+          if (x2?.length) {
+            const _2 = x2[x2.length - 1];
+            if (!_2.$skip) {
+              const yt2 = new Date(_2.start.valueOf());
+              i.start <= yt2 && (v2 = yt2);
+            }
+          }
+          d.start = v2 || M$1(u)(i.start, 1);
+        }
+        d.duration = 1, o && (d.base_start = d.start, d.base_duration = d.duration);
+      }
+      tt(d, u);
+      const g = r.add(d, m);
+      if (f) for (; f && f.id; ) n.exec("open-task", { id: f.id, mode: true }), f = r.byId(f.parent);
+      s.id = g.id;
+      const w = r.getSummaryId(g.id);
+      w && this.resetSummaryDates(w, "add-task"), this.setStateAsync({ tasks: r }), n.exec("select-task", { id: g.id, show: p || false }), s.id = g.id, s.task = g;
+    }), n.on("delete-task", (s) => {
+      const { id: r } = s, { tasks: i, links: o, selected: c } = this.getState();
+      s.source = i.byId(r).parent;
+      const u = i.getSummaryId(r), l = [r];
+      i.eachChild((d) => l.push(d.id), r), o.filter((d) => !(l.includes(d.source) || l.includes(d.target)));
+      const h = { tasks: i, links: o };
+      c.includes(r) && (h.selected = c.filter((d) => d !== r)), i.remove(r), u && this.resetSummaryDates(u, "delete-task"), this.setStateAsync(h);
+    }), n.on("indent-task", ({ id: s, mode: r }) => {
+      const { tasks: i } = this.getState();
+      if (r) {
+        const o = i.getBranch(s)[i.getIndexById(s) - 1];
+        o && n.exec("move-task", { id: s, mode: "child", target: o.id });
+      } else {
+        const o = i.byId(s), c = i.byId(o.parent);
+        c && c.parent !== null && n.exec("move-task", { id: s, mode: "after", target: o.parent });
+      }
+    }), n.on("copy-task", (s) => {
+      const { id: r, target: i, mode: o, eventSource: c } = s;
+      if (c === "copy-task") return;
+      const { tasks: u, links: l } = this.getState();
+      if (u.contains(r, i)) {
+        s.skipProvider = true;
+        return;
+      }
+      const h = u.getSummaryId(r), d = u.getSummaryId(i);
+      let p = u.getIndexById(i);
+      o == "before" && (p -= 1);
+      const m = u.byId(r), f = u.copy(m, u.byId(i).parent, p + 1);
+      s.source = s.id, s.id = f[0][1], m.lazy && (s.lazy = true), h != d && d && this.resetSummaryDates(d, "copy-task");
+      let k2 = [];
+      for (let g = 1; g < f.length; g++) {
+        const [w, x2] = f[g];
+        l.forEach((v2) => {
+          if (v2.source === w) {
+            const _2 = { ...v2 };
+            delete _2.target, k2.push({ ..._2, source: x2 });
+          } else if (v2.target === w) {
+            const _2 = { ...v2 };
+            delete _2.source, k2.push({ ..._2, target: x2 });
+          }
+        });
+      }
+      k2 = k2.reduce((g, w) => {
+        const x2 = g.findIndex((v2) => v2.id === w.id);
+        return x2 > -1 ? g[x2] = { ...g[x2], ...w } : g.push(w), g;
+      }, []);
+      for (let g = 1; g < f.length; g++) {
+        const [w, x2] = f[g], v2 = u.byId(x2);
+        n.exec("copy-task", { source: w, id: x2, lazy: !!v2.lazy, eventSource: "copy-task", target: v2.parent, mode: "child" });
+      }
+      k2.forEach((g) => {
+        n.exec("add-link", { link: { source: g.source, target: g.target, type: g.type } });
+      }), this.setStateAsync({ tasks: u });
+    }), n.on("open-task", ({ id: s, mode: r }) => {
+      const { tasks: i } = this.getState(), o = i.byId(s);
+      o.lazy ? n.exec("request-data", { id: o.id }) : (i.toArray().forEach((c) => c.$y = 0), i.update(s, { open: r }), this.setState({ tasks: i }));
+    }), n.on("scroll-chart", ({ left: s, top: r }) => {
+      if (!isNaN(s)) {
+        const i = this.calcScaleDate(s);
+        this.setState({ scrollLeft: s, _scaleDate: i });
+      }
+      isNaN(r) || this.setState({ scrollTop: r });
+    }), n.on("render-data", (s) => {
+      this.setState({ area: s });
+    }), n.on("provide-data", (s) => {
+      const { tasks: r, links: i } = this.getState(), o = r.byId(s.id);
+      o.lazy ? (o.lazy = false, o.open = true) : o.data = [], r.parse(s.data.tasks, s.id), this.setStateAsync({ tasks: r, links: new bt(i.map((c) => c).concat(s.data.links)) });
+    }), n.on("zoom-scale", ({ dir: s, offset: r }) => {
+      const { zoom: i, cellWidth: o, _cellWidth: c, scrollLeft: u } = this.getState(), l = r + u, h = this.calcScaleDate(l);
+      let d = o;
+      s < 0 && (d = c || o);
+      const p = d + s * 50, m = i.levels[i.level], f = s < 0 && o > m.maxCellWidth;
+      if (p < m.minCellWidth || p > m.maxCellWidth || f) {
+        if (!this.changeScale(i, s)) return;
+      } else this.setState({ cellWidth: p, _cellWidth: p });
+      const { _scales: k2, _start: g, cellWidth: w } = this.getState(), x2 = D$1(k2.minUnit, g), v2 = k2.diff(h, x2, "hour");
+      typeof r > "u" && (r = w);
+      let _2 = Math.round(v2 * w) - r;
+      _2 < 0 && (_2 = 0), this.setState({ scrollLeft: _2, _scaleDate: h, _zoomOffset: r });
+    }), n.on("expand-scale", ({ minWidth: s }) => {
+      const { _start: r, _scales: i, start: o, end: c, _end: u, cellWidth: l, _scaleDate: h, _zoomOffset: d } = this.getState(), p = M$1(i.minUnit);
+      let m = i.width;
+      if (o && c) {
+        if (m < s && m) {
+          const x2 = s / m;
+          this.setState({ cellWidth: l * x2 });
+        }
+        return true;
+      }
+      let f = 0;
+      for (; m < s; ) m += l, f++;
+      const k2 = f ? c ? -f : -1 : 0, g = o || p(r, k2);
+      let w = 0;
+      if (h) {
+        const x2 = i.diff(h, g, "hour");
+        w = Math.max(0, Math.round(x2 * l) - (d || 0));
+      }
+      this.setState({ _start: g, _end: c || p(u, f), scrollLeft: w });
+    }), n.on("sort-tasks", ({ key: s, order: r, add: i }) => {
+      const o = this.getState(), { tasks: c } = o;
+      let u = o._sort;
+      const l = { key: s, order: r };
+      let h = u?.length || 0;
+      h && i ? (u.forEach((d, p) => {
+        d.key === s && (h = p);
+      }), u[h] = l) : u = [l], c.sort(u), this.setState({ _sort: u, tasks: c });
+    }), n.on("hotkey", ({ key: s, event: r, eventSource: i }) => {
+      switch (s) {
+        case "arrowup":
+        case "arrowdown": {
+          const { selected: o, _tasks: c } = this.getState();
+          r.preventDefault();
+          const u = o.length;
+          let l;
+          if (s === "arrowup" ? l = u ? this.getPrevRow(o[u - 1])?.id : c[c.length - 1]?.id : l = u ? this.getNextRow(o[u - 1])?.id : c[0]?.id, l) {
+            const h = i === "chart" ? "xy" : true;
+            this.in.exec("select-task", { id: l, show: h });
+          }
+          break;
+        }
+        case "ctrl+c": {
+          B$2(this, "copy-task", null, null);
+          break;
+        }
+        case "ctrl+x": {
+          B$2(this, "cut-task", null, null);
+          break;
+        }
+        case "ctrl+v": {
+          B$2(this, "paste-task", null, null);
+          break;
+        }
+        case "ctrl+d":
+        case "backspace": {
+          r.preventDefault(), B$2(this, "delete-task", null, null);
+          break;
+        }
+      }
+    });
+  }
+  init(e) {
+    const n = this.getState().area ? {} : { scrollLeft: 0, scrollTop: 0, area: { from: 0, start: 0, end: 0 } };
+    if (e.cellWidth && (e._cellWidth = e.cellWidth), e._sort = null, ka() && (e.unscheduledTasks = false, e.baselines = false, e.markers = []), Array.isArray(e.tasks) && e.tasks.forEach((a) => tt(a, e.durationUnit)), this._router.init({ _scrollTask: null, selected: [], markers: [], autoScale: true, durationUnit: "day", ...n, ...e }), e.zoom) {
+      const a = oa(e.zoom, e.scales, e.cellWidth);
+      this.setState({ zoom: a._zoom, cellWidth: a.cellWidth, _cellWidth: a.cellWidth, scales: a.scales });
+    }
+  }
+  setState(e, n) {
+    return this._router.setState(e, n);
+  }
+  setStateAsync(e) {
+    this._router.setStateAsync(e);
+  }
+  getTask(e) {
+    const { tasks: n } = this.getState();
+    return n.byId(e);
+  }
+  serialize() {
+    const { tasks: e } = this.getState();
+    return e.serialize();
+  }
+  changeScale(e, n) {
+    const a = e.level + n, s = e.levels[a];
+    if (s) {
+      const { cellWidth: r, scales: i, _scales: o } = this.getState(), c = ca(e, n, a, s, o.lengthUnit, i, r);
+      return c._cellWidth = c.cellWidth, this.setState(c), true;
+    }
+    return false;
+  }
+  isScheduled(e) {
+    return this.getState().unscheduledTasks ? e.some((n) => !n.unscheduled || n.data && this.isScheduled(n.data)) : true;
+  }
+  resetSummaryDates(e, n) {
+    const { tasks: a } = this.getState(), s = a.byId(e), r = s.data;
+    if (r?.length && this.isScheduled(r)) {
+      const i = lt({ ...s, start: void 0, end: void 0, duration: void 0 });
+      if (!Y$2(s.start, i.start) || !Y$2(s.end, i.end)) {
+        this.in.exec("update-task", { id: e, task: i, eventSource: n });
+        const o = a.getSummaryId(e);
+        o && this.resetSummaryDates(o, n);
+      }
+    }
+  }
+  moveSummaryKids(e, n, a) {
+    const { tasks: s } = this.getState();
+    e.data.forEach((r) => {
+      const i = { ...s.byId(r.id), start: n(r.start) };
+      i.type !== "milestone" && (i.end = n(r.end)), delete i.id, this.in.exec("update-task", { id: r.id, task: i, eventSource: a }), r.data?.length && this.moveSummaryKids(r, n, a);
+    });
+  }
+  calcScaleDate(e) {
+    const { _scales: n, _start: a } = this.getState(), s = n.lengthUnit === "day" ? n.lengthUnitWidth / 24 : n.lengthUnitWidth;
+    return M$1("hour")(D$1(n.minUnit, a), Math.floor(e / s));
+  }
+  getNextRow(e) {
+    const n = this.getState()._tasks, a = n.findIndex((s) => s.id == e);
+    return n[a + 1];
+  }
+  getPrevRow(e) {
+    const n = this.getState()._tasks, a = n.findIndex((s) => s.id == e);
+    return n[a - 1];
+  }
+}
+function Sa(t, e, n, a) {
+  if (typeof document > "u") return "";
+  const s = document.createElement("canvas");
+  {
+    const r = Ma(s, t, e, 1, n);
+    Wa(r, a, 0, t, 0, e);
+  }
+  return s.toDataURL();
+}
+function Ma(t, e, n, a, s) {
+  t.setAttribute("width", (e * a).toString()), t.setAttribute("height", (n * a).toString());
+  const r = t.getContext("2d");
+  return r.translate(-0.5, -0.5), r.strokeStyle = s, r;
+}
+function Wa(t, e, n, a, s, r) {
+  t.beginPath(), t.moveTo(a, s), t.lineTo(a, r), e === "full" && t.lineTo(n, r), t.stroke();
+}
+function pt(t) {
+  return t.map((e) => {
+    switch (e.data && pt(e.data), e.id) {
+      case "add-task:before":
+      case "move-task:up":
+        e.check = (n, a) => !$a(n, a);
+        break;
+      case "move-task:down":
+        e.check = (n, a) => !Ta(n, a);
+        break;
+      case "indent-task:add":
+        e.check = (n, a) => Ca(n, a) !== n.parent;
+        break;
+      case "indent-task:remove":
+        e.check = (n) => !Da(n);
+        break;
+    }
+    return e;
+  });
+}
+function Da(t) {
+  return t.parent === 0;
+}
+function $a(t, e) {
+  return e[0]?.id === t.id;
+}
+function Ta(t, e) {
+  return e[e.length - 1]?.id === t.id;
+}
+function Ca(t, e) {
+  const n = e.findIndex((a) => a.id === t.id);
+  return e[n - 1]?.id ?? t.parent;
+}
+const Ia = (t) => (e) => e.type !== t, Pa = pt([{ id: "add-task", text: "Add", icon: "wxi-plus", data: [{ id: "add-task:child", text: "Child task" }, { id: "add-task:before", text: "Task above" }, { id: "add-task:after", text: "Task below" }] }, { type: "separator" }, { id: "convert-task", text: "Convert to", icon: "wxi-swap-horizontal", dataFactory: (t) => ({ id: `convert-task:${t.id}`, text: `${t.label}`, check: Ia(t.id) }) }, { id: "edit-task", text: "Edit", icon: "wxi-edit", subtext: "Ctrl+E" }, { id: "cut-task", text: "Cut", icon: "wxi-content-cut", subtext: "Ctrl+X" }, { id: "copy-task", text: "Copy", icon: "wxi-content-copy", subtext: "Ctrl+C" }, { id: "paste-task", text: "Paste", icon: "wxi-content-paste", subtext: "Ctrl+V" }, { id: "move-task", text: "Move", icon: "wxi-swap-vertical", data: [{ id: "move-task:up", text: "Up" }, { id: "move-task:down", text: "Down" }] }, { type: "separator" }, { id: "indent-task:add", text: "Indent", icon: "wxi-indent" }, { id: "indent-task:remove", text: "Outdent", icon: "wxi-unindent" }, { type: "separator" }, { id: "delete-task", icon: "wxi-delete", text: "Delete", subtext: "Ctrl+D / BS" }]), Ea = pt([{ id: "add-task", comp: "button", icon: "wxi-plus", text: "New task", type: "primary" }, { id: "edit-task", comp: "icon", icon: "wxi-edit", menuText: "Edit", text: "Ctrl+E" }, { id: "delete-task", comp: "icon", icon: "wxi-delete", menuText: "Delete", text: "Ctrl+D, Backspace" }, { comp: "separator" }, { id: "move-task:up", comp: "icon", icon: "wxi-angle-up", menuText: "Move up" }, { id: "move-task:down", comp: "icon", icon: "wxi-angle-down", menuText: "Move down" }, { comp: "separator" }, { id: "copy-task", comp: "icon", icon: "wxi-content-copy", menuText: "Copy", text: "Ctrl+V" }, { id: "cut-task", comp: "icon", icon: "wxi-content-cut", menuText: "Cut", text: "Ctrl+X" }, { id: "paste-task", comp: "icon", icon: "wxi-content-paste", menuText: "Paste", text: "Ctrl+V" }, { comp: "separator" }, { id: "indent-task:add", comp: "icon", icon: "wxi-indent", menuText: "Indent" }, { id: "indent-task:remove", comp: "icon", icon: "wxi-unindent", menuText: "Outdent" }]), Oa = [{ key: "text", comp: "text", label: "Name", config: { placeholder: "Add task name" } }, { key: "details", comp: "textarea", label: "Description", config: { placeholder: "Add description" } }, { key: "type", comp: "select", label: "Type" }, { key: "start", comp: "date", label: "Start date" }, { key: "end", comp: "date", label: "End date" }, { key: "duration", comp: "counter", label: "Duration", config: { min: 1 } }, { key: "unscheduled", comp: "twostate", label: "", config: { value: true, text: "Unschedule", textActive: "Schedule" } }, { key: "progress", comp: "slider", label: "Progress", config: { min: 1, max: 100 } }, { key: "links", comp: "links", label: "" }], Ya = [{ id: "task", label: "Task" }, { id: "summary", label: "Summary task" }, { id: "milestone", label: "Milestone" }];
+const store = Pt$2.createContext(null);
+(/* @__PURE__ */ new Date()).valueOf();
+function V$1(o, e) {
+  if (Object.keys(o).length !== Object.keys(e).length) return false;
+  for (const n in e) {
+    const t = o[n], s = e[n];
+    if (!b(t, s)) return false;
+  }
+  return true;
+}
+function b(o, e) {
+  if (typeof o == "number" || typeof o == "string" || typeof o == "boolean" || o === null) return o === e;
+  if (typeof o != typeof e || (o === null || e === null) && o !== e || o instanceof Date && e instanceof Date && o.getTime() !== e.getTime()) return false;
+  if (typeof o == "object") if (Array.isArray(o) && Array.isArray(e)) {
+    if (o.length !== e.length) return false;
+    for (let n = o.length - 1; n >= 0; n--) if (!b(o[n], e[n])) return false;
+    return true;
+  } else return V$1(o, e);
+  return o === e;
+}
+function R(o) {
+  if (typeof o != "object" || o === null) return o;
+  if (o instanceof Date) return new Date(o);
+  if (o instanceof Array) return o.map(R);
+  const e = {};
+  for (const n in o) e[n] = R(o[n]);
+  return e;
+}
+var I = 2, W$1 = class W {
+  constructor(o) {
+    o && (this._writable = o.writable, this._async = o.async), this._values = {}, this._state = {};
+  }
+  setState(o, e = 0) {
+    const n = {};
+    return this._wrapProperties(o, this._state, this._values, "", n, e), n;
+  }
+  getState() {
+    return this._values;
+  }
+  getReactive() {
+    return this._state;
+  }
+  _wrapProperties(o, e, n, t, s, i) {
+    for (const a in o) {
+      const r = e[a], c = n[a], l = o[a];
+      if (r && (c === l && typeof l != "object" || l instanceof Date && c instanceof Date && c.getTime() === l.getTime())) continue;
+      const d = t + (t ? "." : "") + a;
+      r ? (r.__parse(l, d, s, i) && (n[a] = l), i & I ? s[d] = r.__trigger : r.__trigger()) : (l && l.__reactive ? e[a] = this._wrapNested(l, l, d, s) : e[a] = this._wrapWritable(l), n[a] = l), s[d] = s[d] || null;
+    }
+  }
+  _wrapNested(o, e, n, t) {
+    const s = this._wrapWritable(o);
+    return this._wrapProperties(o, s, e, n, t, 0), s.__parse = (i, a, r, c) => (this._wrapProperties(i, s, e, a, r, c), false), s;
+  }
+  _wrapWritable(o) {
+    const e = [], n = function() {
+      for (let t = 0; t < e.length; t++) e[t](o);
+    };
+    return { subscribe: (t) => (e.push(t), this._async ? setTimeout(t, 1, o) : t(o), () => {
+      const s = e.indexOf(t);
+      s >= 0 && e.splice(s, 1);
+    }), __trigger: () => {
+      e.length && (this._async ? setTimeout(n, 1) : n());
+    }, __parse: function(t) {
+      return o = t, true;
+    } };
+  }
+}, F = class {
+  constructor(o, e, n, t) {
+    typeof o == "function" ? this._setter = o : this._setter = o.setState.bind(o), this._routes = e, this._parsers = n, this._prev = {}, this._triggers = /* @__PURE__ */ new Map(), this._sources = /* @__PURE__ */ new Map(), this._routes.forEach((s) => {
+      s.in.forEach((i) => {
+        const a = this._triggers.get(i) || [];
+        a.push(s), this._triggers.set(i, a);
+      }), s.out.forEach((i) => {
+        const a = this._sources.get(i) || {};
+        s.in.forEach((r) => a[r] = true), this._sources.set(i, a);
+      });
+    }), this._routes.forEach((s) => {
+      s.length = Math.max(...s.in.map((i) => T(i, this._sources, 1)));
+    }), this._bus = t;
+  }
+  init(o) {
+    const e = {};
+    for (const n in o) if (this._prev[n] !== o[n]) {
+      const t = this._parsers[n];
+      e[n] = t ? t(o[n]) : o[n];
+    }
+    this._prev = this._prev ? { ...this._prev, ...o } : { ...o }, this.setState(e), this._bus && this._bus.exec("init-state", e);
+  }
+  setStateAsync(o) {
+    const e = this._setter(o, I);
+    return this._async ? Object.assign(this._async.signals, e) : this._async = { signals: e, timer: setTimeout(this._applyState.bind(this), 1) }, e;
+  }
+  _applyState() {
+    const o = this._async;
+    if (o) {
+      this._async = null, this._triggerUpdates(o.signals, []);
+      for (const e in o.signals) {
+        const n = o.signals[e];
+        n && n();
+      }
+    }
+  }
+  setState(o, e = []) {
+    const n = this._setter(o);
+    return this._triggerUpdates(n, e), n;
+  }
+  _triggerUpdates(o, e) {
+    const n = Object.keys(o), t = !e.length;
+    e = e || [];
+    for (let s = 0; s < n.length; s++) {
+      const i = n[s], a = this._triggers.get(i);
+      a && a.forEach((r) => {
+        e.indexOf(r) == -1 && e.push(r);
+      });
+    }
+    t && this._execNext(e);
+  }
+  _execNext(o) {
+    for (; o.length; ) {
+      o.sort((n, t) => n.length < t.length ? 1 : -1);
+      const e = o[o.length - 1];
+      o.splice(o.length - 1), e.exec(o);
+    }
+  }
+};
+function T(o, e, n) {
+  const t = e.get(o);
+  if (!t) return n;
+  const s = Object.keys(t).map((i) => T(i, e, n + 1));
+  return Math.max(...s);
+}
+var U$2 = class U {
+  constructor() {
+    this._nextHandler = null, this._handlers = {}, this._tag = /* @__PURE__ */ new WeakMap(), this.exec = this.exec.bind(this);
+  }
+  on(o, e, n) {
+    let t = this._handlers[o];
+    t ? n && n.intercept ? t.unshift(e) : t.push(e) : t = this._handlers[o] = [e], n && n.tag && this._tag.set(e, n.tag);
+  }
+  intercept(o, e, n) {
+    this.on(o, e, { ...n, intercept: true });
+  }
+  detach(o) {
+    for (const e in this._handlers) {
+      const n = this._handlers[e];
+      for (let t = n.length - 1; t >= 0; t--) this._tag.get(n[t]) === o && n.splice(t, 1);
+    }
+  }
+  async exec(o, e) {
+    const n = this._handlers[o];
+    if (n) for (let t = 0; t < n.length; t++) {
+      const s = n[t](e);
+      if (s === false || s && s.then && await s === false) return;
+    }
+    return this._nextHandler && await this._nextHandler.exec(o, e), e;
+  }
+  setNext(o) {
+    return this._nextHandler = o;
+  }
+};
+function B$1(o) {
+  return (e) => e[o];
+}
+function K$3(o) {
+  return (e, n) => e[o] = n;
+}
+function S(o, e) {
+  return (e.getter || B$1(e.id))(o);
+}
+function H$2(o, e, n) {
+  return (e.setter || K$3(e.id))(o, n);
+}
+function D(o, e) {
+  const n = document.createElement("a");
+  n.href = URL.createObjectURL(o), n.download = e, document.body.appendChild(n), n.click(), document.body.removeChild(n);
+}
+function v(o, e) {
+  let n = S(o, e) ?? "";
+  return e.template && (n = e.template(n, o, e)), e.optionsMap && (Array.isArray(n) ? n = n.map((t) => e.optionsMap.get(t)) : n = e.optionsMap.get(n)), typeof n > "u" ? "" : n + "";
+}
+function q$2(o, e) {
+  const n = /\n|"|;|,/;
+  let t = "";
+  const s = e.rows || `
+`, i = e.cols || "	", a = o._columns, r = o.flatData;
+  e.header !== false && a[0].header && (t = M("header", a, t, i, s));
+  for (let c = 0; c < r.length; c++) {
+    const l = [];
+    for (let d = 0; d < a.length; d++) {
+      let h = v(r[c], a[d]);
+      n.test(h) && (h = '"' + h.replace(/"/g, '""') + '"'), l.push(h);
+    }
+    t += (t ? s : "") + l.join(i);
+  }
+  return e.footer !== false && a[0].footer && (t = M("footer", a, t, i, s)), t;
+}
+function M(o, e, n, t, s) {
+  const i = /\n|"|;|,/;
+  for (let a = 0; a < e[0][o].length; a++) {
+    const r = [];
+    for (let c = 0; c < e.length; c++) {
+      let l = (e[c][o][a].text || "") + "";
+      i.test(l) && (l = '"' + l.replace(/"/g, '""') + '"'), r.push(l);
+    }
+    n += (n ? s : "") + r.join(t);
+  }
+  return n;
+}
+function G$1(o, e, n) {
+  const t = [], s = [], i = [];
+  let a = [];
+  const r = o._columns, c = o.flatData, l = o._sizes;
+  for (const h of r) i.push({ width: h.flexgrow ? l.columnWidth : h.width });
+  let d = 0;
+  e.header !== false && r[0].header && (P$1("header", r, t, s, d, e, n), a = a.concat(l.headerRowHeights.map((h) => ({ height: h }))), d += r[0].header.length);
+  for (let h = 0; h < c.length; h++) {
+    const u = [];
+    for (let f = 0; f < r.length; f++) {
+      const g = c[h], p = r[f], w = S(g, p) ?? "";
+      let m = v(g, p), x2;
+      e.cellStyle && (x2 = e.cellStyle(w, g, p)), e.cellTemplate && (m = e.cellTemplate(w, g, p) ?? m);
+      const _2 = z(m, 2, x2, n);
+      u.push(_2);
+    }
+    t.push(u), a.push({ height: l.rowHeight });
+  }
+  return d += c.length, e.footer !== false && r[0].footer && (P$1("footer", r, t, s, d, e, n), a = a.concat(l.footerRowHeights.map((h) => ({ height: h })))), { cells: t, merged: s, rowSizes: a, colSizes: i, styles: n };
+}
+function P$1(o, e, n, t, s, i, a) {
+  for (let r = 0; r < e[0][o].length; r++) {
+    const c = [];
+    for (let l = 0; l < e.length; l++) {
+      const d = e[l][o][r], h = d.colspan ? d.colspan - 1 : 0, u = d.rowspan ? d.rowspan - 1 : 0;
+      (h || u) && t.push({ from: { row: r + s, column: l }, to: { row: r + s + u, column: l + h } });
+      let f = d.text ?? "", g;
+      i.headerCellStyle && (g = i.headerCellStyle(f, d, e[l], o)), i.headerCellTemplate && (f = i.headerCellTemplate(f, d, e[l], o) ?? f);
+      let p;
+      o == "header" ? r == e[0][o].length - 1 ? p = 1 : p = 0 : r ? p = 4 : p = 3;
+      const w = z(f, p, g, a);
+      c.push(w);
+    }
+    n.push(c);
+  }
+}
+function z(o, e, n, t) {
+  let s = e;
+  if (o && o instanceof Date && (o = Q$1(o), n = n || {}, n.format = n.format || "dd/mm/yyyy"), n) {
+    n = { ...t[e], ...n };
+    const i = t.findIndex((a) => b(a, n));
+    i < 0 ? (t.push(n), s = t.length - 1) : s = i;
+  }
+  return { v: o + "", s };
+}
+function J$1(o) {
+  const e = { material: "#000000", willow: "#000000", "willow-dark": "#ffffff" }, n = { material: "none", willow: "none", "willow-dark": "#2a2b2d" }, t = { material: "#fafafb", willow: "#f2f3f7", "willow-dark": "#20262b" }, s = { material: "0.5px solid #dfdfdf", willow: "0.5px solid #e6e6e6", "willow-dark": "0.5px solid #384047" }, i = { material: "#dfdfdf", willow: "#e6e6e6", "willow-dark": "#384047" }, a = e[o], r = "0.5px solid " + i[o], c = { verticalAlign: "center", align: "left" }, l = { fontWeight: "bold", color: a, background: t[o], ...c, borderBottom: r, borderRight: r };
+  return { cell: { color: a, background: n[o], borderBottom: s[o], borderRight: s[o], ...c }, header: { ...l }, footer: { ...l } };
+}
+function Q$1(o) {
+  return o ? 25569 + (o.getTime() - o.getTimezoneOffset() * 6e4) / (86400 * 1e3) : null;
+}
+const Y$1 = "portrait", Z$2 = 100, ee$1 = "a4", te$2 = { a3: { width: 11.7, height: 16.5 }, a4: { width: 8.27, height: 11.7 }, letter: { width: 8.5, height: 11 } };
+function se$2(o, e) {
+  const n = [];
+  let t = [], s = 0;
+  const i = o.filter((r) => !r.hidden), a = ie(e);
+  return i.forEach((r, c) => {
+    s + r.width <= a ? (s += r.width, t.push(r)) : (t.length && n.push(t), t = [r], s = r.width), c === i.length - 1 && t.length && n.push(t);
+  }), n;
+}
+function ne$1(o, e, n) {
+  const t = [];
+  return o.forEach((s, i) => {
+    const a = s[e];
+    for (let r = 0; r < n.length; r++) {
+      t[r] || (t[r] = []);
+      const c = { ...a[r] };
+      if (t[r][i] !== null) {
+        if (!i && !c.rowspan && !c.colspan) {
+          let l = 1, d = o[i + l][e][r], h = c.width;
+          for (; !d.rowspan && !d.colspan; ) l++, d = o[i + l][e][r], h += d.width;
+          c.colspan = l, c.width = h, c.height = n[r];
+        }
+        if (t[r].push(c), !c.collapsed && c.colspan > 1) {
+          let l = c.colspan - 1;
+          if (c.colspan + i > o.length) {
+            const d = c.colspan - (c.colspan + i - o.length);
+            c.colspan = d, c.width = o.slice(i, i + l + 1).reduce((h, u) => h + u.width, 0), d > 1 && (l = d - 1);
+          }
+          for (let d = 0; d < l; d++) t[r].push(null);
+        }
+        if (c.rowspan > 1) {
+          const l = c.rowspan;
+          for (let d = 1; d < l; d++) t[r + d] || (t[r + d] = []), t[r + d].push(null);
+        }
+      }
+    }
+    if (s.collapsed) for (let r = 0; r < t.length; r++) {
+      const c = t[r], l = c[i];
+      if (l && l.collapsed) {
+        if (c[i] = null, !r) break;
+      } else {
+        const d = l || c.findLast((h) => h?.colspan >= 1);
+        d && (d.colspan = d.colspan - 1, d.width = d.width - s.width);
+      }
+    }
+  }), t.map((s) => s.filter((i) => i && i.colspan !== 0));
+}
+function ie(o) {
+  const { mode: e, ppi: n, paper: t } = o, { width: s, height: i } = te$2[t];
+  return oe$1(e === "portrait" ? s : i, n);
+}
+function oe$1(o, e) {
+  return o * e;
+}
+function re$2(o = {}) {
+  const { mode: e, ppi: n, paper: t } = o;
+  return { mode: e || Y$1, ppi: n || Z$2, paper: t || ee$1 };
+}
+function ae(o, e) {
+  return o.flexgrow ? `min-width:${e}px;width:auto` : `width:${o.width}px; max-width:${o.width}px; height:${o.height}px`;
+}
+function le$1(o, e, n) {
+  let t = o[n.id];
+  if (n.filter.type === "richselect" && t) {
+    const s = n.filter.config?.options || e.find(({ id: i }) => i == n.id).options;
+    s && (t = s.find(({ id: i }) => i == t).label);
+  }
+  return t ?? "";
+}
+const $ = ["resize-column", "hide-column", "update-cell"], ce$2 = ["delete-row", "update-row", "update-cell"], de$1 = ["move-item"], he2 = ["resize-column", "move-item"];
+class ue {
+  undo = [];
+  redo = [];
+  progress = {};
+  in;
+  getState;
+  setState;
+  _previousValues = {};
+  constructor(e, n, t) {
+    this.in = e, this.getState = n, this.setState = t, this.setHandlers(), this.resetStateHistory();
+  }
+  getHandlers() {
+    return { "add-row": { handler: (e) => ({ action: "delete-row", data: { id: e.id }, source: { action: "add-row", data: e } }) }, "delete-row": { handler: (e) => {
+      const { id: n } = e, { data: t } = this.getPrev(), s = t.findIndex((i) => i.id == n);
+      return { action: "add-row", data: { id: n, row: t[s], before: s < t.length - 1 ? t[s + 1].id : void 0 }, source: { action: "delete-row", data: e } };
+    } }, "update-cell": { handler: (e) => {
+      const { id: n, column: t } = e, s = this.getRow(n), i = this.getColumn(t), a = S(s, i);
+      return b(a, e.value) ? null : { action: "update-cell", data: { id: n, column: t, value: a }, source: { action: "update-cell", data: e } };
+    } }, "update-row": { handler: (e) => {
+      const { id: n } = e, t = this.getRow(n);
+      return { action: "update-row", data: { id: n, row: t }, source: { action: "update-row", data: e } };
+    } }, "resize-column": { handler: (e) => {
+      const { id: n, width: t } = e, s = this.getColumn(n), { _sizes: i } = this.getState();
+      return { action: "resize-column", data: { id: n, width: s.width ?? i.columnWidth }, source: { action: "resize-column", data: { id: n, width: t } } };
+    } }, "hide-column": { handler: (e) => {
+      const { id: n } = e, t = this.getColumn(n);
+      return { action: "hide-column", data: { id: n, mode: t.hidden }, source: { action: "hide-column", data: e } };
+    } }, "collapse-column": { handler: (e) => {
+      const { id: n, row: t, mode: s } = e;
+      return { action: "collapse-column", data: { id: n, row: t, mode: typeof s == "boolean" ? !s : s }, source: { action: "collapse-column", data: e } };
+    } }, "move-item": { handler: (e) => {
+      const { id: n, target: t, mode: s } = e, { flatData: i } = this.getPrev(), a = i.findIndex((r) => r.id == n);
+      return { action: "move-item", data: { id: n, target: i[a + (a ? -1 : 1)].id, mode: a ? "after" : "before" }, source: { action: "move-item", data: { id: n, target: t, mode: s } } };
+    } }, "open-row": { handler: (e) => {
+      const { id: n, nested: t } = e;
+      return { action: "close-row", data: { id: n, nested: t }, source: { action: "open-row", data: e } };
+    } }, "close-row": { handler: (e) => {
+      const { id: n, nested: t } = e;
+      return { action: "open-row", data: { id: n, nested: t }, source: { action: "close-row", data: e } };
+    } } };
+  }
+  resetHistory() {
+    this.undo = [], this.redo = [], this.progress = {}, this.resetStateHistory();
+  }
+  getPrev() {
+    return this._previousValues;
+  }
+  setHandlers() {
+    const e = this.getHandlers();
+    for (const n in e) this.in.intercept(n, (t) => {
+      if (!(t.eventSource === "undo" || t.eventSource === "redo" || t.skipUndo)) {
+        if (he2.includes(n)) {
+          (t.inProgress && !this.progress[n] || typeof t.inProgress != "boolean") && (de$1.includes(n) && this.setPrev("flatData"), $.includes(n) && this.setPrev("columns")), this.progress[n] = t.inProgress;
+          return;
+        }
+        ce$2.includes(n) && this.setPrev("data"), $.includes(n) && this.setPrev("columns");
+      }
+    }), this.in.on(n, (t) => {
+      if (t.eventSource === "undo" || t.eventSource === "redo" || t.skipUndo || t.inProgress) return;
+      const s = e[n].handler(t);
+      s && this.addToHistory(s);
+    });
+  }
+  setPrev(e) {
+    this._previousValues[e] = R(this.getState()[e]);
+  }
+  addToHistory(e) {
+    this.undo.push(e), this.redo = [], this.setStateHistory();
+  }
+  handleUndo() {
+    if (!this.undo.length) return;
+    const e = this.undo.pop();
+    this.redo.push({ ...e.source, source: e }), this.in.exec(e.action, { ...e.data, eventSource: "undo" }), this.setStateHistory();
+  }
+  handleRedo() {
+    if (!this.redo.length) return;
+    const e = this.redo.pop();
+    this.undo.push({ ...e.source, source: e }), this.in.exec(e.action, { ...e.data, eventSource: "redo" }), this.setStateHistory();
+  }
+  resetStateHistory() {
+    this.setState({ history: { undo: 0, redo: 0 } });
+  }
+  setStateHistory() {
+    this.setState({ history: { undo: this.undo.length, redo: this.redo.length } });
+  }
+  getRow(e) {
+    const { data: n } = this.getPrev();
+    return this.getState().tree ? this.getTreeRow(n, e) : n.find((t) => t.id == e);
+  }
+  getTreeRow(e, n) {
+    for (let t = 0; t < e.length; t++) {
+      if (e[t].id == n) return e[t];
+      if (e[t].data) {
+        const s = this.getTreeRow(e[t].data, n);
+        if (s) return s;
+      }
+    }
+    return null;
+  }
+  getColumn(e) {
+    const { columns: n } = this.getPrev();
+    return n.find((t) => t.id == e);
+  }
+}
+function A() {
+  let o = true;
+  return o = false, o;
+}
+function N(o, e) {
+  return typeof o > "u" || o === null ? -1 : typeof e > "u" || e === null ? 1 : o === e ? 0 : o > e ? 1 : -1;
+}
+function ge(o, e) {
+  return -N(o, e);
+}
+function pe$1(o, e) {
+  const n = o === "asc" ? N : ge;
+  return function(t, s) {
+    return n(S(t, e), S(s, e));
+  };
+}
+function we(o, e) {
+  if (!o || !o.length) return;
+  const n = o.map((t) => pe$1(t.order, e.find((s) => s.id == t.key)));
+  return o.length === 1 ? n[0] : function(t, s) {
+    for (let i = 0; i < n.length; i++) {
+      const a = n[i](t, s);
+      if (a !== 0) return a;
+    }
+    return 0;
+  };
+}
+const k$1 = 28, me$1 = 20;
+function xe() {
+  if (typeof document > "u") return "willow";
+  const o = document.querySelector('[class^="wx"][class$="theme"]');
+  return o ? o.className.substring(3, o.className.length - 6) : "willow";
+}
+function C(o, e, n, t, s) {
+  const i = document.createElement("div"), a = document.createElement("div"), r = document.body;
+  s = s ? `${s}px` : "auto";
+  let c, l;
+  a.className = e, i.classList.add(`wx-${n}-theme`), i.style.cssText = `height:auto;position:absolute;top:0px;left:100px;overflow:hidden;width=${s};white-space:nowrap;`, i.appendChild(a), r.appendChild(i), typeof o != "object" && (o = [o]);
+  for (let d = 0; d < o.length; d++) {
+    a.innerText = o[d] + "";
+    const h = i.getBoundingClientRect(), u = Math.ceil(h.width) + (t && t.length ? t[d] : 0), f = Math.ceil(h.height);
+    c = Math.max(c || 0, u), l = Math.max(l || 0, f);
+  }
+  return i.remove(), { width: c, height: l };
+}
+function L(o, e, n, t, s) {
+  const i = [];
+  for (let a = 0; a < o.length; a++) {
+    const r = o[a][e], c = r.length;
+    for (let l = 0; l < c; l++) {
+      const { text: d, vertical: h, collapsed: u, rowspan: f, css: g } = r[l];
+      if (!d) {
+        i[l] = Math.max(i[l] || 0, t);
+        continue;
+      }
+      let p = 0;
+      if (h && !u) {
+        let w = `wx-measure-cell-${e}`;
+        if (w += g ? ` ${g}` : "", p = C(d, w, s).width, (f > 1 || !r[l + 1]) && n > l + 1) {
+          const m = f || n - l, x2 = i.slice(l, l + m).reduce((_2, y2) => _2 + y2, 0);
+          if (x2 < p) {
+            const _2 = Math.ceil((p - x2) / m);
+            for (let y2 = l; y2 < l + m; y2++) i[y2] = (i[y2] || t) + _2;
+          }
+          continue;
+        }
+      }
+      i[l] = Math.max(i[l] || t, p);
+    }
+  }
+  return i;
+}
+function ye(o, e, n) {
+  const t = [], s = [];
+  let i = "wx-measure-cell-body";
+  i += o.css ? ` ${o.css}` : "";
+  for (let a = 0; a < e.length; a++) {
+    const r = e[a], c = v(r, o);
+    c && (t.push(c), o.treetoggle ? s.push(e[a].$level * k$1 + (e[a].$count ? k$1 : 0) + (o.draggable ? k$1 : 0)) : o.draggable && s.push(k$1));
+  }
+  return C(t, i, n, s).width;
+}
+function _e(o, e) {
+  const n = "wx-measure-cell-header", t = o.sort ? me$1 : 0;
+  let s = o.header;
+  if (typeof s == "string") return C(s, n, e).width + t;
+  let i;
+  Array.isArray(s) || (s = [s]);
+  for (let a = 0; a < s.length; a++) {
+    const r = s[a], c = typeof r == "string" ? r : r.text, l = n + (typeof r == "string" ? "" : ` ${r.css}`);
+    let d = C(c, l, e).width;
+    a === s.length - 1 && (d += t), i = Math.max(i || 0, d);
+  }
+  return i;
+}
+const Se = { text: (o, e) => o ? o.toLowerCase().indexOf(e.toLowerCase()) !== -1 : !e, richselect: (o, e) => typeof e != "number" && !e ? true : o == e };
+function be(o) {
+  return Se[o];
+}
+class ve extends W$1 {
+  in;
+  _router;
+  _branches;
+  _xlsxWorker;
+  _historyManager;
+  constructor(e) {
+    super({ writable: e, async: false });
+    const n = { rowHeight: 37, columnWidth: 160, headerHeight: 36, footerHeight: 36 };
+    this._router = new F(super.setState.bind(this), [{ in: ["columns", "sizes", "_skin"], out: ["_columns", "_sizes"], exec: (s) => {
+      const { columns: i, sizes: a, _skin: r } = this.getState(), c = this.copyColumns(i), l = c.reduce((u, f) => Math.max(f.header.length, u), 0), d = c.reduce((u, f) => Math.max(f.footer.length, u), 0);
+      c.forEach(this.setCollapsibleColumns);
+      const h = this.normalizeSizes(c, a, l, d, r);
+      c.forEach((u, f) => {
+        this.normalizeColumns(c, f, "header", l, h), this.normalizeColumns(c, f, "footer", d, h);
+      }), this.setState({ _columns: c, _sizes: h }, s);
+    } }, { in: ["data", "tree", "_filterIds"], out: ["flatData"], exec: (s) => {
+      const { data: i, tree: a, _filterIds: r } = this.getState(), c = a ? this.flattenRows(i, [], r) : i.filter((l) => !r || r.includes(l.id));
+      this.setState({ flatData: c }, s);
+    } }], { sizes: (s) => ({ ...n, ...s }) });
+    const t = this.in = new U$2();
+    t.on("close-editor", ({ ignore: s }) => {
+      const { editor: i } = this.getState();
+      i && (s || t.exec("update-cell", i), this.setState({ editor: null }));
+    }), t.on("open-editor", ({ id: s, column: i }) => {
+      let a = this.getState().editor;
+      a && t.exec("close-editor", {});
+      const r = this.getRow(s), c = i ? this.getColumn(i) : this.getNextEditor(r);
+      if (c?.editor) {
+        let l = c.editor;
+        if (typeof l == "function" && (l = l(r, c)), !l) return;
+        a = { column: c.id, id: s, value: S(r, c) ?? "", renderedValue: v(r, c) }, typeof l == "object" && l.config && (a.config = l.config, l.config.options && (a.options = l.config.options)), c.options && !a.options && (a.options = c.options), this.setState({ editor: a });
+      }
+    }), t.on("editor", ({ value: s }) => {
+      const i = this.getState().editor;
+      i && (i.value = s, this.setState({ editor: i }));
+    }), t.on("add-row", (s) => {
+      const i = this.getState();
+      let { data: a } = i;
+      const { select: r, _filterIds: c } = i, { row: l, before: d, after: h, select: u } = s;
+      if (s.id = l.id = s.id || l.id || E(), d || h) {
+        const g = d || h, p = a.findIndex((w) => w.id === g);
+        a.splice(p + (h ? 1 : 0), 0, s.row), a = [...a];
+      } else a = [...a, s.row];
+      const f = { data: a };
+      c && (f._filterIds = [...c, s.id]), this.setState(f), !(typeof u == "boolean" && !u) && (u || r) && t.exec("select-row", { id: l.id, show: true });
+    }), t.on("delete-row", (s) => {
+      const { data: i, selectedRows: a, focusCell: r } = this.getState(), { id: c } = s, l = { data: i.filter((d) => d.id !== c) };
+      this.isSelected(c) && (l.selectedRows = a.filter((d) => d !== c)), this.setState(l), r?.row === c && this.in.exec("focus-cell", { eventSource: "delete-row" });
+    }), t.on("update-cell", (s) => {
+      const i = this.getState();
+      let { data: a } = i;
+      a = [...a];
+      const { tree: r } = i, { id: c, column: l, value: d } = s, h = this.getColumn(l);
+      if (r) {
+        const u = { ...this._branches[c] };
+        H$2(u, h, d);
+        const f = this.updateTreeRow(u);
+        u.$parent === 0 && (a = f);
+      } else {
+        const u = a.findIndex((g) => g.id == c), f = { ...a[u] };
+        H$2(f, h, d), a[u] = f;
+      }
+      this.setState({ data: a });
+    }), t.on("update-row", (s) => {
+      let { data: i } = this.getState();
+      const { id: a, row: r } = s, c = i.findIndex((l) => l.id == a);
+      i = [...i], i[c] = { ...i[c], ...r }, this.setState({ data: i });
+    }), t.on("select-row", ({ id: s, toggle: i, range: a, mode: r, show: c, column: l }) => {
+      const d = this.getState(), { focusCell: h } = d;
+      let { selectedRows: u } = d;
+      if (u.length || (a = i = false), a) {
+        const { data: f } = this.getState();
+        let g = f.findIndex((w) => w.id == u[u.length - 1]), p = f.findIndex((w) => w.id == s);
+        g > p && ([g, p] = [p, g]), f.slice(g, p + 1).forEach((w) => {
+          u.indexOf(w.id) === -1 && u.push(w.id);
+        });
+      } else if (i && this.isSelected(s)) {
+        if (r === true) return;
+        u = u.filter((f) => f !== s);
+      } else if (i) {
+        if (r === false) return;
+        u.push(s);
+      } else u = [s];
+      this.setState({ selectedRows: u }), h?.row !== s && this.in.exec("focus-cell", { eventSource: "select-row" }), c && this.in.exec("scroll", { row: s, column: l });
+    }), this.in.on("focus-cell", (s) => {
+      const { row: i, column: a, eventSource: r } = s, { _columns: c, split: l } = this.getState();
+      i && a ? (this.setState({ focusCell: { row: i, column: a } }), r !== "click" && ((!l.left || c.findIndex((d) => d.id == s.column) >= l.left) && (!l.right || c.findIndex((d) => d.id == s.column) < c.length - l.right) ? this.in.exec("scroll", { row: i, column: a }) : this.in.exec("scroll", { row: i }))) : this.setState({ focusCell: null });
+    }), t.on("resize-column", (s) => {
+      const { id: i, auto: a, maxRows: r, inProgress: c } = s;
+      if (c === false) return;
+      let l = s.width || 0;
+      const d = [...this.getState().columns], h = d.find((u) => u.id == i);
+      if (a) {
+        if (a == "data" || a === true) {
+          const { flatData: u, _skin: f } = this.getState();
+          let g = u.length;
+          r && (g = Math.min(r, g));
+          const p = u.slice(0, g);
+          l = ye(h, p, f);
+        }
+        if (a == "header" || a === true) {
+          const { _skin: u } = this.getState();
+          l = Math.max(_e(h, u), l);
+        }
+      }
+      h.width = Math.max(17, l), delete h.flexgrow, this.setState({ columns: d });
+    }), t.on("hide-column", (s) => {
+      const { id: i, mode: a } = s, r = [...this.getState().columns], c = r.find((d) => d.id == i), l = r.reduce((d, h) => d + (h.hidden ? 0 : 1), 0);
+      !a || l > 1 ? (c.hidden = !c.hidden, this.setState({ columns: r })) : s.skipUndo = true;
+    }), t.on("sort-rows", (s) => {
+      const { key: i, add: a } = s;
+      let { order: r = "asc" } = s;
+      const c = this.getState();
+      let l = c.sortMarks;
+      const { columns: d, data: h, tree: u } = c, f = Object.keys(l), g = f.length;
+      l[i] && (r = l[i].order === "asc" ? "desc" : "asc"), !a || !g || g === 1 && l[i] ? l = { [i]: { order: r } } : (g === 1 && (l[f[0]] = { ...l[f[0]], index: 0 }), l = { ...l, [i]: { order: r, index: l[i]?.index ?? g } });
+      const p = Object.keys(l).sort((m, x2) => l[m].index - l[x2].index).map((m) => ({ key: m, order: l[m].order }));
+      this.setState({ sortMarks: l });
+      const w = we(p, d);
+      if (w) {
+        const m = [...h];
+        u ? this.sortTree(m, w) : m.sort(w), this.setState({ data: m });
+      }
+    }), t.on("filter-rows", (s) => {
+      const { value: i, key: a, filter: r } = s;
+      if (!Object.keys(s).length) {
+        this.setState({ filterValues: {}, _filterIds: null });
+        return;
+      }
+      const c = this.getState(), { data: l, tree: d } = c;
+      let h = c.filterValues;
+      const u = {};
+      a && (h = { ...h, [a]: i }, u.filterValues = h);
+      const f = r ?? this.createFilter(h);
+      let g = [];
+      d ? g = this.filterTree(l, f, g) : l.forEach((p) => {
+        f(p) && g.push(p.id);
+      }), u._filterIds = g, this.setState(u);
+    }), t.on("collapse-column", (s) => {
+      const { id: i, row: a, mode: r } = s, c = [...this.getState().columns], l = this.getColumn(i).header, d = Array.isArray(l) ? l[a] : l;
+      typeof d == "object" && (d.collapsed = r ?? !d.collapsed, this.setState({ columns: c }));
+    }), t.on("move-item", (s) => {
+      const { id: i, target: a, mode: r = "after", inProgress: c } = s, { data: l, flatData: d, tree: h } = this.getState(), u = d.findIndex((p) => p.id == i), f = d.findIndex((p) => p.id == a);
+      if (u === -1 || f === -1 || c === false) return;
+      let g;
+      h ? g = this.moveItem(i, a, l, r) : g = this.moveItem(i, a, l, r), this.setState({ data: h ? this.normalizeTreeRows(g) : g });
+    }), t.on("open-row", (s) => {
+      const { id: i, nested: a } = s;
+      this.toggleBranch(i, true, a);
+    }), t.on("close-row", (s) => {
+      const { id: i, nested: a } = s;
+      this.toggleBranch(i, false, a);
+    }), t.on("export", (s) => new Promise((i, a) => {
+      const r = s.options || {}, c = `${r.fileName || "data"}.${r.format}`;
+      if (r.format == "csv") {
+        const l = q$2(this.getState(), r);
+        r.download !== false ? D(new Blob(["\uFEFF" + l], { type: "text/csv" }), c) : s.result = l, i(true);
+      } else if (r.format == "xlsx") {
+        let l = r.styles;
+        !l && l !== false && (l = J$1(this.getState()._skin));
+        const d = l, h = d ? [{ ...d.header }, { ...d.lastHeaderCell || d.header }, { ...d.cell }, { ...d.firstFooterCell || d.footer }, { ...d.footer }] : Array(5).fill({}), { cells: u, merged: f, rowSizes: g, colSizes: p, styles: w } = G$1(this.getState(), r, h), m = r.cdn || "https://cdn.dhtmlx.com/libs/json2excel/1.3.2/worker.js";
+        this.getXlsxWorker(m).then((x2) => {
+          x2.onmessage = (_2) => {
+            if (_2.data.type == "ready") {
+              const y2 = _2.data.blob;
+              r.download !== false ? D(y2, c) : s.result = y2, i(true);
+            }
+          }, x2.postMessage({ type: "convert", data: { data: [{ name: r.sheetName || "data", cells: u, cols: p, rows: g, merged: f }], styles: w } });
+        });
+      } else a();
+    })), t.on("hotkey", ({ key: s, event: i, isInput: a }) => {
+      switch (s) {
+        case "arrowup": {
+          const { flatData: r, focusCell: c, select: l } = this.getState();
+          if (i.preventDefault(), a) return;
+          const d = c ? c.column : this._getFirstVisibleColumn()?.id, h = c ? this.getPrevRow(c.row)?.id : r[r.length - 1]?.id;
+          d && h && (this.in.exec("focus-cell", { row: h, column: d, eventSource: "key" }), l && this.in.exec("select-row", { id: h }));
+          break;
+        }
+        case "arrowdown": {
+          const { flatData: r, focusCell: c, select: l } = this.getState();
+          if (i.preventDefault(), a) return;
+          const d = c ? c.column : this._getFirstVisibleColumn()?.id, h = c ? this.getNextRow(c.row)?.id : r[0]?.id;
+          d && h && (this.in.exec("focus-cell", { row: h, column: d, eventSource: "key" }), l && this.in.exec("select-row", { id: h }));
+          break;
+        }
+        case "arrowright": {
+          const { focusCell: r } = this.getState();
+          if (a) return;
+          if (i.preventDefault(), r) {
+            const c = this.getNextColumn(r.column, true)?.id;
+            c && this.in.exec("focus-cell", { row: r.row, column: c, eventSource: "key" });
+          }
+          break;
+        }
+        case "arrowleft": {
+          const { focusCell: r } = this.getState();
+          if (a) return;
+          if (i.preventDefault(), r) {
+            const c = this.getPrevColumn(r.column, true)?.id;
+            c && this.in.exec("focus-cell", { row: r.row, column: c, eventSource: "key" });
+          }
+          break;
+        }
+        case "tab": {
+          const { editor: r, focusCell: c, select: l } = this.getState();
+          if (r) {
+            i.preventDefault();
+            const d = r.column;
+            let h = r.id, u = this.getNextEditor(this.getRow(h), this.getColumn(d));
+            if (!u) {
+              const f = this.getNextRow(h);
+              f && (h = f.id, u = this.getNextEditor(f));
+            }
+            u && (this.in.exec("open-editor", { id: h, column: u.id }), this.in.exec("focus-cell", { row: h, column: u.id, eventSource: "key" }), l && !this.isSelected(h) && this.in.exec("select-row", { id: h }));
+          } else c && this.in.exec("focus-cell", { eventSource: "key" });
+          break;
+        }
+        case "shift+tab": {
+          const { editor: r, focusCell: c, select: l } = this.getState();
+          if (r) {
+            i.preventDefault();
+            const d = r.column;
+            let h = r.id, u = this.getPrevEditor(this.getRow(h), this.getColumn(d));
+            if (!u) {
+              const f = this.getPrevRow(h);
+              f && (h = f.id, u = this.getPrevEditor(f));
+            }
+            u && (this.in.exec("open-editor", { id: h, column: u.id }), this.in.exec("focus-cell", { row: h, column: u.id, eventSource: "key" }), l && !this.isSelected(h) && this.in.exec("select-row", { id: h }));
+          } else c && this.in.exec("focus-cell", { eventSource: "key" });
+          break;
+        }
+        case "escape": {
+          const { editor: r } = this.getState();
+          r && (this.in.exec("close-editor", { ignore: true }), this.in.exec("focus-cell", { row: r.id, column: r.column, eventSource: "key" }));
+          break;
+        }
+        case "f2": {
+          const { editor: r, focusCell: c } = this.getState();
+          !r && c && this.in.exec("open-editor", { id: c.row, column: c.column });
+          break;
+        }
+        case "enter": {
+          const { focusCell: r, tree: c } = this.getState();
+          if (!a && c && r && this.getColumn(r.column).treetoggle) {
+            const l = this.getRow(r.row);
+            if (!l.data) return;
+            this.in.exec(l.open ? "close-row" : "open-row", { id: r.row, nested: true });
+          }
+          break;
+        }
+        case "home": {
+          const { editor: r, focusCell: c } = this.getState();
+          if (!r && c) {
+            i.preventDefault();
+            const l = this._getFirstVisibleColumn()?.id;
+            this.in.exec("focus-cell", { row: c.row, column: l, eventSource: "key" });
+          }
+          break;
+        }
+        case "ctrl+home": {
+          const { editor: r, focusCell: c, flatData: l, select: d } = this.getState();
+          if (!r && c) {
+            i.preventDefault();
+            const h = l[0]?.id, u = this._getFirstVisibleColumn()?.id;
+            h && u && (this.in.exec("focus-cell", { row: h, column: u, eventSource: "key" }), d && !this.isSelected(h) && this.in.exec("select-row", { id: h }));
+          }
+          break;
+        }
+        case "end": {
+          const { editor: r, focusCell: c } = this.getState();
+          if (!r && c) {
+            i.preventDefault();
+            const l = this._getLastVisibleColumn()?.id, d = c.row;
+            this.in.exec("focus-cell", { row: d, column: l, eventSource: "key" });
+          }
+          break;
+        }
+        case "ctrl+end": {
+          const { editor: r, focusCell: c, flatData: l, select: d } = this.getState();
+          if (!r && c) {
+            i.preventDefault();
+            const h = l.at(-1).id, u = this._getLastVisibleColumn()?.id;
+            h && u && (this.in.exec("focus-cell", { row: h, column: u, eventSource: "key" }), d && !this.isSelected(h) && this.in.exec("select-row", { id: h }));
+          }
+          break;
+        }
+        case "ctrl+z": {
+          this.in.exec("undo", {});
+          break;
+        }
+        case "ctrl+y": {
+          this.in.exec("redo", {});
+          break;
+        }
+      }
+    }), t.on("scroll", (s) => {
+      const { _columns: i, split: a, _sizes: r, flatData: c, dynamic: l } = this.getState();
+      let d = -1, h = -1, u = 0;
+      if (s.column) {
+        d = 0;
+        const f = i.findIndex((g) => g.id == s.column);
+        u = i[f].width;
+        for (let g = a.left ?? 0; g < f; g++) {
+          const p = i[g];
+          p.hidden || (d += p.width);
+        }
+      }
+      if (s.row && !l) {
+        const f = c.findIndex((g) => g.id === s.row);
+        f >= 0 && (h = r.rowHeight * f);
+      }
+      this.setState({ scroll: { top: h, left: d, width: u, height: r.rowHeight } });
+    }), t.on("print", (s) => {
+      const i = re$2(s);
+      this.setState({ _print: i }), this.setStateAsync({ _print: null });
+    }), t.on("undo", () => {
+      this._historyManager?.handleUndo();
+    }), t.on("redo", () => {
+      this._historyManager?.handleRedo();
+    }), this.initOnce();
+  }
+  getXlsxWorker(e) {
+    if (!this._xlsxWorker) {
+      const n = window.URL.createObjectURL(new Blob([`importScripts('${e}');`], { type: "text/javascript" }));
+      this._xlsxWorker = new Promise((t) => {
+        const s = new Worker(n);
+        s.addEventListener("message", (i) => {
+          i.data.type === "init" && t(s);
+        });
+      });
+    }
+    return this._xlsxWorker;
+  }
+  initOnce() {
+    const e = { sortMarks: {}, _filterIds: null, data: [], filterValues: {}, scroll: null, editor: null, focusCell: null, _print: null, history: { undo: 0, redo: 0 } };
+    this._router.init(e);
+  }
+  init(e) {
+    e.hasOwnProperty("_skin") && !e._skin && (e._skin = xe()), e.columns && e.columns.forEach((n) => {
+      n.options && (n.optionsMap = new Map(n.options.map((t) => [t.id, t.label])));
+    }), b(this.getState().data, e.data) || (e.tree ? (this._branches = { 0: { data: e.data } }, e.data = this.normalizeTreeRows(e.data)) : e.data = this.normalizeRows(e.data), this.setState({ _filterIds: null, filterValues: {}, sortMarks: {} }), this._historyManager && this._historyManager.resetHistory()), A() && (e.tree && (e.undo = false), e.split?.right && (e.split.right = 0)), e.undo && !this._historyManager && (this._historyManager = new ue(this.in, this.getState.bind(this), this.setState.bind(this))), this._router.init({ ...e });
+  }
+  setState(e, n) {
+    return this._router.setState(e, n);
+  }
+  setStateAsync(e) {
+    this._router.setStateAsync(e);
+  }
+  getRow(e) {
+    const { tree: n } = this.getState();
+    return n ? this._branches[e] : this.getState().data.find((t) => t.id == e);
+  }
+  getRowIndex(e, n) {
+    return n || (n = this.getState().flatData), n.findIndex((t) => t.id == e);
+  }
+  getNextRow(e) {
+    const n = this.getState().flatData, t = this.getRowIndex(e, n);
+    return n[t + 1];
+  }
+  getPrevRow(e) {
+    const n = this.getState().flatData, t = this.getRowIndex(e, n);
+    return n[t - 1];
+  }
+  getColumn(e) {
+    return this.getState().columns.find((n) => n.id == e);
+  }
+  getNextColumn(e, n) {
+    const t = this.getState()._columns, s = t.findIndex((i) => i.id == e);
+    return n ? this._getFirstVisibleColumn(s + 1) : t[s + 1];
+  }
+  getPrevColumn(e, n) {
+    const t = this.getState()._columns, s = t.findIndex((i) => i.id == e);
+    return n ? this._getLastVisibleColumn(s - 1) : t[s - 1];
+  }
+  _getFirstVisibleColumn(e) {
+    const n = this.getState()._columns;
+    let t = e ?? 0;
+    for (; t < n.length && (n[t]?.hidden || n[t]?.collapsed); ) t++;
+    return n[t];
+  }
+  _getLastVisibleColumn(e) {
+    const n = this.getState()._columns;
+    let t = e ?? n.length - 1;
+    for (; t < n.length && (n[t]?.hidden || n[t]?.collapsed); ) t--;
+    return n[t];
+  }
+  isCellEditable(e, n) {
+    const { editor: t, hidden: s } = n;
+    return !t || s ? false : typeof t == "function" ? t(e, n) : true;
+  }
+  getNextEditor(e, n) {
+    let t = this.getState().columns;
+    if (n) {
+      const s = t.findIndex((i) => i.id == n.id);
+      t = t.slice(s + 1);
+    }
+    return t.find((s) => this.isCellEditable(e, s));
+  }
+  getPrevEditor(e, n) {
+    let t = this.getState().columns;
+    if (n) {
+      const s = t.findLastIndex((i) => i.id == n.id);
+      t = t.slice(0, s);
+    }
+    return t.findLast((s) => this.isCellEditable(e, s));
+  }
+  toggleBranch(e, n, t) {
+    let s = this._branches[e], { data: i } = this.getState();
+    if (i = [...i], e !== 0) {
+      s = { ...s, open: n };
+      const a = this.updateTreeRow(s);
+      s.$parent === 0 && (i = a);
+    }
+    t && s.data?.length && s.data.forEach((a) => {
+      const r = this.toggleKids(a, n, t);
+      e === 0 && (i = r);
+    }), this.setState({ data: i });
+  }
+  toggleKids(e, n, t) {
+    e = { ...e, open: n };
+    const s = this.updateTreeRow(e);
+    return t && e.data?.length && e.data.forEach((i) => {
+      this.toggleKids(i, n, t);
+    }), s;
+  }
+  updateTreeRow(e) {
+    const n = e.id;
+    this._branches[n] = e;
+    const t = this._branches[e.$parent], s = t.data.findIndex((i) => i.id == n);
+    return t.data = [...t.data], t.data[s] = e, t.data;
+  }
+  isSelected(e) {
+    return this.getState().selectedRows.indexOf(e) !== -1;
+  }
+  findAndRemove(e, n) {
+    for (let t = 0; t < e.length; t++) {
+      if (e[t].id == n) return e.splice(t, 1)[0];
+      if (e[t].data) {
+        const s = [...e[t].data], i = this.findAndRemove(s, n);
+        if (i) return e[t] = { ...e[t], data: s }, i;
+      }
+    }
+    return null;
+  }
+  insertItem(e, n, t, s) {
+    for (let i = 0; i < e.length; i++) {
+      if (e[i].id == n) {
+        const a = e[i], r = s === "before" ? i : i + 1;
+        if (a.data) {
+          if (s === "before") {
+            const c = i > 0 ? e[i - 1] : null;
+            return c?.data && c.open ? e[i - 1] = { ...c, data: [...c.data, t] } : e.splice(r, 0, t), true;
+          } else if (a.open) return e[i] = { ...a, data: [t, ...a.data] }, true;
+        }
+        return e.splice(r, 0, t), true;
+      }
+      if (e[i].data && (e[i] = { ...e[i], data: [...e[i].data] }, this.insertItem(e[i].data, n, t, s))) return true;
+    }
+    return false;
+  }
+  moveItem(e, n, t, s) {
+    const i = [...t], a = this.findAndRemove(i, e);
+    return this.insertItem(i, n, a, s), i;
+  }
+  copyColumns(e) {
+    const n = [];
+    return e.forEach((t) => {
+      const s = { ...t };
+      this.copyHeaderFooter(s, "header"), this.copyHeaderFooter(s, "footer"), n.push(s);
+    }), n;
+  }
+  copyHeaderFooter(e, n) {
+    let t = e[n];
+    t = Array.isArray(t) ? [...t] : [t], t.forEach((s, i) => {
+      t[i] = typeof s == "string" ? { text: s } : { ...s };
+    }), e[n] = t;
+  }
+  setCollapsibleColumns(e, n, t) {
+    let s = e.header;
+    for (let i = 0; i < s.length; i++) {
+      const a = s[i];
+      if (a.collapsible && a.collapsed) {
+        if (a.collapsible !== "first") {
+          e.collapsed = true, e.width = 36, a.vertical = true;
+          const c = s.length - i;
+          s = s.slice(0, i + 1), s[i].rowspan = c;
+        }
+        const r = a.colspan;
+        if (r) {
+          const c = s[i + 1];
+          let l = 1;
+          c && c.colspan && !c.collapsed && (l = c.colspan);
+          for (let d = l; d < r; d++) {
+            const h = t[n + d];
+            h && (h.hidden = true);
+          }
+        }
+      }
+    }
+  }
+  normalizeColumns(e, n, t, s, i) {
+    const a = e[n];
+    a.width || (a.width = a.flexgrow ? 17 : i.columnWidth), a._colindex = n + 1;
+    const r = a[t], c = i[`${t}RowHeights`];
+    for (let l = 0; l < s; l++) {
+      const d = r[l];
+      d.id = a.id, l === r.length - 1 && (d.rowspan = d.rowspan ? Math.min(d.rowspan, s - l) : s - l);
+      for (let h = 1; h < d.rowspan; h++) {
+        r.splice(l + h, 0, { _hidden: true });
+        for (let u = 1; u < d.colspan; u++) e[n + u][t].splice(l + h, 0, {});
+      }
+      if (d.rowspan) {
+        const h = (d.rowspan === s ? c : c.slice(l, d.rowspan + l)).reduce((u, f) => u + f, 0);
+        d.height = h, l + d.rowspan != s && d.height--;
+      }
+      if (d.colspan) {
+        let h = a.width, u = a.flexgrow || 0;
+        const f = d.colspan;
+        for (let g = 1; g < f; g++) {
+          const p = e[n + g];
+          p && (p.hidden ? d.colspan -= 1 : p.flexgrow ? u += p.flexgrow : h += p.width || i.columnWidth), u ? d.flexgrow = u : d.width = h;
+        }
+      } else d.width = a.width, d.flexgrow = a.flexgrow;
+      t === "header" && d.filter && typeof d.filter == "string" && (d.filter = { type: d.filter });
+    }
+    r.length > s && (r.length = s), a[t] = r;
+  }
+  normalizeRows(e) {
+    return e.forEach((n) => {
+      n.id || (n.id = E());
+    }), e;
+  }
+  normalizeTreeRows(e, n, t) {
+    return e.forEach((s) => {
+      s.id || (s.id = E()), s.$level = n || 0, s.$parent = t || 0, this._branches[s.id] = s, s.data && (s.data.length ? (s.$count = s.data.length, this.normalizeTreeRows(s.data, s.$level + 1, s.id)) : (delete s.data, delete s.$count, delete s.open));
+    }), e;
+  }
+  sortTree(e, n) {
+    e.sort(n), e.forEach((t) => {
+      t.data && this.sortTree(t.data, n);
+    });
+  }
+  filterTree(e, n, t) {
+    return e.forEach((s) => {
+      n(s) && t.push(s.id), s.data && this.filterTree(s.data, n, t);
+    }), t;
+  }
+  flattenRows(e, n, t) {
+    const s = n;
+    return e.forEach((i) => {
+      (!t || t.includes(i.id)) && s.push(i), i.data?.length && i.open !== false && this.flattenRows(i.data, s, t);
+    }), s;
+  }
+  createFilter(e) {
+    const { _columns: n } = this.getState(), t = [];
+    for (const s in e) {
+      const { config: i, type: a } = n.find((c) => c.id == s).header.find((c) => c.filter).filter, r = e[s];
+      t.push((c) => i?.handler ? i.handler(c[s], r) : be(a)(c[s], r));
+    }
+    return (s) => {
+      for (let i = 0; i < t.length; i++) if (!t[i](s)) return false;
+      return true;
+    };
+  }
+  normalizeSizes(e, n, t, s, i) {
+    const a = L(e, "header", t, n.headerHeight, i), r = L(e, "footer", s, n.footerHeight, i), c = a.reduce((d, h) => d + h, 0), l = r.reduce((d, h) => d + h, 0);
+    return { ...n, headerRowHeights: a, footerRowHeights: r, headerHeight: c, footerHeight: l };
+  }
+}
+let ke = (/* @__PURE__ */ new Date()).valueOf();
+function E() {
+  return "temp://" + ke++;
+}
+function Ce(o, e = "data-id") {
+  let n = o;
+  for (!n.tagName && o.target && (n = o.target); n; ) {
+    if (n.getAttribute && n.getAttribute(e)) return n;
+    n = n.parentNode;
+  }
+  return null;
+}
+(/* @__PURE__ */ new Date()).valueOf();
+function Re(o, { keys: e, exec: n }) {
+  for (const s in e) {
+    const i = s.toLowerCase().replace(/ /g, "");
+    i !== s && (e[i] = e[s]);
+  }
+  function t(s) {
+    let i = s.code.replace("Key", "").toLowerCase();
+    i === " " && (i = "space");
+    const a = `${s.ctrlKey || s.metaKey ? "ctrl+" : ""}${s.shiftKey ? "shift+" : ""}${s.altKey ? "alt+" : ""}${i.replace(/^key/, "")}`, r = e[a];
+    if (typeof r < "u") {
+      const c = s.target.tagName === "INPUT" || s.target.tagName === "TEXTAREA" || Ce(s.target, "data-header-id")?.classList.contains("wx-filter") || !!s.target.closest(".wx-cell.wx-editor");
+      typeof r == "function" ? r({ key: a, event: s, node: o, isInput: c }) : r && n({ key: a, event: s, node: o, isInput: c });
+    }
+  }
+  return o.addEventListener("keydown", t), { destroy: () => {
+    o.removeEventListener("keydown", t);
+  } };
+}
+function Ee(o, e) {
+  let n = null;
+  e.scroll.subscribe((t) => {
+    if (!t || t === n) return;
+    n = t;
+    const { left: s, top: i, height: a, width: r } = t, c = e.getHeight(), l = e.getWidth(), d = e.getScrollMargin();
+    if (i >= 0) {
+      const h = o.scrollTop;
+      i < h ? o.scrollTop = i : i + a > h + c && (o.scrollTop = i - c + a);
+    }
+    if (s >= 0) {
+      const h = o.scrollLeft;
+      s < h ? o.scrollLeft = s : s + r > h + l - d && (o.scrollLeft = s - l + r + d);
+    }
+  });
+}
+function getID(node) {
+  const id3 = node.getAttribute("data-id");
+  const numId = parseInt(id3);
+  return isNaN(numId) || numId.toString() != id3 ? id3 : numId;
+}
+function getOffset(node, relative, ev) {
+  const box = node.getBoundingClientRect();
+  const base = relative.querySelector(".wx-body").getBoundingClientRect();
+  return {
+    top: box.top - base.top,
+    left: box.left - base.left,
+    dt: box.bottom - ev.clientY,
+    db: ev.clientY - box.top
+  };
+}
+function checkSource(node) {
+  return node && node.getAttribute("data-context-id");
+}
+const SHIFT = 5;
+function reorder(node, config) {
+  let source, clone, sid;
+  let x2, y2, base, detail;
+  let touched, touchTimer;
+  function down(event) {
+    x2 = event.clientX;
+    y2 = event.clientY;
+    base = {
+      ...getOffset(source, node, event),
+      y: config.getTask(sid).$y
+    };
+    document.body.style.userSelect = "none";
+  }
+  function handleTouchstart(event) {
+    source = locate(event);
+    if (!checkSource(source)) return;
+    sid = getID(source);
+    touchTimer = setTimeout(() => {
+      touched = true;
+      if (config && config.touchStart) config.touchStart();
+      down(event.touches[0]);
+    }, 500);
+    node.addEventListener("touchmove", handleTouchmove);
+    node.addEventListener("contextmenu", handleContext);
+    window.addEventListener("touchend", handleTouchend);
+  }
+  function handleContext(event) {
+    if (touched || touchTimer) {
+      event.preventDefault();
+      return false;
+    }
+  }
+  function handleMousedown(event) {
+    if (event.which !== 1) return;
+    source = locate(event);
+    if (!checkSource(source)) return;
+    sid = getID(source);
+    node.addEventListener("mousemove", handleMousemove);
+    window.addEventListener("mouseup", handleMouseup);
+    down(event);
+  }
+  function end(full) {
+    node.removeEventListener("mousemove", handleMousemove);
+    node.removeEventListener("touchmove", handleTouchmove);
+    document.body.removeEventListener("mouseup", handleMouseup);
+    document.body.removeEventListener("touchend", handleTouchend);
+    document.body.style.userSelect = "";
+    if (full) {
+      node.removeEventListener("mousedown", handleMousedown);
+      node.removeEventListener("touchstart", handleTouchstart);
+    }
+  }
+  function move(event) {
+    const dx = event.clientX - x2;
+    const dy = event.clientY - y2;
+    if (!clone) {
+      if (Math.abs(dx) < SHIFT && Math.abs(dy) < SHIFT) return;
+      if (config && config.start) {
+        if (config.start({ id: sid, e: event }) === false) return;
+      }
+      clone = source.cloneNode(true);
+      clone.style.pointerEvents = "none";
+      clone.classList.add("wx-reorder-task");
+      clone.style.position = "absolute";
+      clone.style.left = base.left + "px";
+      clone.style.top = base.top + "px";
+      source.style.visibility = "hidden";
+      source.parentNode.insertBefore(clone, source);
+    }
+    if (clone) {
+      const top = Math.round(Math.max(0, base.top + dy));
+      if (config && config.move) {
+        if (config.move({ id: sid, top, detail }) === false) return;
+      }
+      const task = config.getTask(sid);
+      const y3 = task.$y;
+      if (!base.start && base.y == y3) return up();
+      base.start = true;
+      base.y = task.$y - 4;
+      clone.style.top = top + "px";
+      const targetNode = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+      );
+      const target = locate(targetNode);
+      if (target && target !== source) {
+        const tid = getID(target);
+        const box = target.getBoundingClientRect();
+        const line = box.top + box.height / 2;
+        const after = event.clientY + base.db > line && target.nextElementSibling !== source;
+        const before = event.clientY - base.dt < line && target.previousElementSibling !== source;
+        if (detail?.after == tid || detail?.before == tid) {
+          detail = null;
+        } else if (after) {
+          detail = { id: sid, after: tid };
+        } else if (before) {
+          detail = { id: sid, before: tid };
+        }
+      }
+    }
+  }
+  function handleMousemove(event) {
+    move(event);
+  }
+  function handleTouchmove(event) {
+    if (touched) {
+      event.preventDefault();
+      move(event.touches[0]);
+    } else if (touchTimer) {
+      clearTimeout(touchTimer);
+      touchTimer = null;
+    }
+  }
+  function handleTouchend() {
+    touched = null;
+    if (touchTimer) {
+      clearTimeout(touchTimer);
+      touchTimer = null;
+    }
+    up();
+  }
+  function handleMouseup() {
+    up();
+  }
+  function up() {
+    if (source) {
+      source.style.visibility = "";
+    }
+    if (clone) {
+      clone.parentNode.removeChild(clone);
+      if (config && config.end) config.end({ id: sid, top: base.top });
+    }
+    sid = source = clone = base = detail = null;
+    end();
+  }
+  if (node.style.position !== "absolute") node.style.position = "relative";
+  node.addEventListener("mousedown", handleMousedown);
+  node.addEventListener("touchstart", handleTouchstart);
+  return {
+    destroy() {
+      end(true);
+    }
+  };
+}
+const wt = {
+  grid: {
+    "Add before": "Add before",
+    "Add after": "Add after",
+    Copy: "Copy",
+    Delete: "Delete"
+  }
+};
+function K$2(s, e) {
+  return s.map((t) => {
+    const n = e(t);
+    return t.data && t.data.length && (n.data = K$2(t.data, e)), n;
+  });
+}
+function q$1(s, e) {
+  const t = [];
+  return s.forEach((n) => {
+    if (n.data) {
+      const c = q$1(n.data, e);
+      c.length && t.push({ ...n, data: c });
+    } else
+      e(n) && t.push(n);
+  }), t;
+}
+let W2 = 1;
+function G(s) {
+  return K$2(s, (e) => {
+    const t = { ...e, id: e.id || W2++ };
+    return t.type && (t.comp = t.type), t;
+  });
+}
+const U$1 = {};
+function J(s) {
+  return U$1[s] || s;
+}
+function rt(s, e) {
+  U$1[s] = e;
+}
+function _$1({ onClick: s, onShow: e, option: t }) {
+  const n = Pt$2.useRef(null), c = Pt$2.useCallback(() => {
+    e(t.data ? t.id : false, n.current);
+  }, [e, t]), f = Pt$2.useMemo(() => t && t.comp ? J(t.comp) : null, [t]);
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      ref: n,
+      className: `wx-cDCz9rZQ wx-option ${t.css || ""}`,
+      "data-id": t.id,
+      onMouseEnter: c,
+      onClick: s,
+      children: [
+        t.icon ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-cDCz9rZQ wx-icon ${t.icon}` }) : null,
+        t.comp ? f ? /* @__PURE__ */ jsxRuntime.jsx(f, { item: t, option: t }) : null : /* @__PURE__ */ jsxRuntime.jsxs("span", { className: "wx-cDCz9rZQ wx-value", children: [
+          " ",
+          t.text,
+          " "
+        ] }),
+        t.subtext ? /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-cDCz9rZQ wx-subtext", children: t.subtext }) : null,
+        t.data ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-cDCz9rZQ wx-sub-icon wxi-angle-right" }) : null
+      ]
+    }
+  );
+}
+function H$1({
+  options: s,
+  left: e = 0,
+  top: t = 0,
+  at: n = "bottom",
+  parent: c = null,
+  mount: f = null,
+  context: x2 = null,
+  css: d = "",
+  onClick: u
+}) {
+  const [m, w] = Pt$2.useState(-1e4), [h, C2] = Pt$2.useState(-1e4), [g, r] = Pt$2.useState(20), [l, k2] = Pt$2.useState(), P2 = Pt$2.useRef(null), [Q2, z2] = Pt$2.useState(false), [R2, A2] = Pt$2.useState(null), b2 = Pt$2.useCallback(() => {
+    const o = calculatePosition(P2.current, c, n, e, t);
+    o && (w(o.x), C2(o.y), r(o.z), k2(o.width));
+  }, [c, n, e, t]);
+  Pt$2.useEffect(() => {
+    f && f(b2);
+  }, []);
+  const a = Pt$2.useCallback(() => {
+    z2(false);
+  }, []), D2 = Pt$2.useCallback(() => {
+    u && u({ action: null, option: null });
+  }, [u]), M2 = Pt$2.useCallback((o, O2) => {
+    z2(o), A2(O2);
+  }, []), y2 = Pt$2.useMemo(() => G(s), [s]);
+  return Pt$2.useEffect(() => {
+    b2();
+  }, [c, b2]), Pt$2.useEffect(() => {
+    if (P2.current)
+      return clickOutside(P2.current, { callback: D2, modal: true }).destroy;
+  }, [D2]), /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      ref: P2,
+      "data-wx-menu": "true",
+      className: `wx-XMmAGqVx wx-menu ${d}`,
+      style: {
+        position: "absolute",
+        top: h + "px",
+        left: m + "px",
+        width: l,
+        zIndex: g
+      },
+      onMouseLeave: a,
+      children: y2.map((o) => /* @__PURE__ */ jsxRuntime.jsxs(Pt$2.Fragment, { children: [
+        o.comp === "separator" ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-XMmAGqVx wx-separator" }) : /* @__PURE__ */ jsxRuntime.jsx(
+          _$1,
+          {
+            option: o,
+            onShow: M2,
+            onClick: (O2) => {
+              if (!o.data && !O2.defaultPrevented) {
+                const X2 = { context: x2, action: o, option: o, event: O2 };
+                o.handler && o.handler(X2), u && u(X2), O2.stopPropagation();
+              }
+            }
+          }
+        ),
+        o.data && Q2 === o.id ? /* @__PURE__ */ jsxRuntime.jsx(
+          H$1,
+          {
+            css: d,
+            options: o.data,
+            at: "right-overlap",
+            parent: R2,
+            context: x2,
+            onClick: u
+          }
+        ) : null
+      ] }, o.id))
+    }
+  );
+}
+const V = Pt$2.forwardRef(function(e, t) {
+  const {
+    options: n,
+    at: c = "bottom",
+    resolver: f = null,
+    dataKey: x2 = "contextId",
+    filter: d = null,
+    css: u = "",
+    children: m,
+    onClick: w
+  } = e, [h, C2] = Pt$2.useState(null), [g, r] = Pt$2.useState(null), [l, k2] = Pt$2.useState(0), [P2, Q2] = Pt$2.useState(0), z2 = Pt$2.useMemo(() => h !== null && d ? q$1(n, (a) => d(a, h)) : n, [h, d, n]), R2 = Pt$2.useCallback(
+    (a) => {
+      r(null), w && w(a);
+    },
+    [w]
+  ), A2 = Pt$2.useCallback((a, D2) => {
+    let M2 = null;
+    for (; a && a.dataset && !M2; )
+      M2 = a.dataset[D2], a = a.parentNode;
+    return M2 ? id(M2) : null;
+  }, []), b2 = Pt$2.useCallback(
+    (a, D2) => {
+      if (!a) {
+        r(null);
+        return;
+      }
+      if (a.defaultPrevented) return;
+      const M2 = a.target;
+      if (M2 && M2.dataset && M2.dataset.menuIgnore) return;
+      k2(a.clientX + 1), Q2(a.clientY + 1);
+      let y2 = typeof D2 < "u" ? D2 : A2(M2, x2);
+      f && (y2 = f(y2, a), !y2) || (C2(y2), r(M2), a.preventDefault());
+    },
+    [x2, A2, f]
+  );
+  return Pt$2.useImperativeHandle(t, () => ({ show: b2 }), [b2]), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    m ? /* @__PURE__ */ jsxRuntime.jsx("span", { onClick: b2, "data-menu-ignore": "true", children: typeof m == "function" ? m() : m }) : null,
+    g ? /* @__PURE__ */ jsxRuntime.jsx(jt$1, { children: /* @__PURE__ */ jsxRuntime.jsx(
+      H$1,
+      {
+        css: u,
+        at: c,
+        top: P2,
+        left: l,
+        parent: g,
+        context: h,
+        onClick: R2,
+        options: z2
+      },
+      g
+    ) }) : null
+  ] });
+});
+Pt$2.forwardRef(function(e, t) {
+  const { options: n, at: c = "bottom", css: f = "", children: x2, onClick: d } = e, [u, m] = Pt$2.useState(null);
+  function w(l) {
+    m(null), d && d(l);
+  }
+  const h = Pt$2.useCallback((l) => {
+    m(l.target), l.preventDefault();
+  }, []);
+  Pt$2.useImperativeHandle(t, () => ({ show: h }), [h]);
+  function C2(l) {
+    let k2 = l.target;
+    for (; !k2.dataset.menuIgnore; )
+      m(k2), k2 = k2.parentNode;
+  }
+  const g = Pt$2.useRef(0), r = Pt$2.useRef(u);
+  return Pt$2.useEffect(() => {
+    r.current !== u && (g.current += 1, r.current = u);
+  }, [u]), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx("span", { onClick: C2, "data-menu-ignore": "true", children: x2 }),
+    u ? /* @__PURE__ */ jsxRuntime.jsx(jt$1, { children: /* @__PURE__ */ jsxRuntime.jsx(
+      H$1,
+      {
+        css: f,
+        at: c,
+        parent: u,
+        options: n,
+        onClick: w
+      },
+      g.current
+    ) }) : null
+  ] });
+});
+const ut$1 = Pt$2.forwardRef(function(e, t) {
+  const {
+    options: n,
+    at: c = "bottom",
+    resolver: f = null,
+    dataKey: x2 = "contextId",
+    filter: d = null,
+    css: u = "",
+    children: m
+  } = e, w = e.onClick ?? e.onclick, h = Pt$2.useRef(null), C2 = Pt$2.useCallback((g, r) => {
+    h.current.show(g, r);
+  }, []);
+  return Pt$2.useImperativeHandle(
+    t,
+    () => ({
+      show: C2
+    }),
+    [C2]
+  ), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    m ? /* @__PURE__ */ jsxRuntime.jsx("span", { onContextMenu: C2, "data-menu-ignore": "true", children: m }) : null,
+    /* @__PURE__ */ jsxRuntime.jsx(
+      V,
+      {
+        css: u,
+        at: c,
+        options: n,
+        resolver: f,
+        dataKey: x2,
+        filter: d,
+        ref: h,
+        onClick: w
+      }
+    )
+  ] });
+});
+var is_array = Array.isArray;
+var define_property = Object.defineProperty;
+function run_all(arr) {
+  for (var i = 0; i < arr.length; i++) {
+    arr[i]();
+  }
+}
+var node_env = globalThis.process?.env?.NODE_ENV;
+var dev_fallback_default = node_env && !node_env.toLowerCase().startsWith("prod");
+function rune_outside_svelte(rune) {
+  if (dev_fallback_default) {
+    const error = new Error(`rune_outside_svelte
+The \`${rune}\` rune is only available inside \`.svelte\` and \`.svelte.js/ts\` files
+https://svelte.dev/e/rune_outside_svelte`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/rune_outside_svelte`);
+  }
+}
+var micro_tasks = [];
+function run_micro_tasks() {
+  var tasks = micro_tasks;
+  micro_tasks = [];
+  run_all(tasks);
+}
+function queue_micro_task(fn2) {
+  if (micro_tasks.length === 0 && true) {
+    var tasks = micro_tasks;
+    queueMicrotask(() => {
+      if (tasks === micro_tasks) run_micro_tasks();
+    });
+  }
+  micro_tasks.push(fn2);
+}
+function without_reactive_context(fn2) {
+  try {
+    return fn2();
+  } finally {
+  }
+}
+function create_event(event_name, dom, handler, options = {}) {
+  function target_handler(event2) {
+    if (!options.capture) {
+      handle_event_propagation.call(dom, event2);
+    }
+    if (!event2.cancelBubble) {
+      return without_reactive_context(() => {
+        return handler?.call(this, event2);
+      });
+    }
+  }
+  if (event_name.startsWith("pointer") || event_name.startsWith("touch") || event_name === "wheel") {
+    queue_micro_task(() => {
+      dom.addEventListener(event_name, target_handler, options);
+    });
+  } else {
+    dom.addEventListener(event_name, target_handler, options);
+  }
+  return target_handler;
+}
+function on(element2, type, handler, options = {}) {
+  var target_handler = create_event(type, element2, handler, options);
+  return () => {
+    element2.removeEventListener(type, target_handler, options);
+  };
+}
+var last_propagated_event = null;
+function handle_event_propagation(event2) {
+  var handler_element = this;
+  var owner_document = (
+    /** @type {Node} */
+    handler_element.ownerDocument
+  );
+  var event_name = event2.type;
+  var path = event2.composedPath?.() || [];
+  var current_target = (
+    /** @type {null | Element} */
+    path[0] || event2.target
+  );
+  last_propagated_event = event2;
+  var path_idx = 0;
+  var handled_at = last_propagated_event === event2 && event2.__root;
+  if (handled_at) {
+    var at_idx = path.indexOf(handled_at);
+    if (at_idx !== -1 && (handler_element === document || handler_element === /** @type {any} */
+    window)) {
+      event2.__root = handler_element;
+      return;
+    }
+    var handler_idx = path.indexOf(handler_element);
+    if (handler_idx === -1) {
+      return;
+    }
+    if (at_idx <= handler_idx) {
+      path_idx = at_idx;
+    }
+  }
+  current_target = /** @type {Element} */
+  path[path_idx] || event2.target;
+  if (current_target === handler_element) return;
+  define_property(event2, "currentTarget", {
+    configurable: true,
+    get() {
+      return current_target || owner_document;
+    }
+  });
+  try {
+    var throw_error;
+    var other_errors = [];
+    while (current_target !== null) {
+      var parent_element = current_target.assignedSlot || current_target.parentNode || /** @type {any} */
+      current_target.host || null;
+      try {
+        var delegated = current_target["__" + event_name];
+        if (delegated != null && (!/** @type {any} */
+        current_target.disabled || // DOM could've been updated already by the time this is reached, so we check this as well
+        // -> the target could not have been disabled because it emits the event in the first place
+        event2.target === current_target)) {
+          if (is_array(delegated)) {
+            var [fn2, ...data2] = delegated;
+            fn2.apply(current_target, [event2, ...data2]);
+          } else {
+            delegated.call(current_target, event2);
+          }
+        }
+      } catch (error) {
+        if (throw_error) {
+          other_errors.push(error);
+        } else {
+          throw_error = error;
+        }
+      }
+      if (event2.cancelBubble || parent_element === handler_element || parent_element === null) {
+        break;
+      }
+      current_target = parent_element;
+    }
+    if (throw_error) {
+      for (let error of other_errors) {
+        queueMicrotask(() => {
+          throw error;
+        });
+      }
+      throw throw_error;
+    }
+  } finally {
+    event2.__root = handler_element;
+    delete event2.currentTarget;
+  }
+}
+if (dev_fallback_default) {
+  let throw_rune_error = function(rune) {
+    if (!(rune in globalThis)) {
+      let value;
+      Object.defineProperty(globalThis, rune, {
+        configurable: true,
+        // eslint-disable-next-line getter-return
+        get: () => {
+          if (value !== void 0) {
+            return value;
+          }
+          rune_outside_svelte(rune);
+        },
+        set: (v2) => {
+          value = v2;
+        }
+      });
+    }
+  };
+  throw_rune_error("$state");
+  throw_rune_error("$effect");
+  throw_rune_error("$derived");
+  throw_rune_error("$inspect");
+  throw_rune_error("$props");
+  throw_rune_error("$bindable");
+}
+var env = {
+  addEvent: on
+};
+const te$1 = Pt$2.createContext(null);
+function fn(n, e) {
+  const t = new ResizeObserver((r) => {
+    requestAnimationFrame(() => e(r[0].contentRect));
+  });
+  return t.observe(n.parentNode), {
+    destroy() {
+      t.disconnect();
+    }
+  };
+}
+const dt = 5, hn = 700;
+function gn(n) {
+  return id(n.getAttribute("data-id"));
+}
+function Ie(n) {
+  const e = n.getBoundingClientRect(), t = document.body, r = e.top + t.scrollTop - t.clientTop || 0, c = e.left + t.scrollLeft - t.clientLeft || 0;
+  return {
+    y: Math.round(r),
+    x: Math.round(c),
+    width: n.offsetWidth,
+    height: n.offsetHeight
+  };
+}
+function Ge(n, e) {
+  const t = Ie(e);
+  return { x: n.clientX - t.x, y: n.clientY - t.y };
+}
+function pn(n, e) {
+  const t = e.current;
+  let r = null, c, p, d = false, w = false;
+  const a = document.createElement("DIV");
+  a.className = "wx-drag-zone", a.setAttribute("tabindex", -1);
+  function g() {
+    clearTimeout(c), c = null;
+  }
+  function s(b2) {
+    const W3 = locate(b2);
+    W3 && (r = {
+      container: a,
+      sourceNode: b2.target,
+      from: gn(W3),
+      pos: Ge(b2, n)
+    }, p = r.pos, u(b2));
+  }
+  function u(b2) {
+    if (!r) return;
+    const W3 = r.pos = Ge(b2, n);
+    if (!d) {
+      if (!w && !b2?.target?.getAttribute("draggable-data") && Math.abs(p.x - W3.x) < dt && Math.abs(p.y - W3.y) < dt)
+        return;
+      if (L2(b2) === false) return A2();
+    }
+    if (w) {
+      const Q2 = window.scrollX || document.documentElement.scrollLeft || document.body.scrollLeft, B2 = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
+      r.targetNode = document.elementFromPoint(
+        b2.pageX - Q2,
+        b2.pageY - B2
+      );
+    } else r.targetNode = b2.target;
+    t.move && t.move(b2, r), a.style.left = -(r.offset ? r.offset.x : 0) + "px", a.style.top = r.pos.y + (r.offset ? r.offset.y : 0) + "px";
+  }
+  function x2(b2) {
+    a.parentNode && a.parentNode.removeChild(a), a.innerHTML = "", d && t.end && t.end(b2, r), r = p = null, A2();
+  }
+  function N2(b2) {
+    t.getReorder && !t.getReorder() || b2.button === 0 && (D2(b2), window.addEventListener("mousemove", C2), window.addEventListener("mouseup", l), s(b2));
+  }
+  function C2(b2) {
+    u(b2);
+  }
+  function l(b2) {
+    x2(b2);
+  }
+  function y2(b2) {
+    if (t.getReorder && !t.getReorder()) return;
+    c = setTimeout(() => {
+      w = true, s(b2.touches[0]);
+    }, hn), D2(b2);
+    function W3() {
+      c && g(), b2.target.removeEventListener("touchmove", f), b2.target.removeEventListener("touchend", W3), x2(b2);
+    }
+    b2.target.addEventListener("touchmove", f), b2.target.addEventListener("touchend", W3), n.addEventListener("contextmenu", v2);
+  }
+  function f(b2) {
+    d ? (b2.preventDefault(), u(b2.touches[0])) : c && g();
+  }
+  function v2(b2) {
+    if (d || c)
+      return b2.preventDefault(), false;
+  }
+  function m(b2) {
+    b2.preventDefault();
+  }
+  function D2(b2) {
+    if (!t.getDraggableInfo) return;
+    const { hasDraggable: W3 } = t.getDraggableInfo();
+    (!W3 || b2.target.getAttribute("draggable-data")) && (document.body.style.userSelect = "none", document.body.style.webkitUserSelect = "none");
+  }
+  function L2(b2) {
+    if (d = true, t.start) {
+      if (t.start(b2, r) === false) return false;
+      n.appendChild(a), document.body.style.cursor = "move";
+    }
+  }
+  function A2(b2) {
+    d = w = false, document.body.style.cursor = "", document.body.style.userSelect = "", document.body.style.webkitUserSelect = "", window.removeEventListener("mousemove", C2), window.removeEventListener("mouseup", l), b2 && (n.removeEventListener("mousedown", N2), n.removeEventListener("touchstart", y2), n.removeEventListener("dragstart", m));
+  }
+  return n.addEventListener("mousedown", N2), n.addEventListener("touchstart", y2), n.addEventListener("dragstart", m), {
+    destroy() {
+      A2(true);
+    }
+  };
+}
+const wn = 4e-3;
+function xn() {
+  return {
+    dirX: 0,
+    dirY: 0,
+    scrollSpeedFactor: 1
+  };
+}
+function mn(n, e, t, r) {
+  const { node: c, left: p, top: d, bottom: w, sense: a, xScroll: g, yScroll: s } = r, u = Ge(n, c);
+  t.scrollState || (t.scrollState = xn());
+  let x2 = 0, N2 = 0;
+  u.x < p + a ? x2 = -1 : u.x > e.width - a && (x2 = 1), u.y < d + Math.round(a / 2) ? N2 = -1 : u.y > e.height - w - Math.round(a / 2) && (N2 = 1), (t.scrollState.dirX !== x2 || t.scrollState.dirY !== N2) && (St(t), t.scrollState.dirX = x2, t.scrollState.dirY = N2), (g && t.scrollState.dirX !== 0 || s && t.scrollState.dirY !== 0) && yn(t, r, {
+    x: t.scrollState.dirX,
+    y: t.scrollState.dirY
+  });
+}
+function yn(n, e, t) {
+  n.autoScrollTimer || (n.autoScrollTimer = setTimeout(() => {
+    n.activeAutoScroll = setInterval(
+      vn,
+      15,
+      n,
+      e,
+      t
+    );
+  }, 250));
+}
+function St(n) {
+  n.scrollSpeedFactor = 1, n.autoScrollTimer && (n.autoScrollTimer = clearTimeout(n.autoScrollTimer), n.activeAutoScroll = clearInterval(n.activeAutoScroll));
+}
+function vn(n, e, t) {
+  const { x: r, y: c } = t;
+  n.scrollSpeedFactor += wn, r !== 0 && Cn(n, e, r), c !== 0 && bn(n, e, c);
+}
+function bn(n, e, t) {
+  const r = e.node.scrollTop;
+  Rt(
+    r + Math.round(e.sense / 3) * n.scrollSpeedFactor * t,
+    "scrollTop",
+    e
+  );
+}
+function Cn(n, e, t) {
+  const r = e.node.scrollLeft;
+  Rt(
+    r + Math.round(e.sense / 3) * n.scrollSpeedFactor * t,
+    "scrollLeft",
+    e
+  );
+}
+function Rt(n, e, t) {
+  t.node[e] = n;
+}
+function Sn(n) {
+  return {
+    tab: true,
+    "shift+tab": true,
+    arrowup: true,
+    arrowdown: true,
+    arrowright: true,
+    arrowleft: true,
+    enter: true,
+    escape: true,
+    f2: true,
+    home: true,
+    end: true,
+    "ctrl+home": true,
+    "ctrl+end": true,
+    "ctrl+z": n.undo,
+    "ctrl+y": n.undo
+  };
+}
+function Ve$1(n, e, t, r, c, p) {
+  const d = {};
+  return n && (d.width = `${n}px`, d.minWidth = `${n}px`), e && (d.flexGrow = e), p && (d.height = `${p}px`), t && (d.position = "sticky", t.left && (d.left = `${r}px`), t.right && (d.right = `${c}px`)), d;
+}
+function Nt(n, e, t) {
+  let r = "";
+  if (n.fixed)
+    for (const c in n.fixed)
+      r += n.fixed[c] === -1 ? "wx-shadow " : "wx-fixed ";
+  return r += e.rowspan > 1 ? "wx-rowspan " : "", r += e.colspan > 1 ? "wx-colspan " : "", r += e.vertical ? "wx-vertical " : "", r += t ? t(n) + " " : "", r;
+}
+function Rn(n) {
+  const {
+    row: e,
+    column: t,
+    cellStyle: r = null,
+    columnStyle: c = null,
+    children: p,
+    reorder: d
+  } = n, [w, a] = useWritableProp(n.focusable), g = Pt$2.useContext(te$1), s = useStore(g, "focusCell"), u = Pt$2.useMemo(
+    () => Ve$1(
+      t.width,
+      t.flexgrow,
+      t.fixed,
+      t.left,
+      t.right
+    ),
+    [t.width, t.flexgrow, t.fixed, t.left, t.right]
+  );
+  function x2(m, D2) {
+    let L2 = "wx-cell";
+    return L2 += t.fixed ? " " + (t.fixed === -1 ? "wx-shadow" : "wx-fixed") : "", L2 += m ? " " + m(t) : "", L2 += D2 ? " " + D2(e, t) : "", L2 += t.treetoggle ? " wx-tree-cell" : "", L2;
+  }
+  const N2 = Pt$2.useMemo(
+    () => x2(c, r),
+    [c, r, t, e]
+  ), C2 = Pt$2.useMemo(() => typeof t.draggable == "function" ? t.draggable(e, t) !== false : t.draggable, [t, e]), l = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    const m = s?.row === e.id && s?.column === t.id;
+    l.current && w && m && l.current.focus();
+  }, [s, w, e.id, t.id]);
+  const y2 = Pt$2.useCallback(() => {
+    w && !s && g.exec("focus-cell", {
+      row: e.id,
+      column: t.id,
+      eventSource: "focus"
+    });
+  }, [g, w, s, e.id, t.id]);
+  Pt$2.useEffect(() => () => {
+    w && s && (g.exec("focus-cell", { eventSource: "destroy" }), a(false));
+  }, [g, a]);
+  const f = Pt$2.useMemo(() => {
+    const m = t.fixed && t.fixed.left === -1 || t.fixed.right === -1, D2 = t.fixed && t.fixed.right;
+    return [
+      N2,
+      m ? "wx-shadow" : "",
+      D2 ? "wx-fixed-right" : ""
+    ].filter(Boolean).join(" ");
+  }, [N2, t]), v$1 = t.cell;
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: "wx-TSCaXsGV " + f,
+      ref: l,
+      onFocus: y2,
+      style: u,
+      "data-row-id": e.id,
+      "data-col-id": t.id,
+      tabIndex: w ? "0" : "-1",
+      role: "gridcell",
+      "aria-colindex": t._colindex,
+      "aria-readonly": t.editor ? void 0 : true,
+      children: [
+        d && t.draggable ? C2 ? /* @__PURE__ */ jsxRuntime.jsx(
+          "i",
+          {
+            "draggable-data": "true",
+            className: "wx-TSCaXsGV wx-draggable wxi-drag"
+          }
+        ) : /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-TSCaXsGV wx-draggable-stub" }) : null,
+        t.treetoggle ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+          /* @__PURE__ */ jsxRuntime.jsx("span", { style: { marginLeft: `${e.$level * 28}px` } }),
+          e.$count ? /* @__PURE__ */ jsxRuntime.jsx(
+            "i",
+            {
+              "data-action": "toggle-row",
+              className: `wx-TSCaXsGV wx-table-tree-toggle wxi-menu-${e.open !== false ? "down" : "right"}`
+            }
+          ) : null
+        ] }) : null,
+        v$1 ? /* @__PURE__ */ jsxRuntime.jsx(
+          v$1,
+          {
+            api: g,
+            row: e,
+            column: t,
+            onAction: ({ action: m, data: D2 }) => g.exec(m, D2)
+          }
+        ) : p ? p() : v(e, t)
+      ]
+    }
+  );
+}
+function ut(n, e) {
+  let t, r;
+  function c(w) {
+    t = w.clientX, n.style.opacity = 1, document.body.style.cursor = "ew-resize", document.body.style.userSelect = "none", window.addEventListener("mousemove", p), window.addEventListener("mouseup", d), e && e.down && e.down(n);
+  }
+  function p(w) {
+    r = w.clientX - t, e && e.move && e.move(r);
+  }
+  function d() {
+    n.style.opacity = "", document.body.style.cursor = "", document.body.style.userSelect = "", e && e.up && e.up(r), window.removeEventListener("mousemove", p), window.removeEventListener("mouseup", d);
+  }
+  return n.addEventListener("mousedown", c), {
+    destroy() {
+      n.removeEventListener("mousedown", c);
+    }
+  };
+}
+function Nn({ filter: n, column: e, action: t, filterValue: r }) {
+  function c({ value: p }) {
+    t({ value: p, key: e.id });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    de$3,
+    {
+      ...n.config ?? {},
+      value: r,
+      onChange: c
+    }
+  );
+}
+function Dn({ filter: n, column: e, action: t, filterValue: r }) {
+  const c = Pt$2.useContext(te$1), p = useStore(c, "flatData"), d = Pt$2.useMemo(
+    () => n?.config?.options || e?.options || a(),
+    [n, e, p]
+  ), w = Pt$2.useMemo(() => n?.config?.template, [n]);
+  function a() {
+    const u = [];
+    return p.forEach((x2) => {
+      const N2 = S(x2, e);
+      u.includes(N2) || u.push(N2);
+    }), u.map((x2) => ({ id: x2, label: x2 }));
+  }
+  function g({ value: u }) {
+    t({ value: u, key: e.id });
+  }
+  function s(u) {
+    u.key !== "Tab" && u.preventDefault();
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { style: { width: "100%" }, onKeyDown: s, children: /* @__PURE__ */ jsxRuntime.jsx(
+    Pt$1,
+    {
+      placeholder: "",
+      clear: true,
+      ...n?.config ?? {},
+      options: d,
+      value: r,
+      onChange: g,
+      children: (u) => w ? w(u) : u.label
+    }
+  ) });
+}
+const Ln = {
+  text: Nn,
+  richselect: Dn
+};
+function En({ filter: n, column: e }) {
+  const t = Pt$2.useContext(te$1), r = useStore(t, "filterValues");
+  function c(d) {
+    t.exec("filter-rows", d);
+  }
+  const p = Pt$2.useMemo(() => Ln[n.type], [n.type]);
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    p,
+    {
+      filter: n,
+      column: e,
+      action: c,
+      filterValue: r[e.id]
+    }
+  );
+}
+function Tn(n) {
+  const {
+    cell: e,
+    column: t,
+    row: r,
+    lastRow: c,
+    sortRow: p,
+    columnStyle: d,
+    bodyHeight: w,
+    hasSplit: a
+  } = n, g = Pt$2.useContext(te$1), s = useStore(g, "sortMarks"), u = Pt$2.useMemo(() => s ? s[t.id] : void 0, [s, t.id]), x2 = Pt$2.useRef(), N2 = Pt$2.useCallback(
+    (T2) => {
+      x2.current = e.flexgrow ? T2.parentNode.clientWidth : e.width;
+    },
+    [e.flexgrow, e.width]
+  ), C2 = Pt$2.useCallback(
+    (T2, ee2) => {
+      g.exec("resize-column", {
+        id: e.id,
+        width: Math.max(1, (x2.current || 0) + T2),
+        inProgress: ee2
+      });
+    },
+    [g, e.id]
+  ), l = Pt$2.useCallback((T2) => C2(T2, true), [C2]), y2 = Pt$2.useCallback((T2) => C2(T2, false), [C2]), f = Pt$2.useCallback(
+    (T2) => {
+      !t.sort || e.filter || g.exec("sort-rows", { key: e.id, add: T2.ctrlKey });
+    },
+    [g, e.id, e.filter, t.sort]
+  ), v2 = Pt$2.useCallback(
+    (T2) => {
+      T2 && T2.stopPropagation(), g.exec("collapse-column", { id: e.id, row: r });
+    },
+    [g, e.id, r]
+  ), m = Pt$2.useCallback(
+    (T2) => {
+      T2.key === "Enter" && v2();
+    },
+    [v2]
+  ), D2 = Pt$2.useCallback(
+    (T2) => {
+      T2.key === "Enter" && !e.filter && f(T2);
+    },
+    [f, e.filter]
+  ), L2 = Pt$2.useMemo(
+    () => e.collapsed && t.collapsed,
+    [e.collapsed, t.collapsed]
+  ), A2 = Pt$2.useMemo(
+    () => L2 && !a && e.collapsible !== "header",
+    [L2, a, e.collapsible]
+  ), b2 = Pt$2.useMemo(
+    () => A2 ? { top: -w / 2, position: "absolute" } : {},
+    [A2, w]
+  ), W3 = Pt$2.useMemo(
+    () => Ve$1(
+      e.width,
+      e.flexgrow,
+      t.fixed,
+      t.left,
+      e.right ?? t.right,
+      e.height + (L2 && A2 ? w : 0)
+    ),
+    [
+      e.width,
+      e.flexgrow,
+      t.fixed,
+      t.left,
+      e.right,
+      t.right,
+      e.height,
+      L2,
+      A2,
+      w
+    ]
+  ), Q2 = Pt$2.useMemo(
+    () => Nt(t, e, d),
+    [t, e, d]
+  ), B2 = Pt$2.useCallback(() => Object.fromEntries(
+    Object.entries(e).filter(([T2]) => T2 !== "cell")
+  ), [e]), M2 = `wx-cell ${Q2} ${e.css || ""} wx-collapsed`, G2 = [
+    "wx-cell",
+    Q2,
+    e.css || "",
+    e.filter ? "wx-filter" : "",
+    t.fixed && t.fixed.right ? "wx-fixed-right" : ""
+  ].filter(Boolean).join(" "), z2 = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    const T2 = z2.current;
+    if (!T2) return;
+    const ee2 = ut(T2, { down: N2, move: l, up: y2 });
+    return () => {
+      typeof ee2 == "function" && ee2();
+    };
+  }, [N2, l, y2, ut]), L2 ? /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-RsQD74qC " + M2,
+      style: W3,
+      role: "button",
+      "aria-label": `Expand column ${e.text || ""}`,
+      "aria-expanded": !e.collapsed,
+      tabIndex: 0,
+      onKeyDown: m,
+      onClick: v2,
+      "data-header-id": t.id,
+      children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-RsQD74qC wx-text", style: b2, children: e.text || "" })
+    }
+  ) : /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: "wx-RsQD74qC " + G2,
+      style: W3,
+      onClick: f,
+      "data-header-id": t.id,
+      tabIndex: !e._hidden && t.sort && !e.filter ? 0 : void 0,
+      role: "columnheader",
+      "aria-colindex": e._colindex,
+      "aria-colspan": e.colspan > 1 ? e.colspan : void 0,
+      "aria-rowspan": e.rowspan > 1 ? e.rowspan : void 0,
+      "aria-sort": !u?.order || e.filter ? "none" : u?.order === "asc" ? "ascending" : "descending",
+      onKeyDown: D2,
+      children: [
+        e.collapsible ? /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            className: "wx-RsQD74qC wx-collapse",
+            role: "button",
+            "aria-label": e.collapsed ? "Expand column" : "Collapse column",
+            "aria-expanded": !e.collapsed,
+            tabIndex: 0,
+            onKeyDown: m,
+            onClick: v2,
+            children: /* @__PURE__ */ jsxRuntime.jsx(
+              "i",
+              {
+                className: `wx-RsQD74qC wxi-angle-${e.collapsed ? "down" : "right"}`
+              }
+            )
+          }
+        ) : null,
+        e.cell ? (() => {
+          const T2 = e.cell;
+          return /* @__PURE__ */ jsxRuntime.jsx(
+            T2,
+            {
+              api: g,
+              cell: B2(),
+              column: t,
+              row: r,
+              onAction: ({ action: ee2, data: Re2 }) => g.exec(ee2, Re2)
+            }
+          );
+        })() : e.filter ? /* @__PURE__ */ jsxRuntime.jsx(En, { filter: e.filter, column: t }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-RsQD74qC wx-text", children: e.text || "" }),
+        t.resize && c && !e._hidden ? /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            className: "wx-RsQD74qC wx-grip",
+            role: "presentation",
+            "aria-label": "Resize column",
+            ref: z2,
+            onClick: (T2) => T2.stopPropagation(),
+            children: /* @__PURE__ */ jsxRuntime.jsx("div", {})
+          }
+        ) : null,
+        p ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-RsQD74qC wx-sort", children: u ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+          typeof u.index < "u" ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-RsQD74qC wx-order", children: u.index + 1 }) : null,
+          /* @__PURE__ */ jsxRuntime.jsx(
+            "i",
+            {
+              className: `wx-RsQD74qC wxi-arrow-${u.order === "asc" ? "up" : "down"}`
+            }
+          )
+        ] }) : null }) : null
+      ]
+    }
+  );
+}
+function $n({ cell: n, column: e, row: t, columnStyle: r }) {
+  const c = Pt$2.useContext(te$1), p = Pt$2.useMemo(
+    () => Ve$1(
+      n?.width,
+      n?.flexgrow,
+      e?.fixed,
+      e?.left,
+      n?.right ?? e?.right,
+      n?.height
+    ),
+    [
+      n?.width,
+      n?.flexgrow,
+      e?.fixed,
+      e?.left,
+      n?.right,
+      e?.right,
+      n?.height
+    ]
+  ), d = Pt$2.useMemo(
+    () => Nt(e, n, r),
+    [e, n, r]
+  ), w = Pt$2.useCallback(() => Object.fromEntries(
+    Object.entries(n || {}).filter(([g]) => g !== "cell")
+  ), [n]), a = `wx-6Sdi3Dfd wx-cell ${d || ""} ${n?.css || ""}` + (e?.fixed && e?.fixed.right ? " wx-fixed-right" : "");
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: a, style: p, children: !e?.collapsed && !n?.collapsed ? n?.cell ? Pt$2.createElement(n.cell, {
+    api: c,
+    cell: w(),
+    column: e,
+    row: t,
+    onAction: ({ action: g, data: s }) => c.exec(g, s)
+  }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-6Sdi3Dfd wx-text", children: n?.text || "" }) : null });
+}
+function ft({
+  deltaLeft: n,
+  contentWidth: e,
+  columns: t,
+  type: r = "header",
+  columnStyle: c,
+  bodyHeight: p
+}) {
+  const d = Pt$2.useContext(te$1), w = useStore(d, "_sizes"), a = useStore(d, "split"), g = Pt$2.useMemo(() => w?.[`${r}RowHeights`], [w, r]), s = Pt$2.useMemo(() => {
+    let l = [];
+    if (t && t.length) {
+      const y2 = t[0][r].length;
+      for (let f = 0; f < y2; f++) {
+        let v2 = 0;
+        l.push([]), t.forEach((m, D2) => {
+          const L2 = { ...m[r][f] };
+          if (v2 || l[f].push(L2), L2.colspan > 1) {
+            if (v2 = L2.colspan - 1, !A() && m.right) {
+              let A2 = m.right;
+              for (let b2 = 1; b2 < L2.colspan; b2++)
+                A2 -= t[D2 + b2].width;
+              L2.right = A2;
+            }
+          } else v2 && v2--;
+        });
+      }
+    }
+    return l;
+  }, [t, r]), u = Pt$2.useMemo(() => a?.left || a?.right, [a]);
+  function x2(l) {
+    return t.find((y2) => y2.id === l);
+  }
+  function N2(l, y2) {
+    let f = y2;
+    return l.rowspan && (f += l.rowspan - 1), f === s.length - 1;
+  }
+  function C2(l, y2, f) {
+    if (!f.sort) return false;
+    for (let v2 = s.length - 1; v2 >= 0; v2--) {
+      const m = f.header[v2];
+      if (!m.filter && !m._hidden) return y2 === v2;
+    }
+    return N2(l, y2);
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: `wx-sAsPVaUK wx-${r}`,
+      style: { paddingLeft: `${n}px`, width: `${e}px` },
+      role: "rowgroup",
+      children: s.map((l, y2) => /* @__PURE__ */ jsxRuntime.jsx(
+        "div",
+        {
+          className: r === "header" ? "wx-sAsPVaUK wx-h-row" : "wx-sAsPVaUK wx-f-row",
+          style: { height: `${g?.[y2]}px`, display: "flex" },
+          role: "row",
+          children: l.map((f) => {
+            const v2 = x2(f.id);
+            return r === "header" ? /* @__PURE__ */ jsxRuntime.jsx(
+              Tn,
+              {
+                cell: f,
+                columnStyle: c,
+                column: v2,
+                row: y2,
+                lastRow: N2(f, y2),
+                bodyHeight: p,
+                sortRow: C2(f, y2, v2),
+                hasSplit: u
+              },
+              f.id
+            ) : /* @__PURE__ */ jsxRuntime.jsx(
+              $n,
+              {
+                cell: f,
+                columnStyle: c,
+                column: x2(f.id),
+                row: y2
+              },
+              f.id
+            );
+          })
+        },
+        y2
+      ))
+    }
+  );
+}
+function kn({ overlay: n }) {
+  const e = Pt$2.useContext(te$1);
+  function t(c) {
+    return typeof c == "function";
+  }
+  const r = n;
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-1ty666CQ wx-overlay", children: t(n) ? /* @__PURE__ */ jsxRuntime.jsx(r, { onAction: ({ action: c, data: p }) => e.exec(c, p) }) : n });
+}
+function Hn(n) {
+  const { actions: e, editor: t } = n, [r, c] = Pt$2.useState(t?.value || ""), p = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    p.current && p.current.focus();
+  }, []);
+  function d() {
+    p.current && (c(p.current.value), e.updateValue(p.current.value));
+  }
+  function w({ key: a }) {
+    a === "Enter" && e.save();
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "input",
+    {
+      className: "wx-e7Ao5ejY wx-text",
+      onInput: d,
+      onKeyDown: w,
+      ref: p,
+      type: "text",
+      value: r
+    }
+  );
+}
+function Mn({ actions: n, editor: e, onAction: t }) {
+  const [r, c] = Pt$2.useState(e?.value), [p, d] = Pt$2.useState(e?.renderedValue), [w, a] = Pt$2.useState(e?.options || []), g = Pt$2.useMemo(() => e?.config?.template, [e]), s = Pt$2.useMemo(() => e?.config?.cell, [e]), u = Pt$2.useMemo(() => (w || []).findIndex((v2) => v2.id === r), [w, r]), x2 = Pt$2.useRef(null), N2 = Pt$2.useRef(null), C2 = Pt$2.useCallback(
+    (v2) => {
+      x2.current = v2.navigate, N2.current = v2.keydown, x2.current(u);
+    },
+    [u, x2]
+  ), l = Pt$2.useCallback(
+    (v2) => {
+      const m = v2?.target?.value ?? "";
+      d(m);
+      const D2 = m ? (e?.options || []).filter(
+        (L2) => (L2.label || "").toLowerCase().includes(m.toLowerCase())
+      ) : e?.options || [];
+      a(D2), D2.length ? x2.current(-1 / 0) : x2.current(null);
+    },
+    [e]
+  ), y2 = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    y2.current && y2.current.focus();
+  }, []), Pt$2.useEffect(() => {
+    c(e?.value), d(e?.renderedValue), a(e?.options || []);
+  }, [e]);
+  const f = Pt$2.useCallback(
+    ({ id: v2 }) => {
+      n.updateValue(v2), n.save();
+    },
+    [n]
+  );
+  return /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      "input",
+      {
+        className: "wx-0UYfSd1x wx-input",
+        ref: y2,
+        value: p ?? "",
+        onChange: l,
+        onKeyDown: (v2) => N2.current ? N2.current(v2, u) : void 0
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsx(
+      ue$2,
+      {
+        items: w,
+        onReady: C2,
+        onSelect: f,
+        children: ({ option: v2 }) => g ? g(v2) : s ? /* @__PURE__ */ jsxRuntime.jsx(s, { data: v2, onAction: t }) : v2.label
+      }
+    )
+  ] });
+}
+function An({ actions: n, editor: e, onAction: t }) {
+  const [r] = Pt$2.useState(() => e.value || /* @__PURE__ */ new Date()), [c] = Pt$2.useState(() => e.config?.template), [p] = Pt$2.useState(() => e.config?.cell);
+  function d({ value: a }) {
+    n.updateValue(a), n.save();
+  }
+  const w = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    w.current && w.current.focus(), typeof window < "u" && window.getSelection && window.getSelection().removeAllRanges();
+  }, []), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        className: "wx-lNWNYUb6 wx-value",
+        ref: w,
+        tabIndex: 0,
+        onClick: () => n.cancel(),
+        onKeyDown: (a) => a.preventDefault(),
+        children: c ? c(r) : p ? /* @__PURE__ */ jsxRuntime.jsx(p, { data: e.value, onAction: t }) : /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-lNWNYUb6 wx-text", children: e.renderedValue })
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsx(te$4, { width: "auto", children: /* @__PURE__ */ jsxRuntime.jsx(
+      Xe$1,
+      {
+        value: r,
+        onChange: d,
+        buttons: e.config?.buttons
+      }
+    ) })
+  ] });
+}
+function In(n) {
+  const { actions: e, editor: t } = n, r = n.onAction ?? n.onaction, c = t.config || {}, [p] = Pt$2.useState(
+    t.options.find((l) => l.id === t.value)
+  ), [d] = Pt$2.useState(t.value), [w] = Pt$2.useState(t.options), a = Pt$2.useMemo(
+    () => w.findIndex((l) => l.id === d),
+    [w, d]
+  );
+  function g({ id: l }) {
+    e.updateValue(l), e.save();
+  }
+  let s;
+  const [u, x2] = Pt$2.useState();
+  function N2(l) {
+    s = l.navigate, x2(() => l.keydown), s(a);
+  }
+  const C2 = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    C2.current && C2.current.focus(), typeof window < "u" && window.getSelection && window.getSelection().removeAllRanges();
+  }, []), /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        ref: C2,
+        className: "wx-ywGRk611 wx-value",
+        tabIndex: 0,
+        onClick: () => e.cancel(),
+        onKeyDown: (l) => {
+          u(l, a), l.preventDefault();
+        },
+        children: c.template ? c.template(p) : c.cell ? (() => {
+          const l = c.cell;
+          return /* @__PURE__ */ jsxRuntime.jsx(l, { data: p, onAction: r });
+        })() : /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-ywGRk611 wx-text", children: t.renderedValue })
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsx(ue$2, { items: w, onReady: N2, onSelect: g, children: ({ option: l }) => c.template ? c.template(l) : c.cell ? (() => {
+      const y2 = c.cell;
+      return /* @__PURE__ */ jsxRuntime.jsx(y2, { data: l, onAction: r });
+    })() : l.label })
+  ] });
+}
+const Vn = {
+  text: Hn,
+  combo: Mn,
+  datepicker: An,
+  richselect: In
+};
+function zn({ column: n, row: e }) {
+  const t = Pt$2.useContext(te$1), r = useStore(t, "editor"), c = Pt$2.useCallback(
+    (C2, l) => {
+      t.exec("close-editor", { ignore: C2 }), l && t.exec("focus-cell", {
+        ...l,
+        eventSource: "click"
+      });
+    },
+    [t]
+  ), p = Pt$2.useCallback(
+    (C2) => {
+      const l = C2 ? null : { row: r?.id, column: r?.column };
+      c(false, l);
+    },
+    [r, c]
+  ), d = Pt$2.useCallback(() => {
+    c(true, { row: r?.id, column: r?.column });
+  }, [r, c]), w = Pt$2.useCallback(
+    (C2) => {
+      t.exec("editor", { value: C2 });
+    },
+    [t]
+  ), a = Pt$2.useCallback(
+    (C2) => {
+      C2.key === "Enter" && r && d();
+    },
+    [r, d]
+  ), g = Pt$2.useMemo(
+    () => Ve$1(
+      n.width,
+      n.flexgrow,
+      n.fixed,
+      n.left,
+      n.right
+    ),
+    [n.width, n.flexgrow, n.fixed, n.left, n.right]
+  ), s = Pt$2.useMemo(() => {
+    let C2 = n.editor;
+    typeof C2 == "function" && (C2 = C2(e, n));
+    let l = typeof C2 == "string" ? C2 : C2.type;
+    return Vn[l];
+  }, [n, e]), u = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    if (!u.current) return;
+    const C2 = clickOutside(u.current, () => p(true));
+    return () => {
+      typeof C2 == "function" && C2();
+    };
+  }, [p]), Pt$2.useEffect(() => {
+    u.current && typeof g == "string" && u.current.setAttribute("style", g);
+  }, [g]);
+  const x2 = typeof e.$parent < "u" ? "gridcell" : "cell", N2 = typeof e.$parent < "u" ? !n.editor : void 0;
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-8l724t2g wx-cell wx-editor",
+      ref: u,
+      style: typeof g == "object" && g !== null ? g : void 0,
+      role: x2,
+      "aria-readonly": N2,
+      tabIndex: -1,
+      onClick: (C2) => C2.stopPropagation(),
+      onDoubleClick: (C2) => C2.stopPropagation(),
+      onKeyDown: a,
+      children: s ? /* @__PURE__ */ jsxRuntime.jsx(
+        s,
+        {
+          editor: r,
+          actions: { save: p, cancel: d, updateValue: w },
+          onAction: ({ action: C2, data: l }) => t.exec(C2, l)
+        }
+      ) : null
+    }
+  );
+}
+function ht(n) {
+  const { columns: e, type: t, columnStyle: r } = n, c = Pt$2.useContext(te$1), { filterValues: p, _columns: d, _sizes: w } = c.getState();
+  function a(g) {
+    return r ? " " + r(g) : "";
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(jsxRuntime.Fragment, { children: e.map((g, s) => /* @__PURE__ */ jsxRuntime.jsx("tr", { children: g.map((u) => {
+    const x2 = d.find((l) => l.id == u.id), N2 = `wx-print-cell-${t}${a(x2)}${u.filter ? " wx-print-cell-filter" : ""}${u.vertical ? " wx-vertical" : ""}`, C2 = u.cell;
+    return /* @__PURE__ */ jsxRuntime.jsx(
+      "th",
+      {
+        style: styleObject(ae(u, w.columnWidth)),
+        className: "wx-Gy81xq2u " + N2,
+        rowSpan: u.rowspan,
+        colSpan: u.colspan,
+        children: C2 ? /* @__PURE__ */ jsxRuntime.jsx(
+          C2,
+          {
+            api: c,
+            cell: Object.fromEntries(
+              Object.entries(u).filter(([l]) => l !== "cell")
+            ),
+            column: x2,
+            row: s
+          }
+        ) : u.filter ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-Gy81xq2u wx-print-filter", children: le$1(p, d, u) }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-Gy81xq2u wx-text", children: u.text ?? "" })
+      },
+      u.id
+    );
+  }) }, s)) });
+}
+function Kn(n) {
+  const { columns: e, rowStyle: t, columnStyle: r, cellStyle: c, header: p, footer: d, reorder: w } = n, a = Pt$2.useContext(te$1), { flatData: g, _sizes: s } = a.getState(), u = p && ne$1(e, "header", s.headerRowHeights), x2 = d && ne$1(e, "footer", s.footerRowHeights);
+  function N2(l, y2) {
+    let f = "";
+    return f += r ? " " + r(y2) : "", f += c ? " " + c(l, y2) : "", f;
+  }
+  function C2(l, y2) {
+    return typeof y2.draggable == "function" ? y2.draggable(l, y2) !== false : y2.draggable;
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "table",
+    {
+      className: `wx-8NTMLH0z wx-print-grid ${e.some((l) => l.flexgrow) ? "wx-flex-columns" : ""}`,
+      children: [
+        p ? /* @__PURE__ */ jsxRuntime.jsx("thead", { children: /* @__PURE__ */ jsxRuntime.jsx(
+          ht,
+          {
+            columns: u,
+            type: "header",
+            columnStyle: r
+          }
+        ) }) : null,
+        /* @__PURE__ */ jsxRuntime.jsx("tbody", { children: g.map((l, y2) => /* @__PURE__ */ jsxRuntime.jsx(
+          "tr",
+          {
+            className: "wx-8NTMLH0z wx-row" + (t ? " " + t(l) : ""),
+            children: e.map(
+              (f) => f.collapsed ? null : /* @__PURE__ */ jsxRuntime.jsxs(
+                "td",
+                {
+                  className: `wx-8NTMLH0z wx-print-cell wx-cell ${N2(l, f)}`,
+                  style: styleObject(
+                    ae(f, s.columnWidth)
+                  ),
+                  children: [
+                    w && f.draggable ? /* @__PURE__ */ jsxRuntime.jsx("span", { className: "wx-8NTMLH0z wx-print-draggable", children: C2(l, f) ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-8NTMLH0z wxi-drag" }) : null }) : null,
+                    f.treetoggle ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+                      /* @__PURE__ */ jsxRuntime.jsx(
+                        "span",
+                        {
+                          style: { marginLeft: l.$level * 28 + "px" }
+                        }
+                      ),
+                      l.$count ? /* @__PURE__ */ jsxRuntime.jsx(
+                        "i",
+                        {
+                          className: `wx-8NTMLH0z wx-print-grid-tree-toggle wxi-menu-${l.open !== false ? "down" : "right"}`
+                        }
+                      ) : null
+                    ] }) : null,
+                    f.cell ? (() => {
+                      const v2 = f.cell;
+                      return /* @__PURE__ */ jsxRuntime.jsx(v2, { api: a, row: l, column: f });
+                    })() : /* @__PURE__ */ jsxRuntime.jsx("span", { children: v(l, f) })
+                  ]
+                },
+                f.id
+              )
+            )
+          },
+          y2
+        )) }),
+        d ? /* @__PURE__ */ jsxRuntime.jsx("tfoot", { children: /* @__PURE__ */ jsxRuntime.jsx(
+          ht,
+          {
+            columns: x2,
+            type: "footer",
+            columnStyle: r
+          }
+        ) }) : null
+      ]
+    }
+  );
+}
+function Pn(n) {
+  const { config: e, ...t } = n, r = Pt$2.useContext(te$1), { _skin: c, _columns: p } = r.getState(), d = Pt$2.useMemo(() => se$2(p, e), []), w = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    const a = document.body;
+    a.classList.add("wx-print");
+    const g = w.current;
+    if (!g) return;
+    const s = g.cloneNode(true);
+    a.appendChild(s);
+    const u = `@media print { @page { size: ${e.paper} ${e.mode}; }`, x2 = document.createElement("style");
+    x2.setAttribute("type", "text/css"), x2.setAttribute("media", "print"), document.getElementsByTagName("head")[0].appendChild(x2), x2.appendChild(document.createTextNode(u)), window.print(), x2.remove(), a.classList.remove("wx-print"), s.remove();
+  }, []), /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: `wx-4zwCKA7C wx-${c}-theme wx-print-container`,
+      ref: w,
+      children: d.map((a, g) => /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-4zwCKA7C wx-print-grid-wrapper", children: /* @__PURE__ */ jsxRuntime.jsx(Kn, { columns: a, ...t }) }, g))
+    }
+  );
+}
+function On(n) {
+  const {
+    header: e,
+    footer: t,
+    overlay: r,
+    multiselect: c,
+    reorder: p,
+    onreorder: d,
+    rowStyle: w,
+    columnStyle: a,
+    cellStyle: g,
+    autoRowHeight: s,
+    resize: u,
+    clientWidth: x2,
+    clientHeight: N2,
+    responsiveLevel: C2
+  } = n, l = Pt$2.useContext(te$1), y2 = useStore(l, "dynamic"), f = useStore(l, "_columns"), v2 = useStore(l, "flatData"), m = useStore(l, "split"), D2 = useStore(l, "_sizes"), [L2, A2] = useStoreWithCounter(l, "selectedRows"), b2 = useStore(l, "select"), W3 = useStore(l, "editor"), Q2 = useStore(l, "tree"), B2 = useStore(l, "focusCell"), M2 = useStore(l, "_print"), G2 = useStore(l, "undo"), [z2, T2] = Pt$2.useState(0);
+  Pt$2.useEffect(() => {
+    T2(At2());
+  }, []);
+  const [ee2, Re$12] = Pt$2.useState(0), [pe2, ze2] = Pt$2.useState(0), re2 = Pt$2.useMemo(() => (f || []).some((o) => !o.hidden && o.flexgrow), [f]), Z2 = Pt$2.useMemo(() => D2?.rowHeight || 0, [D2]), _2 = Pt$2.useRef(null), [Ke2, ye2] = Pt$2.useState(null), [se2, Ee$12] = Pt$2.useState(null), le3 = Pt$2.useMemo(() => {
+    let o = [], h = 0;
+    return m && m.left && (o = (f || []).slice(0, m.left).filter((R2) => !R2.hidden).map((R2) => ({ ...R2 })), o.forEach((R2) => {
+      R2.fixed = { left: 1 }, R2.left = h, h += R2.width;
+    }), o.length && (o[o.length - 1].fixed = { left: -1 })), { columns: o, width: h };
+  }, [m, f]), ie2 = Pt$2.useMemo(() => {
+    let o = [], h = 0;
+    if (m && m.right) {
+      o = (f || []).slice(m.right * -1).filter((R2) => !R2.hidden).map((R2) => ({ ...R2 }));
+      for (let R2 = o.length - 1; R2 >= 0; R2--) {
+        const k2 = o[R2];
+        k2.fixed = { right: 1 }, k2.right = h, h += k2.width;
+      }
+      o.length && (o[0].fixed = { right: -1 });
+    }
+    return { columns: o, width: h };
+  }, [m, f]), X2 = Pt$2.useMemo(() => {
+    const o = (f || []).slice(m?.left || 0, (f || []).length - (m?.right ?? 0)).filter((h) => !h.hidden);
+    return o.forEach((h) => {
+      h.fixed = 0;
+    }), o;
+  }, [f, m]), $2 = Pt$2.useMemo(() => (f || []).reduce((o, h) => (h.hidden || (o += h.width), o), 0), [f]), we2 = 1;
+  function U3(o, h, R2) {
+    let k2 = h, O2 = o;
+    if (X2.length) {
+      let V2 = X2.length;
+      for (let E2 = o; E2 >= 0; E2--)
+        X2[E2][R2].forEach((oe2) => {
+          oe2.colspan > 1 && E2 > o - oe2.colspan && E2 < V2 && (V2 = E2);
+        });
+      if (V2 !== X2.length && V2 < o) {
+        for (let E2 = V2; E2 < o; E2++)
+          k2 -= X2[E2].width;
+        O2 = V2;
+      }
+    }
+    return { index: O2, delta: k2 };
+  }
+  const Y2 = Pt$2.useMemo(() => {
+    let o, h, R2;
+    const k2 = ee2, O2 = ee2 + (x2 || 0);
+    let V2 = 0, E2 = 0, j2 = 0, oe2 = 0;
+    X2.forEach((fe2, Se2) => {
+      k2 > j2 && (V2 = Se2, oe2 = j2), j2 = j2 + fe2.width, O2 > j2 && (E2 = Se2 + we2);
+    });
+    const ue2 = { header: 0, footer: 0 };
+    for (let fe2 = E2; fe2 >= V2; fe2--)
+      ["header", "footer"].forEach((Se2) => {
+        X2[fe2] && X2[fe2][Se2].forEach((Kt2) => {
+          const je2 = Kt2.colspan;
+          if (je2 && je2 > 1) {
+            const rt2 = je2 - (E2 - fe2 + 1);
+            rt2 > 0 && (ue2[Se2] = Math.max(ue2[Se2], rt2));
+          }
+        });
+      });
+    const De2 = U3(V2, oe2, "header"), Ce2 = U3(V2, oe2, "footer"), Xe2 = De2.delta, Le2 = De2.index, Me2 = Ce2.delta, Ae2 = Ce2.index;
+    return re2 && $2 > (x2 || 0) ? o = h = R2 = [...le3.columns, ...X2, ...ie2.columns] : (o = [
+      ...le3.columns,
+      ...X2.slice(V2, E2 + 1),
+      ...ie2.columns
+    ], h = [
+      ...le3.columns,
+      ...X2.slice(Le2, E2 + ue2.header + 1),
+      ...ie2.columns
+    ], R2 = [
+      ...le3.columns,
+      ...X2.slice(Ae2, E2 + ue2.footer + 1),
+      ...ie2.columns
+    ]), {
+      data: o || [],
+      header: h || [],
+      footer: R2 || [],
+      d: oe2,
+      df: Me2,
+      dh: Xe2
+    };
+  }, [
+    X2,
+    le3,
+    ie2,
+    ee2,
+    x2,
+    re2,
+    $2
+  ]), ce3 = Pt$2.useMemo(
+    () => e && D2?.headerHeight || 0,
+    [e, D2]
+  ), xe2 = Pt$2.useMemo(
+    () => t && D2?.footerHeight || 0,
+    [t, D2]
+  ), he3 = Pt$2.useMemo(() => x2 && N2 ? $2 >= x2 : false, [x2, N2, $2]), Te2 = Pt$2.useMemo(() => (N2 || 0) - ce3 - xe2 - (he3 ? z2 : 0), [N2, ce3, xe2, he3, z2]), qe2 = Pt$2.useMemo(() => Math.ceil((Te2 || 0) / (Z2 || 1)) + 1, [Te2, Z2]), Pe2 = Pt$2.useRef([]), [Qe2, Dt2] = Pt$2.useState(0), [Ze2, Lt2] = Pt$2.useState(void 0), ne2 = Pt$2.useMemo(() => {
+    let o = 0, h = 0;
+    if (s) {
+      let O2 = pe2;
+      for (; O2 > 0; )
+        O2 -= Pe2.current[o] || Z2, o++;
+      h = pe2 - O2;
+      for (let V2 = Math.max(0, o - 2 - 1); V2 < o; V2++)
+        h -= Pe2.current[o - V2] || Z2;
+      o = Math.max(0, o - 2);
+    } else
+      o = Math.floor(pe2 / (Z2 || 1)), o = Math.max(0, o - 2), h = o * (Z2 || 0);
+    const R2 = y2 ? y2.rowCount : (v2 || []).length, k2 = Math.min(R2, o + (qe2 || 0) + 2);
+    return { d: h, start: o, end: k2 };
+  }, [s, pe2, Z2, y2, v2, qe2]), Oe2 = Pt$2.useMemo(() => {
+    const o = y2 ? y2.rowCount : (v2 || []).length, h = o * (Z2 || 0);
+    return s ? Qe2 + ne2.d + (o - (Ze2 || 0)) * (Z2 || 0) : h;
+  }, [
+    y2,
+    v2,
+    Z2,
+    s,
+    Qe2,
+    ne2.d,
+    Ze2
+  ]), ae2 = Pt$2.useMemo(() => x2 && N2 ? Oe2 + ce3 + xe2 >= N2 - ($2 >= (x2 || 0) ? z2 : 0) : false, [
+    x2,
+    N2,
+    Oe2,
+    ce3,
+    xe2,
+    $2,
+    z2
+  ]), me2 = Pt$2.useMemo(() => re2 && $2 <= (x2 || 0) ? (x2 || 0) - 0 - (ae2 ? z2 : 0) : $2, [re2, $2, x2, ae2, z2, he3]), We2 = Pt$2.useMemo(() => re2 && $2 <= (x2 || 0) ? x2 || 0 : me2 < (x2 || 0) ? $2 + (ae2 ? z2 : 0) : -1, [re2, $2, x2, me2, ae2, z2]), Ye2 = Pt$2.useRef({});
+  Pt$2.useEffect(() => {
+    if (y2 && (Ye2.current.start !== ne2.start || Ye2.current.end !== ne2.end)) {
+      const { start: o, end: h } = ne2;
+      Ye2.current = { start: o, end: h }, l && l.exec && l.exec("request-data", { row: { start: o, end: h } });
+    }
+  }, [y2, ne2, l]);
+  const de3 = Pt$2.useMemo(() => y2 ? v2 || [] : (v2 || []).slice(ne2.start, ne2.end), [y2, v2, ne2]), Ne2 = Pt$2.useMemo(() => (L2 || []).filter(
+    (o) => (de3 || []).some((h) => h.id === o)
+  ), [A2, de3]), _e2 = Pt$2.useMemo(() => ne2.start, [ne2.start]), Et2 = Pt$2.useCallback((o) => {
+    ze2(o.target.scrollTop), Re$12(o.target.scrollLeft);
+  }, []), Tt2 = Pt$2.useCallback((o) => {
+    o.shiftKey && o.preventDefault(), _2.current && _2.current.focus && _2.current.focus();
+  }, []), Je2 = Pt$2.useCallback(() => !!(f || []).find((o) => !!o.draggable), [f]), Fe2 = Pt$2.useRef(null), ve2 = Pt$2.useRef(null), $t2 = Pt$2.useRef({
+    dblclick: (o, h) => {
+      const R2 = { id: o, column: locateAttr(h, "data-col-id") };
+      l.exec("open-editor", R2);
+    },
+    click: (o, h) => {
+      if (Fe2.current) return;
+      const R2 = locateAttr(h, "data-col-id"), k2 = l.getState().focusCell;
+      if ((!k2 || k2.row !== o || k2.column !== R2) && l.exec("focus-cell", { row: o, column: R2, eventSource: "click" }), b2 === false) return;
+      const O2 = c && h.ctrlKey, V2 = c && h.shiftKey, E2 = l.getState().selectedRows;
+      (E2.length !== 1 || E2[0] !== o) && b2 && l.exec("select-row", { id: o, toggle: O2, range: V2 });
+    },
+    "toggle-row": (o) => {
+      const h = l.getRow(o);
+      l.exec(h.open !== false ? "close-row" : "open-row", { id: o });
+    },
+    "ignore-click": () => false
+  }), $e2 = Pt$2.useMemo(() => ({
+    top: ce3,
+    bottom: xe2,
+    left: le3.width,
+    xScroll: he3,
+    yScroll: ae2,
+    sense: s && se2 ? se2.offsetHeight : Math.max(D2?.rowHeight || 0, 40),
+    node: _2.current && _2.current.firstElementChild
+  }), [
+    ce3,
+    xe2,
+    le3.width,
+    he3,
+    ae2,
+    s,
+    se2,
+    D2
+  ]);
+  function kt2(o, h) {
+    const { container: R2, sourceNode: k2, from: O2 } = h;
+    if (Je2() && !k2.getAttribute("draggable-data"))
+      return false;
+    ye2(O2), l.getRow(O2).open && l.exec("close-row", { id: O2, nested: true });
+    const E2 = locate(k2, "data-id"), j2 = E2.cloneNode(true);
+    j2.classList.remove("wx-selected"), j2.querySelectorAll("[tabindex]").forEach((Ce2) => Ce2.setAttribute("tabindex", "-1")), R2.appendChild(j2), Ee$12(j2);
+    const oe2 = ee2 - Y2.d, ue2 = ae2 ? z2 : 0;
+    R2.style.width = Math.min(
+      (x2 || 0) - ue2,
+      re2 && $2 <= (x2 || 0) ? me2 : me2 - ue2
+    ) + oe2 + "px";
+    const De2 = Ie(E2);
+    h.offset = {
+      x: oe2,
+      y: -Math.round(De2.height / 2)
+    }, ve2.current || (ve2.current = o.clientY);
+  }
+  function Ht2(o, h) {
+    const { from: R2 } = h, k2 = h.pos, O2 = Ie(_2.current);
+    k2.x = O2.x;
+    const V2 = $e2.top;
+    if (k2.y < V2) k2.y = V2;
+    else {
+      const E2 = O2.height - (he3 && z2 > 0 ? z2 : Math.round($e2.sense / 2)) - $e2.bottom;
+      k2.y > E2 && (k2.y = E2);
+    }
+    if (_2.current.contains(h.targetNode)) {
+      const E2 = locate(h.targetNode, "data-id"), j2 = id(E2?.getAttribute("data-id"));
+      if (j2 && j2 !== R2) {
+        h.to = j2;
+        const oe2 = s ? se2?.offsetHeight : D2?.rowHeight;
+        if (pe2 === 0 || k2.y > V2 + oe2 - 1) {
+          const ue2 = E2.getBoundingClientRect(), Ce2 = Ie(se2).y, Xe2 = ue2.y, Le2 = Ce2 > Xe2 ? -1 : 1, Me2 = Le2 === 1 ? "after" : "before", Ae2 = Math.abs(l.getRowIndex(R2) - l.getRowIndex(j2)), fe2 = Ae2 !== 1 ? Me2 === "before" ? "after" : "before" : Me2;
+          if (Ae2 === 1 && (Le2 === -1 && o.clientY > ve2.current || Le2 === 1 && o.clientY < ve2.current))
+            return;
+          ve2.current = o.clientY, l.exec("move-item", {
+            id: R2,
+            target: j2,
+            mode: fe2,
+            inProgress: true
+          });
+        }
+      }
+      d && d({ event: o, context: h });
+    }
+    mn(o, O2, h, $e2);
+  }
+  function Mt2(o, h) {
+    const { from: R2, to: k2 } = h;
+    l.exec("move-item", {
+      id: R2,
+      target: k2,
+      inProgress: false
+    }), Fe2.current = setTimeout(() => {
+      Fe2.current = 0;
+    }, 1), ye2(null), Ee$12(null), ve2.current = null, St(h);
+  }
+  function At2() {
+    const o = document.createElement("div");
+    o.style.cssText = "position:absolute;left:-1000px;width:100px;padding:0px;margin:0px;min-height:100px;overflow-y:scroll;", document.body.appendChild(o);
+    const h = o.offsetWidth - o.clientWidth;
+    return document.body.removeChild(o), h;
+  }
+  const It2 = Pt$2.useMemo(() => We2 > 0 ? { width: `${We2}px` } : void 0, [We2]), et2 = Pt$2.useRef(null);
+  function Vt2() {
+    Promise.resolve().then(() => {
+      let o = 0, h = _e2;
+      const R2 = et2.current;
+      R2 && (Array.from(R2.children).forEach((k2, O2) => {
+        Pe2.current[_e2 + O2] = k2.offsetHeight, o += k2.offsetHeight, h++;
+      }), Dt2(o), Lt2(h));
+    });
+  }
+  Pt$2.useEffect(() => {
+    de3 && s && Vt2();
+  }, [de3, s, _e2]);
+  let [be2, ke2] = Pt$2.useState();
+  Pt$2.useEffect(() => {
+    if (B2 && (!b2 || !Ne2.length || Ne2.includes(B2.row)))
+      ke2({ ...B2 });
+    else if (de3.length && Y2.data.length) {
+      if (!be2 || Ne2.length && !Ne2.includes(be2.row) || de3.findIndex((o) => o.id == be2.row) === -1 || Y2.data.findIndex(
+        (o) => o.id == be2.column && !o.collapsed
+      ) === -1) {
+        const o = Ne2[0] || de3[0].id, h = Y2.data.findIndex((R2) => !R2.collapsed);
+        ke2(h !== -1 ? { row: o, column: Y2.data[h].id } : null);
+      }
+    } else ke2(null);
+  }, [B2]);
+  const tt2 = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    const o = _2.current;
+    if (!o) return;
+    const h = fn(o, u);
+    return () => {
+      typeof h == "function" && h();
+    };
+  }, [u]);
+  const nt2 = Pt$2.useRef({});
+  Object.assign(nt2.current, {
+    start: kt2,
+    move: Ht2,
+    end: Mt2,
+    getReorder: () => p,
+    getDraggableInfo: () => ({ hasDraggable: Je2() })
+  }), Pt$2.useEffect(() => {
+    const o = _2.current;
+    return o ? pn(o, nt2).destroy : void 0;
+  }, [p, _2.current]), Pt$2.useEffect(() => {
+    const o = _2.current;
+    return o ? Re(o, {
+      keys: Sn({ undo: G2 }),
+      exec: (R2) => l.exec("hotkey", R2)
+    }).destroy : void 0;
+  }, [l, G2]);
+  const He2 = Pt$2.useRef({
+    scroll: l.getReactiveState().scroll
+  });
+  He2.current.getWidth = () => (x2 || 0) - (ae2 ? z2 : 0), He2.current.getHeight = () => Te2, He2.current.getScrollMargin = () => le3.width + ie2.width, Pt$2.useEffect(() => {
+    Ee(tt2.current, He2.current);
+  }, []);
+  const ot2 = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    const o = ot2.current;
+    if (!o) return;
+    const h = [];
+    return h.push(
+      clickOutside(o, () => l.exec("focus-cell", { eventSource: "click" })).destroy
+    ), h.push(delegateClick(o, $t2.current)), () => h.forEach((R2) => R2());
+  }, []);
+  const zt2 = `wx-grid ${C2 ? `wx-responsive-${C2}` : ""}`;
+  return /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        className: "wx-4VuBwK2D " + zt2,
+        style: {
+          "--header-height": `${ce3}px`,
+          "--footer-height": `${xe2}px`,
+          "--split-left-width": `${le3.width}px`,
+          "--split-right-width": `${ie2.width}px`
+        },
+        children: /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            ref: _2,
+            className: "wx-4VuBwK2D wx-table-box",
+            style: It2,
+            role: Q2 ? "treegrid" : "grid",
+            "aria-colcount": Y2.data.length,
+            "aria-rowcount": de3.length,
+            "aria-multiselectable": Q2 && c ? true : void 0,
+            tabIndex: -1,
+            children: /* @__PURE__ */ jsxRuntime.jsxs(
+              "div",
+              {
+                ref: tt2,
+                className: "wx-4VuBwK2D wx-scroll",
+                style: {
+                  overflowX: he3 ? "scroll" : "hidden",
+                  overflowY: ae2 ? "scroll" : "hidden"
+                },
+                onScroll: Et2,
+                children: [
+                  e ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-4VuBwK2D wx-header-wrapper", children: /* @__PURE__ */ jsxRuntime.jsx(
+                    ft,
+                    {
+                      contentWidth: me2,
+                      deltaLeft: Y2.dh,
+                      columns: Y2.header,
+                      columnStyle: a,
+                      bodyHeight: Te2 - +t
+                    }
+                  ) }) : null,
+                  /* @__PURE__ */ jsxRuntime.jsxs(
+                    "div",
+                    {
+                      ref: ot2,
+                      className: "wx-4VuBwK2D wx-body",
+                      style: { width: `${me2}px`, height: `${Oe2}px` },
+                      onMouseDown: (o) => Tt2(o),
+                      children: [
+                        r ? /* @__PURE__ */ jsxRuntime.jsx(kn, { overlay: r }) : null,
+                        /* @__PURE__ */ jsxRuntime.jsx(
+                          "div",
+                          {
+                            ref: et2,
+                            className: "wx-4VuBwK2D wx-data",
+                            style: {
+                              paddingTop: `${ne2.d}px`,
+                              paddingLeft: `${Y2.d}px`
+                            },
+                            children: de3.map((o, h) => {
+                              const R2 = L2.indexOf(o.id) !== -1, k2 = Ke2 === o.id, O2 = "wx-row" + (s ? " wx-autoheight" : "") + (w ? " " + w(o) : "") + (R2 ? " wx-selected" : "") + (k2 ? " wx-inactive" : ""), V2 = s ? { minHeight: `${Z2}px` } : { height: `${Z2}px` };
+                              return /* @__PURE__ */ jsxRuntime.jsx(
+                                "div",
+                                {
+                                  className: "wx-4VuBwK2D " + O2,
+                                  "data-id": o.id,
+                                  "data-context-id": o.id,
+                                  style: V2,
+                                  role: "row",
+                                  "aria-rowindex": h,
+                                  "aria-expanded": o.open,
+                                  "aria-level": Q2 ? o.$level + 1 : void 0,
+                                  "aria-selected": Q2 ? R2 : void 0,
+                                  tabIndex: -1,
+                                  children: Y2.data.map((E2) => E2.collapsed ? /* @__PURE__ */ jsxRuntime.jsx(
+                                    "div",
+                                    {
+                                      className: "wx-4VuBwK2D wx-cell wx-collapsed"
+                                    },
+                                    E2.id
+                                  ) : W3?.id === o.id && W3.column == E2.id ? /* @__PURE__ */ jsxRuntime.jsx(zn, { row: o, column: E2 }, E2.id) : /* @__PURE__ */ jsxRuntime.jsx(
+                                    Rn,
+                                    {
+                                      row: o,
+                                      column: E2,
+                                      columnStyle: a,
+                                      cellStyle: g,
+                                      reorder: p,
+                                      focusable: be2?.row === o.id && be2?.column == E2.id
+                                    },
+                                    E2.id
+                                  ))
+                                },
+                                o.id
+                              );
+                            })
+                          }
+                        )
+                      ]
+                    }
+                  ),
+                  t && (v2 || []).length ? /* @__PURE__ */ jsxRuntime.jsx(
+                    ft,
+                    {
+                      type: "footer",
+                      contentWidth: me2,
+                      deltaLeft: Y2.df,
+                      columns: Y2.footer,
+                      columnStyle: a
+                    }
+                  ) : null
+                ]
+              }
+            )
+          }
+        )
+      }
+    ),
+    M2 ? /* @__PURE__ */ jsxRuntime.jsx(
+      Pn,
+      {
+        config: M2,
+        rowStyle: w,
+        columnStyle: a,
+        cellStyle: g,
+        header: e,
+        footer: t,
+        reorder: p
+      }
+    ) : null
+  ] });
+}
+const Wn = (n) => n.split("-").map((e) => e ? e.charAt(0).toUpperCase() + e.slice(1) : "").join(""), Jn = Pt$2.forwardRef(function({
+  data: e = [],
+  columns: t = [],
+  rowStyle: r = null,
+  columnStyle: c = null,
+  cellStyle: p = null,
+  selectedRows: d,
+  select: w = true,
+  multiselect: a = false,
+  header: g = true,
+  footer: s = false,
+  dynamic: u = null,
+  overlay: x2 = null,
+  reorder: N2 = false,
+  onReorder: C2 = null,
+  autoRowHeight: l = false,
+  sizes: y2,
+  split: f,
+  tree: v2 = false,
+  autoConfig: m = false,
+  init: D2 = null,
+  responsive: L2 = null,
+  sortMarks: A$12,
+  undo: b2 = false,
+  ...W3
+}, Q2) {
+  const B2 = Pt$2.useRef();
+  B2.current = W3;
+  const M2 = Pt$2.useMemo(() => new ve(writable), []), G2 = Pt$2.useMemo(() => M2.in, [M2]), z2 = Pt$2.useRef(null);
+  z2.current === null && (z2.current = new EventBusRouter(($2, we2) => {
+    const U3 = "on" + Wn($2);
+    B2.current && B2.current[U3] && B2.current[U3](we2);
+  }), G2.setNext(z2.current));
+  const T2 = Pt$2.useMemo(
+    () => ({
+      getState: M2.getState.bind(M2),
+      getReactiveState: M2.getReactive.bind(M2),
+      getStores: () => ({ data: M2 }),
+      exec: G2.exec,
+      setNext: ($2) => (z2.current = z2.current.setNext($2), z2.current),
+      intercept: G2.intercept.bind(G2),
+      on: G2.on.bind(G2),
+      detach: G2.detach.bind(G2),
+      getRow: M2.getRow.bind(M2),
+      getRowIndex: M2.getRowIndex.bind(M2),
+      getColumn: M2.getColumn.bind(M2)
+    }),
+    [M2, G2]
+  ), [ee2, Re2] = Pt$2.useState(0), [pe2, ze2] = Pt$2.useState(0), [re2, Z2] = Pt$2.useState(null), [_2, Ke2] = Pt$2.useState(null), ye2 = Pt$2.useMemo(() => {
+    if (m && !t.length && e.length) {
+      const $2 = e[0], we2 = [];
+      for (let U3 in $2)
+        if (U3 !== "id" && U3[0] !== "$") {
+          let Y2 = {
+            id: U3,
+            header: U3[0].toUpperCase() + U3.slice(1)
+          };
+          typeof m == "object" && (Y2 = { ...Y2, ...m }), we2.push(Y2);
+        }
+      return we2;
+    }
+    return (_2 && _2.columns) ?? t;
+  }, [m, t, e, _2]), se2 = Pt$2.useMemo(
+    () => (_2 && _2.sizes) ?? y2,
+    [_2, y2]
+  ), Ee2 = Pt$2.useCallback(
+    ($2) => {
+      if (Re2($2.width), ze2($2.height), L2) {
+        const U3 = Object.keys(L2).map(Number).sort((Y2, ce3) => Y2 - ce3).find((Y2) => $2.width <= Y2) ?? null;
+        U3 !== re2 && (Ke2(L2[U3]), Z2(U3));
+      }
+    },
+    [L2, re2]
+  ), le3 = Pt$2.useMemo(() => {
+    let $2 = !v2;
+    return A() || ($2 = true), $2 ? N2 : false;
+  }, [v2, N2]), ie2 = Pt$2.useContext(yt.theme), X2 = Pt$2.useRef(0);
+  return Pt$2.useEffect(() => {
+    if (!X2.current)
+      D2 && D2(T2);
+    else {
+      const $2 = M2.getState();
+      M2.init({
+        data: e,
+        columns: ye2,
+        split: f || $2.split,
+        sizes: se2 || $2.sizes,
+        selectedRows: d || $2.selectedRows,
+        dynamic: u,
+        tree: v2,
+        sortMarks: A$12 || $2.sortMarks,
+        undo: b2,
+        _skin: ie2,
+        _select: w
+      });
+    }
+    X2.current++;
+  }, [
+    M2,
+    e,
+    ye2,
+    f,
+    se2,
+    d,
+    u,
+    v2,
+    A$12,
+    b2,
+    ie2,
+    w,
+    D2,
+    T2
+  ]), X2.current === 0 && M2.init({
+    data: e,
+    columns: ye2,
+    split: f || { left: 0 },
+    sizes: se2 || {},
+    selectedRows: d || [],
+    dynamic: u,
+    tree: v2,
+    sortMarks: A$12 || {},
+    undo: b2,
+    _skin: ie2,
+    select: w
+  }), Pt$2.useImperativeHandle(
+    Q2,
+    () => ({
+      ...T2
+    }),
+    [T2]
+  ), /* @__PURE__ */ jsxRuntime.jsx(te$1.Provider, { value: T2, children: /* @__PURE__ */ jsxRuntime.jsx(ce$4, { words: wt, optional: true, children: /* @__PURE__ */ jsxRuntime.jsx(
+    On,
+    {
+      header: g,
+      footer: s,
+      overlay: x2,
+      rowStyle: r,
+      columnStyle: c,
+      cellStyle: p,
+      reorder: le3,
+      onReorder: C2,
+      multiselect: a,
+      autoRowHeight: l,
+      clientWidth: ee2,
+      clientHeight: pe2,
+      responsiveLevel: re2,
+      resize: Ee2
+    }
+  ) }) });
+});
+function Yn({ item: n }) {
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      tabIndex: -1,
+      role: "menuitem",
+      "aria-label": n.hidden ? `Show ${n.text} column` : `Hide ${n.text} column`,
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            className: "wx-v13lZxja wx-icon" + (n.hidden ? " wx-hidden" : ""),
+            children: /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-v13lZxja wxi-eye" })
+          }
+        ),
+        /* @__PURE__ */ jsxRuntime.jsx("span", { children: n.text })
+      ]
+    }
+  );
+}
+function eo({ columns: n = null, api: e, children: t }) {
+  Pt$2.useEffect(() => {
+    rt("table-header", Yn);
+  }, []);
+  function r(a) {
+    for (let g = a.header.length - 1; g >= 0; g--) {
+      const s = a.header[g].text;
+      if (s) return s;
+    }
+    return a.id;
+  }
+  function c(a) {
+    const g = a.action;
+    g && e.exec("hide-column", { id: g.id, mode: !g.hidden });
+  }
+  function p(a) {
+    return a;
+  }
+  const d = useStoreLater(e, "_columns"), w = Pt$2.useMemo(() => {
+    if (e) {
+      const a = Array.isArray(d) ? d : [];
+      return (n ? a.filter((s) => n[s.id]) : a).map((s) => {
+        const u = r(s);
+        return {
+          id: s.id,
+          text: u,
+          type: "table-header",
+          hidden: s.hidden
+        };
+      });
+    } else
+      return [];
+  }, [e, n, d]);
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    ut$1,
+    {
+      dataKey: "headerId",
+      options: w,
+      onClick: c,
+      at: "point",
+      resolver: p,
+      children: typeof t == "function" ? t() : t
+    }
+  );
+}
+setEnv(env);
+function TextCell({ row, column }) {
+  function getStyle(row2, col) {
+    return {
+      justifyContent: col.align,
+      paddingLeft: `${(row2.$level - 1) * 20}px`
+    };
+  }
+  const CellComponent = column && column._cell;
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-pqc08MHU wx-content", style: getStyle(row, column), children: [
+    row.data || row.lazy ? /* @__PURE__ */ jsxRuntime.jsx(
+      "i",
+      {
+        className: `wx-pqc08MHU wx-toggle-icon wxi-menu-${row.open ? "down" : "right"}`,
+        "data-action": "open-task"
+      }
+    ) : /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-pqc08MHU wx-toggle-placeholder" }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-pqc08MHU wx-text", children: CellComponent ? /* @__PURE__ */ jsxRuntime.jsx(CellComponent, { row, column }) : row.text })
+  ] });
+}
+function ActionCell({ column, cell }) {
+  const action = Pt$2.useMemo(() => column.id, [column?.id]);
+  return cell || column.id == "add-task" ? /* @__PURE__ */ jsxRuntime.jsx("div", { style: { textAlign: column.align }, children: /* @__PURE__ */ jsxRuntime.jsx(
+    "i",
+    {
+      className: "wx-9DAESAHW wx-action-icon wxi-plus",
+      "data-action": action
+    }
+  ) }) : null;
+}
+function Grid(props) {
+  const { readonly, compactMode, width: width2 = 0, display = "all", columnWidth: columnWidthProp = 0, onTableAPIChange } = props;
+  const [columnWidth, setColumnWidthProp] = useWritableProp(columnWidthProp);
+  const [tableAPI, setTableAPI] = Pt$2.useState();
+  const i18n = Pt$2.useContext(yt.i18n);
+  const _2 = Pt$2.useMemo(() => i18n.getGroup("gantt"), [i18n]);
+  const api = Pt$2.useContext(store);
+  const scrollTopVal = useStore(api, "scrollTop");
+  const cellHeightVal = useStore(api, "cellHeight");
+  const scrollTask = useStore(api, "_scrollTask");
+  const selectedVal = useStore(api, "_selected");
+  const areaVal = useStore(api, "area");
+  const rTasksVal = useStore(api, "_tasks");
+  const scalesVal = useStore(api, "_scales");
+  const columnsVal = useStore(api, "columns");
+  const sortVal = useStore(api, "_sort");
+  const durationUnitVal = useStore(api, "durationUnit");
+  const touchYRef = Pt$2.useRef(null);
+  const scrollRef = Pt$2.useRef(true);
+  const [dragTask, setDragTask] = Pt$2.useState(null);
+  const tasks = Pt$2.useMemo(() => {
+    if (!rTasksVal || !areaVal) return [];
+    return rTasksVal.slice(areaVal.start, areaVal.end);
+  }, [rTasksVal, areaVal]);
+  const execAction = Pt$2.useCallback(
+    (id3, action) => {
+      if (action === "add-task") {
+        api.exec(action, {
+          target: id3,
+          task: { text: _2("New Task") },
+          mode: "child",
+          show: true
+        });
+      } else if (action === "open-task") {
+        const task = tasks.find((a) => a.id === id3);
+        if (task?.data || task?.lazy)
+          api.exec(action, { id: id3, mode: !task.open });
+      }
+    },
+    [tasks]
+  );
+  const onClick = Pt$2.useCallback(
+    (e) => {
+      const id3 = locateID(e);
+      const action = e.target.dataset.action;
+      if (action) e.preventDefault();
+      if (id3) {
+        if (action === "add-task" || action === "open-task") {
+          execAction(id3, action);
+        } else {
+          api.exec("select-task", {
+            id: id3,
+            toggle: e.ctrlKey || e.metaKey,
+            range: e.shiftKey,
+            show: true
+          });
+        }
+      } else if (action === "add-task") {
+        execAction(null, action);
+      }
+    },
+    [api, execAction]
+  );
+  const tableRef = Pt$2.useRef(null);
+  const tableContainerRef = Pt$2.useRef(null);
+  const [gridWidth, setGridWidth] = Pt$2.useState(0);
+  const [updateFlex, setUpdateFlex] = Pt$2.useState(false);
+  Pt$2.useEffect(() => {
+    const node = tableContainerRef.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    const update = () => setGridWidth(node.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, []);
+  const lastDetailRef = Pt$2.useRef(null);
+  const reorderTasks = Pt$2.useCallback(
+    (detail) => {
+      const id3 = detail.id;
+      const { before, after } = detail;
+      const inProgress = detail.onMove;
+      let target = before || after;
+      let mode = before ? "before" : "after";
+      if (inProgress) {
+        if (mode === "after") {
+          const task = api.getTask(target);
+          if (task.data?.length && task.open) {
+            mode = "before";
+            target = task.data[0].id;
+          }
+        }
+        lastDetailRef.current = { id: id3, [mode]: target };
+      } else lastDetailRef.current = null;
+      api.exec("move-task", {
+        id: id3,
+        mode,
+        target,
+        inProgress
+      });
+    },
+    [api]
+  );
+  const scrollDelta = Pt$2.useMemo(() => areaVal?.from ?? 0, [areaVal]);
+  const headerHeight = Pt$2.useMemo(() => scalesVal?.height ?? 0, [scalesVal]);
+  const scrollX = Pt$2.useMemo(() => {
+    if (!compactMode && display !== "grid") {
+      return (columnWidth ?? 0) > (width2 ?? 0);
+    } else {
+      return (columnWidth ?? 0) > (gridWidth ?? 0);
+    }
+  }, [compactMode, display, columnWidth, width2, gridWidth]);
+  const tableStyle = Pt$2.useMemo(() => {
+    const style = {};
+    if (scrollX && display === "all" || display === "grid" && scrollX) {
+      style.width = columnWidth;
+    } else if (display === "grid") {
+      style.width = "100%";
+    }
+    return style;
+  }, [scrollX, display, columnWidth]);
+  const allTasks = Pt$2.useMemo(() => {
+    if (dragTask && !tasks.find((t) => t.id === dragTask.id)) {
+      return [...tasks, dragTask];
+    }
+    return tasks;
+  }, [tasks, dragTask]);
+  const cols = Pt$2.useMemo(() => {
+    let cols2 = (columnsVal || []).map((col) => {
+      col = { ...col };
+      const header = col.header;
+      if (typeof header === "object") {
+        const text = header.text && _2(header.text);
+        col.header = { ...header, text };
+      } else col.header = _2(header);
+      return col;
+    });
+    const ti = cols2.findIndex((c) => c.id === "text");
+    const ai = cols2.findIndex((c) => c.id === "add-task");
+    if (ti !== -1) {
+      if (cols2[ti].cell) cols2[ti]._cell = cols2[ti].cell;
+      cols2[ti].cell = TextCell;
+    }
+    if (ai !== -1) {
+      cols2[ai].cell = cols2[ai].cell || ActionCell;
+      const header = cols2[ai].header;
+      if (typeof header !== "object") cols2[ai].header = { text: header };
+      cols2[ai].header.cell = header.cell || ActionCell;
+      if (readonly) {
+        cols2.splice(ai, 1);
+      } else {
+        if (compactMode) {
+          const [actionCol] = cols2.splice(ai, 1);
+          cols2.unshift(actionCol);
+        }
+      }
+    }
+    if (cols2.length > 0) cols2[cols2.length - 1].resize = false;
+    return cols2;
+  }, [columnsVal, _2, readonly, compactMode]);
+  const basis = Pt$2.useMemo(() => {
+    if (display === "all") return `${width2}px`;
+    if (display === "grid") return "calc(100% - 4px)";
+    return cols.find((c) => c.id === "add-task") ? "50px" : "0";
+  }, [display, width2, cols]);
+  const sortMarks = Pt$2.useMemo(() => {
+    if (allTasks && sortVal?.length) {
+      const marks = {};
+      sortVal.forEach(({ key, order }, index) => {
+        marks[key] = {
+          order,
+          ...sortVal.length > 1 && { index }
+        };
+      });
+      return marks;
+    }
+    return {};
+  }, [allTasks, sortVal]);
+  const checkFlex = Pt$2.useCallback(() => {
+    return cols.some((c) => c.flexgrow && !c.hidden);
+  }, []);
+  const hasFlexCol = Pt$2.useMemo(() => {
+    return checkFlex();
+  }, [checkFlex, updateFlex]);
+  const fitColumns = Pt$2.useMemo(() => {
+    let filteredColumns = display === "chart" ? cols.filter((c) => c.id === "add-task") : cols;
+    const containerWidth = display === "all" ? width2 : gridWidth;
+    if (!hasFlexCol) {
+      let baseColumnWidth = columnWidth;
+      let forceReset = false;
+      if (cols.some((c) => c.$width)) {
+        let actualWidth = 0;
+        baseColumnWidth = cols.reduce((acc, col) => {
+          if (!col.hidden) {
+            actualWidth += col.width;
+            acc += col.$width || col.width;
+          }
+          return acc;
+        }, 0);
+        if (actualWidth > baseColumnWidth && baseColumnWidth > containerWidth)
+          forceReset = true;
+      }
+      if (forceReset || baseColumnWidth < containerWidth) {
+        let k2 = 1;
+        if (!forceReset)
+          k2 = (containerWidth - 50) / (baseColumnWidth - 50 || 1);
+        return filteredColumns.map((c) => {
+          if (c.id !== "add-task" && !c.hidden) {
+            if (!c.$width) c.$width = c.width;
+            c.width = c.$width * k2;
+          }
+          return c;
+        });
+      }
+    }
+    return filteredColumns;
+  }, [display, cols, hasFlexCol, columnWidth, width2, gridWidth]);
+  const setColumnWidth = Pt$2.useCallback(
+    (resized) => {
+      if (!checkFlex()) {
+        const newColumnWidth = fitColumns.reduce((acc, col) => {
+          if (resized && col.$width) col.$width = col.width;
+          return acc + (col.hidden ? 0 : col.width);
+        }, 0);
+        if (newColumnWidth !== columnWidth) setColumnWidthProp(newColumnWidth);
+      }
+      setUpdateFlex(true);
+      setUpdateFlex(false);
+    },
+    [checkFlex, fitColumns, columnWidth, setColumnWidthProp]
+  );
+  const adjustColumns = Pt$2.useCallback(() => {
+    const flexCols = cols.filter((c) => c.flexgrow && !c.hidden);
+    if (flexCols.length === 1)
+      cols.forEach((c) => {
+        if (c.$width && !c.flexgrow && !c.hidden) c.width = c.$width;
+      });
+  }, []);
+  const onDblClick = Pt$2.useCallback(
+    (e) => {
+      if (!readonly) {
+        const id3 = locateID(e);
+        const column = locateAttr(e, "data-col-id");
+        const columnObj = column && cols.find((c) => c.id == column);
+        if (!columnObj?.editor && id3) api.exec("show-editor", { id: id3 });
+      }
+    },
+    [api, readonly]
+    // cols is defined later; relies on latest value at call time
+  );
+  const endScroll = Pt$2.useCallback(() => {
+    scrollRef.current = false;
+  }, []);
+  const onTouchstart = Pt$2.useCallback(
+    (e) => {
+      scrollRef.current = true;
+      touchYRef.current = e.touches[0].clientY + (scrollTopVal ?? 0);
+    },
+    [scrollTopVal]
+  );
+  const onTouchmove = Pt$2.useCallback(
+    (e) => {
+      if (scrollRef.current) {
+        const delta = (touchYRef.current ?? 0) - e.touches[0].clientY;
+        api.exec("scroll-chart", { top: delta });
+        e.preventDefault();
+        return false;
+      }
+    },
+    [api]
+  );
+  const sel = Pt$2.useMemo(
+    () => Array.isArray(selectedVal) ? selectedVal.map((o) => o.id) : [],
+    [selectedVal]
+  );
+  Pt$2.useEffect(() => {
+    const handler = () => endScroll();
+    window.addEventListener("touchend", handler);
+    return () => window.removeEventListener("touchend", handler);
+  }, [endScroll]);
+  const setScrollOffset = Pt$2.useCallback(() => {
+    if (tableRef.current && allTasks !== null) {
+      const body = tableRef.current.querySelector(".wx-body");
+      if (body)
+        body.style.top = -((scrollTopVal ?? 0) - (scrollDelta ?? 0)) + "px";
+    }
+    if (tableContainerRef.current) tableContainerRef.current.scrollTop = 0;
+  }, [allTasks, scrollTopVal, scrollDelta]);
+  Pt$2.useEffect(() => {
+    if (tableRef.current) {
+      setScrollOffset();
+    }
+  }, [scrollTopVal, scrollDelta, setScrollOffset]);
+  Pt$2.useEffect(() => {
+    const tableEl = tableRef.current;
+    if (!tableEl) return;
+    const bodyEl = tableEl.querySelector(".wx-table-box .wx-body");
+    if (!bodyEl || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      setScrollOffset();
+    });
+    ro.observe(bodyEl);
+    return () => {
+      ro.disconnect();
+    };
+  }, [fitColumns, tableStyle, display, basis, allTasks, setScrollOffset]);
+  Pt$2.useEffect(() => {
+    if (!scrollTask || !tableAPI) return;
+    const { id: id3 } = scrollTask;
+    const focusCell = tableAPI.getState().focusCell;
+    if (focusCell && focusCell.row !== id3 && tableRef.current && tableRef.current.contains(document.activeElement)) {
+      tableAPI.exec("focus-cell", {
+        row: id3,
+        column: focusCell.column
+      });
+    }
+  }, [scrollTask, tableAPI]);
+  const startReorder = Pt$2.useCallback(
+    ({ id: id3 }) => {
+      if (readonly) return false;
+      if (api.getTask(id3).open) api.exec("open-task", { id: id3, mode: false });
+      const t = api.getState()._tasks.find((t2) => t2.id === id3);
+      setDragTask(t || null);
+      if (!t) return false;
+    },
+    [api, readonly]
+  );
+  const endReorder = Pt$2.useCallback(
+    ({ id: id3, top }) => {
+      if (lastDetailRef.current) {
+        reorderTasks({ ...lastDetailRef.current, onMove: false });
+      } else {
+        api.exec("drag-task", {
+          id: id3,
+          top: top + (scrollDelta ?? 0),
+          inProgress: false
+        });
+      }
+      setDragTask(null);
+    },
+    [api, reorderTasks, scrollDelta]
+  );
+  const moveReorder = Pt$2.useCallback(
+    ({ id: id3, top, detail }) => {
+      if (detail) {
+        reorderTasks({ ...detail, onMove: true });
+      }
+      api.exec("drag-task", {
+        id: id3,
+        top: top + (scrollDelta ?? 0),
+        inProgress: true
+      });
+    },
+    [api, reorderTasks, scrollDelta]
+  );
+  Pt$2.useEffect(() => {
+    const node = tableRef.current;
+    if (!node) return;
+    const action = reorder(node, {
+      start: startReorder,
+      touchStart: endScroll,
+      end: endReorder,
+      move: moveReorder,
+      getTask: api.getTask
+    });
+    return action.destroy;
+  }, [api, startReorder, endScroll, endReorder, moveReorder]);
+  const handleHotkey = Pt$2.useCallback(
+    (ev) => {
+      const { key, isInput } = ev;
+      if (!isInput && (key === "arrowup" || key === "arrowdown")) {
+        ev.eventSource = "grid";
+        api.exec("hotkey", ev);
+        return false;
+      } else if (key === "enter") {
+        const focusCell = tableAPI?.getState().focusCell;
+        if (focusCell) {
+          const { row, column } = focusCell;
+          if (column === "add-task") {
+            execAction(row, "add-task");
+          } else if (column === "text") {
+            execAction(row, "open-task");
+          }
+        }
+      }
+    },
+    [api, execAction, tableAPI]
+  );
+  const handlersStateRef = Pt$2.useRef(null);
+  const setHandlersState = () => {
+    handlersStateRef.current = {
+      setTableAPI,
+      handleHotkey,
+      sortVal,
+      api,
+      adjustColumns,
+      setColumnWidth,
+      tasks,
+      durationUnitVal,
+      onTableAPIChange
+    };
+  };
+  setHandlersState();
+  Pt$2.useEffect(() => {
+    setHandlersState();
+  }, [setTableAPI, handleHotkey, sortVal, api, adjustColumns, setColumnWidth, tasks, durationUnitVal, onTableAPIChange]);
+  const init = Pt$2.useCallback(
+    (tapi) => {
+      setTableAPI(tapi);
+      tapi.intercept("hotkey", (ev) => handlersStateRef.current.handleHotkey(ev));
+      tapi.intercept("scroll", () => false);
+      tapi.intercept("select-row", () => false);
+      tapi.intercept("sort-rows", (e) => {
+        const sortVal2 = handlersStateRef.current.sortVal;
+        const { key, add } = e;
+        const keySort = sortVal2 ? sortVal2.find((s) => s.key === key) : null;
+        let order = "asc";
+        if (keySort)
+          order = !keySort || keySort.order === "asc" ? "desc" : "asc";
+        api.exec("sort-tasks", {
+          key,
+          order,
+          add
+        });
+        return false;
+      });
+      tapi.on("resize-column", () => {
+        handlersStateRef.current.setColumnWidth(true);
+      });
+      tapi.on("hide-column", (ev) => {
+        if (!ev.mode) handlersStateRef.current.adjustColumns();
+        handlersStateRef.current.setColumnWidth();
+      });
+      tapi.intercept("update-cell", (e) => {
+        const { id: id3, column, value } = e;
+        const task = handlersStateRef.current.tasks.find((t) => t.id === id3);
+        if (task) {
+          const update = { ...task };
+          let v2 = value;
+          if (v2 && !isNaN(v2) && !(v2 instanceof Date)) v2 *= 1;
+          update[column] = v2;
+          tt(update, handlersStateRef.current.durationUnitVal, true, column);
+          api.exec("update-task", {
+            id: id3,
+            task: update
+          });
+        }
+        return false;
+      });
+      onTableAPIChange && onTableAPIChange(tapi);
+    },
+    []
+  );
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-rHj6070p wx-table-container",
+      style: { flex: `0 0 ${basis}` },
+      ref: tableContainerRef,
+      children: /* @__PURE__ */ jsxRuntime.jsx(
+        "div",
+        {
+          ref: tableRef,
+          style: tableStyle,
+          className: "wx-rHj6070p wx-table",
+          onTouchStart: onTouchstart,
+          onTouchMove: onTouchmove,
+          onClick,
+          onDoubleClick: onDblClick,
+          children: /* @__PURE__ */ jsxRuntime.jsx(
+            Jn,
+            {
+              init,
+              sizes: {
+                rowHeight: cellHeightVal,
+                headerHeight: (headerHeight ?? 0) - 1
+              },
+              rowStyle: (row) => row.$reorder ? "wx-rHj6070p wx-reorder-task" : "wx-rHj6070p",
+              columnStyle: (col) => `wx-rHj6070p wx-text-${col.align}${col.id === "add-task" ? " wx-action" : ""}`,
+              data: allTasks,
+              columns: fitColumns,
+              selectedRows: [...sel],
+              sortMarks
+            }
+          )
+        }
+      )
+    }
+  );
+}
+function CellGrid({ borders = "" }) {
+  const api = Pt$2.useContext(store);
+  const cellWidth = useStore(api, "cellWidth");
+  const cellHeight = useStore(api, "cellHeight");
+  const nodeRef = Pt$2.useRef(null);
+  const [color, setColor] = Pt$2.useState("#e4e4e4");
+  Pt$2.useEffect(() => {
+    if (typeof getComputedStyle !== "undefined" && nodeRef.current) {
+      const border = getComputedStyle(nodeRef.current).getPropertyValue(
+        "--wx-gantt-border"
+      );
+      setColor(border ? border.substring(border.indexOf("#")) : "#1d1e261a");
+    }
+  }, []);
+  const style = {
+    width: "100%",
+    height: "100%",
+    background: cellWidth != null && cellHeight != null ? `url(${Sa(cellWidth, cellHeight, color, borders)})` : void 0,
+    position: "absolute"
+  };
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { ref: nodeRef, style });
+}
+function Bars(props) {
+  const { readonly, taskTemplate: TaskTemplate, useLink, useDrag, useProgress, barOnClick, barOnDoubleClick } = props;
+  const api = Pt$2.useContext(store);
+  const [rTasksValue, rTasksCounter] = useStoreWithCounter(api, "_tasks");
+  const [rLinksValue, rLinksCounter] = useStoreWithCounter(api, "_links");
+  const areaValue = useStore(api, "area");
+  const scalesValue = useStore(api, "_scales");
+  const taskTypesValue = useStore(api, "taskTypes");
+  const baselinesValue = useStore(api, "baselines");
+  const selectedValue = useStore(api, "_selected");
+  const scrollTaskStore = useStore(api, "_scrollTask");
+  const tasks = Pt$2.useMemo(() => {
+    if (!areaValue || !Array.isArray(rTasksValue)) return [];
+    const start = areaValue.start ?? 0;
+    const end = areaValue.end ?? 0;
+    return rTasksValue.slice(start, end).map((a) => ({ ...a }));
+  }, [rTasksCounter, areaValue]);
+  const lengthUnitWidth = Pt$2.useMemo(
+    () => scalesValue.lengthUnitWidth,
+    [scalesValue]
+  );
+  const ignoreNextClickRef = Pt$2.useRef(false);
+  const [linkFrom, setLinkFrom] = Pt$2.useState(void 0);
+  const [taskMove, setTaskMove] = Pt$2.useState(null);
+  const progressFromRef = Pt$2.useRef(null);
+  const [touched, setTouched] = Pt$2.useState(void 0);
+  const touchTimerRef = Pt$2.useRef(null);
+  const [totalWidth, setTotalWidth] = Pt$2.useState(0);
+  const containerRef = Pt$2.useRef(null);
+  const hasFocus = Pt$2.useMemo(() => {
+    const el = containerRef.current;
+    return !!(selectedValue.length && el && el.contains(document.activeElement));
+  }, [selectedValue, containerRef.current]);
+  const focused = Pt$2.useMemo(() => {
+    return hasFocus && selectedValue[selectedValue.length - 1]?.id;
+  }, [hasFocus, selectedValue]);
+  Pt$2.useEffect(() => {
+    if (!scrollTaskStore)
+      return;
+    if (hasFocus && scrollTaskStore) {
+      const { id: id3 } = scrollTaskStore;
+      const node = containerRef.current?.querySelector(
+        `.wx-bar[data-id='${id3}']`
+      );
+      if (node) node.focus({ preventScroll: true });
+    }
+  }, [scrollTaskStore]);
+  Pt$2.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    setTotalWidth(el.offsetWidth || 0);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver((entries) => {
+        if (entries[0]) {
+          setTotalWidth(entries[0].contentRect.width);
+        }
+      });
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+  }, [containerRef.current]);
+  const startDrag = Pt$2.useCallback(() => {
+    document.body.style.userSelect = "none";
+  }, []);
+  const endDrag = Pt$2.useCallback(() => {
+    document.body.style.userSelect = "";
+  }, []);
+  const getMoveMode = Pt$2.useCallback(
+    (node, e, task) => {
+      if (!task) task = api.getTask(getID(node));
+      if (task.type === "milestone" || task.type == "summary") return "";
+      const rect = node.getBoundingClientRect();
+      const p = (e.clientX - rect.left) / rect.width;
+      let delta = 0.2 / (rect.width > 200 ? rect.width / 200 : 1);
+      if (p < delta) return "start";
+      if (p > 1 - delta) return "end";
+      return "";
+    },
+    [api]
+  );
+  const down = Pt$2.useCallback(
+    (node, point) => {
+      const { clientX } = point;
+      const id3 = getID(node);
+      const task = api.getTask(id3);
+      const css = point.target.classList;
+      if (!readonly) {
+        if (css.contains("wx-progress-marker")) {
+          const { progress } = api.getTask(id3);
+          progressFromRef.current = {
+            id: id3,
+            x: clientX,
+            progress,
+            dx: 0,
+            node,
+            marker: point.target
+          };
+          point.target.classList.add("wx-progress-in-drag");
+        } else {
+          const mode = getMoveMode(node, point, task) || "move";
+          setTaskMove({
+            id: id3,
+            mode,
+            x: clientX,
+            dx: 0,
+            l: task.$x,
+            w: task.$w
+          });
+        }
+        startDrag();
+      }
+    },
+    [api, readonly, getMoveMode, startDrag]
+  );
+  const mousedown = Pt$2.useCallback(
+    (e) => {
+      if (e.button !== 0) return;
+      const node = locate(e);
+      if (!node) return;
+      down(node, e);
+    },
+    [readonly, lengthUnitWidth, totalWidth, taskMove, linkFrom]
+  );
+  const touchstart = Pt$2.useCallback(
+    (e) => {
+      const node = locate(e);
+      if (node) {
+        touchTimerRef.current = setTimeout(() => {
+          setTouched(true);
+          down(node, e.touches[0]);
+        }, 300);
+      }
+    },
+    [readonly]
+  );
+  const up = Pt$2.useCallback(() => {
+    if (progressFromRef.current) {
+      const { dx, id: id3, marker, value } = progressFromRef.current;
+      progressFromRef.current = null;
+      if (typeof value != "undefined" && dx)
+        api.exec("update-task", { id: id3, task: { progress: value } });
+      marker.classList.remove("wx-progress-in-drag");
+      ignoreNextClickRef.current = true;
+      endDrag();
+    } else if (taskMove) {
+      const { id: id3, mode, dx, l, w, start } = taskMove;
+      setTaskMove(null);
+      if (start) {
+        const diff = Math.round(dx / lengthUnitWidth);
+        if (!diff) {
+          api.exec("drag-task", {
+            id: id3,
+            width: w,
+            left: l,
+            inProgress: false
+          });
+        } else {
+          let update = {};
+          let task = api.getTask(id3);
+          if (mode == "move") {
+            update.start = task.start;
+            update.end = task.end;
+          } else update[mode] = task[mode];
+          api.exec("update-task", {
+            id: id3,
+            task: update,
+            diff
+          });
+        }
+        ignoreNextClickRef.current = true;
+      }
+      endDrag();
+    }
+  }, [api, endDrag, taskMove, lengthUnitWidth]);
+  const move = Pt$2.useCallback(
+    (e, point) => {
+      const { clientX } = point;
+      if (!readonly) {
+        if (progressFromRef.current) {
+          const { node, x: x2, id: id3 } = progressFromRef.current;
+          const dx = progressFromRef.current.dx = clientX - x2;
+          const diff = Math.round(dx / node.offsetWidth * 100);
+          let progress = progressFromRef.current.progress + diff;
+          progressFromRef.current.value = progress = Math.min(
+            Math.max(0, progress),
+            100
+          );
+          api.exec("update-task", {
+            id: id3,
+            task: { progress },
+            inProgress: true
+          });
+        } else if (taskMove) {
+          const { mode, l, w, x: x2, id: id3, start } = taskMove;
+          const dx = clientX - x2;
+          if (!start && Math.abs(dx) < 20 || mode === "start" && w - dx < lengthUnitWidth || mode === "end" && w + dx < lengthUnitWidth || mode == "move" && (dx < 0 && l + dx < 0 || dx > 0 && l + w + dx > totalWidth))
+            return;
+          const nextTaskMove = { ...taskMove, dx };
+          let left, width2;
+          if (mode === "start") {
+            left = l + dx;
+            width2 = w - dx;
+          } else if (mode === "end") {
+            left = l;
+            width2 = w + dx;
+          } else if (mode === "move") {
+            left = l + dx;
+            width2 = w;
+          }
+          let ev = {
+            id: id3,
+            width: width2,
+            left,
+            inProgress: true
+          };
+          api.exec("drag-task", ev);
+          const task = api.getTask(id3);
+          if (!nextTaskMove.start && (mode == "move" && task.$x == l || mode != "move" && task.$w == w)) {
+            ignoreNextClickRef.current = true;
+            up();
+            return;
+          }
+          nextTaskMove.start = true;
+          setTaskMove(nextTaskMove);
+        } else {
+          const mnode = locate(e);
+          if (mnode) {
+            const mode = getMoveMode(mnode, point);
+            mnode.style.cursor = mode && !readonly ? "col-resize" : "pointer";
+          }
+        }
+      }
+    },
+    [api, readonly, taskMove, lengthUnitWidth, totalWidth, getMoveMode]
+  );
+  const mousemove = Pt$2.useCallback(
+    (e) => {
+      move(e, e);
+    },
+    [move]
+  );
+  const touchmove = Pt$2.useCallback(
+    (e) => {
+      if (touched) {
+        e.preventDefault();
+        move(e, e.touches[0]);
+      } else if (touchTimerRef.current) {
+        clearTimeout(touchTimerRef.current);
+        touchTimerRef.current = null;
+      }
+    },
+    [touched, move]
+  );
+  const mouseup = Pt$2.useCallback(() => {
+    up();
+  }, [up]);
+  const touchend = Pt$2.useCallback(() => {
+    setTouched(null);
+    if (touchTimerRef.current) {
+      clearTimeout(touchTimerRef.current);
+      touchTimerRef.current = null;
+    }
+    up();
+  }, [up]);
+  Pt$2.useEffect(() => {
+    window.addEventListener("mouseup", mouseup);
+    return () => {
+      window.removeEventListener("mouseup", mouseup);
+    };
+  }, [mouseup]);
+  const onDblClick = Pt$2.useCallback(
+    (e) => {
+      if (!readonly) {
+        const id3 = locateID(e.target);
+        if (id3 && !e.target.classList.contains("wx-link"))
+          api.exec("show-editor", { id: id3 });
+      }
+    },
+    [api, readonly]
+  );
+  const types = ["e2s", "s2s", "e2e", "s2e"];
+  const getLinkType = Pt$2.useCallback(
+    (fromStart, toStart) => {
+      return types[(fromStart ? 1 : 0) + (toStart ? 0 : 2)];
+    },
+    []
+  );
+  const alreadyLinked = Pt$2.useCallback(
+    (target, toStart) => {
+      const source = linkFrom.id;
+      const fromStart = linkFrom.start;
+      if (target === source) return true;
+      return !!rLinksValue.find((l) => {
+        return l.target == target && l.source == source && l.type === getLinkType(fromStart, toStart);
+      });
+    },
+    [linkFrom, rLinksCounter, getLinkType]
+  );
+  const removeLinkMarker = Pt$2.useCallback(() => {
+    if (linkFrom) {
+      setLinkFrom(null);
+    }
+  }, [linkFrom]);
+  const onClick = Pt$2.useCallback(
+    (e) => {
+      if (ignoreNextClickRef.current) {
+        ignoreNextClickRef.current = false;
+        return;
+      }
+      const id3 = locateID(e.target);
+      if (id3) {
+        const css = e.target.classList;
+        if (css.contains("wx-link")) {
+          const toStart = css.contains("wx-left");
+          if (!linkFrom) {
+            setLinkFrom({ id: id3, start: toStart });
+            return;
+          }
+          if (linkFrom.id !== id3 && !alreadyLinked(id3, toStart)) {
+            api.exec("add-link", {
+              link: {
+                source: linkFrom.id,
+                target: id3,
+                type: getLinkType(linkFrom.start, toStart)
+              }
+            });
+          }
+        } else {
+          api.exec("select-task", {
+            id: id3,
+            toggle: e.ctrlKey || e.metaKey,
+            range: e.shiftKey
+          });
+        }
+      }
+      removeLinkMarker();
+    },
+    [api, linkFrom, rLinksCounter]
+  );
+  const taskStyle = Pt$2.useCallback((task) => {
+    return {
+      left: `${task.$x}px`,
+      top: `${task.$y}px`,
+      width: `${task.$w}px`,
+      height: `${task.$h}px`
+    };
+  }, []);
+  const baselineStyle = Pt$2.useCallback((task) => {
+    return {
+      left: `${task.$x_base}px`,
+      top: `${task.$y_base}px`,
+      width: `${task.$w_base}px`,
+      height: `${task.$h_base}px`
+    };
+  }, []);
+  const contextmenu = Pt$2.useCallback(
+    (ev) => {
+      if (touched || touchTimerRef.current) {
+        ev.preventDefault();
+        return false;
+      }
+    },
+    [touched]
+  );
+  const taskTypeCss = Pt$2.useCallback(
+    (type) => {
+      let css = taskTypesValue.some((t) => type === t.id) ? type : "task";
+      if (css !== "task" && css !== "milestone" && css !== "summary")
+        css = `task ${css}`;
+      return css;
+    },
+    [taskTypesValue]
+  );
+  const forward = Pt$2.useCallback(
+    (ev) => {
+      api.exec(ev.action, ev.data);
+    },
+    [api]
+  );
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-GKbcLEGA wx-bars",
+      style: { lineHeight: `${tasks.length ? tasks[0].$h : 0}px` },
+      ref: containerRef,
+      onContextMenu: contextmenu,
+      onMouseDown: mousedown,
+      onMouseMove: mousemove,
+      onTouchStart: touchstart,
+      onTouchMove: touchmove,
+      onTouchEnd: touchend,
+      onClick,
+      onDoubleClick: onDblClick,
+      onDragStart: (e) => {
+        e.preventDefault();
+        return false;
+      },
+      children: tasks.map((task) => {
+        if (task.$skip && task.$skip_baseline) return null;
+        const barClass = `wx-bar wx-${taskTypeCss(task.type)}` + (touched && taskMove && task.id === taskMove.id ? " wx-touch" : "") + (linkFrom && linkFrom.id === task.id ? " wx-selected" : "") + (task.$reorder ? " wx-reorder-task" : "");
+        const leftLinkClass = "wx-link wx-left" + (linkFrom ? " wx-visible" : "") + (!linkFrom || !alreadyLinked(task.id, true) ? " wx-target" : "") + (linkFrom && linkFrom.id === task.id && linkFrom.start ? " wx-selected" : "");
+        const rightLinkClass = "wx-link wx-right" + (linkFrom ? " wx-visible" : "") + (!linkFrom || !alreadyLinked(task.id, false) ? " wx-target" : "") + (linkFrom && linkFrom.id === task.id && !linkFrom.start ? " wx-selected" : "");
+        return /* @__PURE__ */ jsxRuntime.jsxs(Pt$2.Fragment, { children: [
+          !task.$skip && /* @__PURE__ */ jsxRuntime.jsxs(
+            "div",
+            {
+              className: "wx-GKbcLEGA " + barClass,
+              style: taskStyle(task),
+              "data-tooltip-id": task.id,
+              "data-id": task.id,
+              tabIndex: focused === task.id ? 0 : -1,
+              onClick: (e) => barOnClick?.(e, task),
+              onDoubleClick: (e) => barOnDoubleClick?.(e, task),
+              children: [
+                !readonly && useLink ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA " + leftLinkClass, children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA wx-inner" }) }) : null,
+                task.type !== "milestone" ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+                  task.progress && useProgress ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA wx-progress-wrapper", children: /* @__PURE__ */ jsxRuntime.jsx(
+                    "div",
+                    {
+                      className: "wx-GKbcLEGA wx-progress-percent",
+                      style: { width: `${task.progress}%` }
+                    }
+                  ) }) : null,
+                  !readonly && useProgress ? /* @__PURE__ */ jsxRuntime.jsx(
+                    "div",
+                    {
+                      className: "wx-GKbcLEGA wx-progress-marker",
+                      style: { left: `calc(${task.progress}% - 10px)` },
+                      children: task.progress
+                    }
+                  ) : null,
+                  TaskTemplate ? /* @__PURE__ */ jsxRuntime.jsx(TaskTemplate, { data: task, api, onAction: forward }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA wx-content", children: task.text || "" })
+                ] }) : /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA wx-content" }),
+                  TaskTemplate ? /* @__PURE__ */ jsxRuntime.jsx(TaskTemplate, { data: task, api, onAction: forward }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA wx-text-out", children: task.text })
+                ] }),
+                !readonly && useLink ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA " + rightLinkClass, children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-GKbcLEGA wx-inner" }) }) : null
+              ]
+            }
+          ),
+          baselinesValue && !task.$skip_baseline ? /* @__PURE__ */ jsxRuntime.jsx(
+            "div",
+            {
+              className: "wx-GKbcLEGA wx-baseline" + (task.type === "milestone" ? " wx-milestone" : ""),
+              style: baselineStyle(task)
+            }
+          ) : null
+        ] }, task.id);
+      })
+    }
+  );
+}
+function Links$1() {
+  const api = Pt$2.useContext(store);
+  const links = useStore(api, "_links");
+  return /* @__PURE__ */ jsxRuntime.jsx("svg", { className: "wx-dkx3NwEn wx-links", children: (links || []).map((link) => /* @__PURE__ */ jsxRuntime.jsx(
+    "polyline",
+    {
+      className: "wx-dkx3NwEn wx-line",
+      points: link.$p
+    },
+    link.id
+  )) });
+}
+function TimeScale(props) {
+  const { highlightTime } = props;
+  const api = Pt$2.useContext(store);
+  const scales = useStore(api, "_scales");
+  const containerStyle = {
+    width: `${(scales && scales.width) != null ? scales.width : 0}px`
+  };
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-ZkvhDKir wx-scale", style: containerStyle, children: (scales?.rows || []).map((row, rowIdx) => /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-ZkvhDKir wx-row",
+      style: { height: `${row.height}px` },
+      children: (row.cells || []).map((cell, cellIdx) => {
+        const extraClass = highlightTime ? highlightTime(cell.date, cell.unit) : "";
+        const className = ["wx-cell", cell.css, extraClass].filter(Boolean).join(" ");
+        return /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            className: "wx-ZkvhDKir " + className,
+            style: { width: `${cell.width}px` },
+            children: cell.value
+          },
+          cellIdx
+        );
+      })
+    },
+    rowIdx
+  )) });
+}
+function Chart(props) {
+  const {
+    readonly,
+    useLink,
+    useDrag,
+    useProgress,
+    barOnClick,
+    barOnDoubleClick,
+    fullWidth,
+    fullHeight,
+    taskTemplate,
+    cellBorders,
+    highlightTime
+  } = props;
+  const api = Pt$2.useContext(store);
+  const [selected, selectedCounter] = useStoreWithCounter(api, "_selected");
+  const rScrollLeft = useStore(api, "scrollLeft");
+  const rScrollTop = useStore(api, "scrollTop");
+  const cellHeight = useStore(api, "cellHeight");
+  const cellWidth = useStore(api, "cellWidth");
+  const scales = useStore(api, "_scales");
+  const markers = useStore(api, "_markers");
+  const rScrollTask = useStore(api, "_scrollTask");
+  const zoom = useStore(api, "zoom");
+  const [chartHeight, setChartHeight] = Pt$2.useState();
+  const chartRef = Pt$2.useRef(null);
+  const extraRows = 1 + (scales?.rows?.length || 0);
+  const selectStyle = Pt$2.useMemo(() => {
+    const t = [];
+    if (selected && selected.length && cellHeight) {
+      selected.forEach((obj) => {
+        t.push({ height: `${cellHeight}px`, top: `${obj.$y - 3}px` });
+      });
+    }
+    return t;
+  }, [selectedCounter, cellHeight]);
+  const chartGridHeight = Pt$2.useMemo(
+    () => Math.max(chartHeight || 0, fullHeight),
+    [chartHeight, fullHeight]
+  );
+  Pt$2.useEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    if (typeof rScrollTop === "number") {
+      el.scrollTop = rScrollTop;
+    }
+  }, [rScrollTop]);
+  const onScroll = () => {
+    setScroll();
+  };
+  function setScroll(scroll) {
+    const el = chartRef.current;
+    if (!el) return;
+    const pos2 = {};
+    pos2.left = el.scrollLeft;
+    api.exec("scroll-chart", pos2);
+  }
+  function dataRequest() {
+    const el = chartRef.current;
+    const clientHeightLocal = chartHeight || 0;
+    const num = Math.ceil(clientHeightLocal / (cellHeight || 1)) + 1;
+    const pos2 = Math.floor((el && el.scrollTop || 0) / (cellHeight || 1));
+    const start = Math.max(0, pos2 - extraRows);
+    const end = pos2 + num + extraRows;
+    const from = start * (cellHeight || 0);
+    api.exec("render-data", {
+      start,
+      end,
+      from
+    });
+  }
+  Pt$2.useEffect(() => {
+    dataRequest();
+  }, [chartHeight, rScrollTop, rScrollLeft]);
+  const showTask = Pt$2.useCallback(
+    (value) => {
+      if (!value) return;
+      const { id: id3, mode } = value;
+      if (mode.toString().indexOf("x") < 0) return;
+      const el = chartRef.current;
+      if (!el) return;
+      const { clientWidth } = el;
+      const task = api.getTask(id3);
+      if (task.$x + task.$w < el.scrollLeft) {
+        api.exec("scroll-chart", { left: task.$x - (cellWidth || 0) });
+        el.scrollLeft = task.$x - (cellWidth || 0);
+      } else if (task.$x >= clientWidth + el.scrollLeft) {
+        const width2 = clientWidth < task.$w ? cellWidth || 0 : task.$w;
+        api.exec("scroll-chart", { left: task.$x - clientWidth + width2 });
+        el.scrollLeft = task.$x - clientWidth + width2;
+      }
+    },
+    [api, cellWidth, rScrollLeft]
+  );
+  Pt$2.useEffect(() => {
+    showTask(rScrollTask);
+  }, [rScrollTask]);
+  function onWheel(e) {
+    if (zoom && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      const el = chartRef.current;
+      const dir = -Math.sign(e.deltaY);
+      const offset = e.clientX - (el ? el.getBoundingClientRect().left : 0);
+      api.exec("zoom-scale", {
+        dir,
+        offset
+      });
+    }
+  }
+  function getHoliday(cell) {
+    const style = highlightTime(cell.date, cell.unit);
+    if (style)
+      return {
+        css: style,
+        width: cell.width
+      };
+    return null;
+  }
+  const holidays = Pt$2.useMemo(() => {
+    return scales && (scales.minUnit === "hour" || scales.minUnit === "day") && highlightTime ? scales.rows[scales.rows.length - 1].cells.map(getHoliday) : null;
+  }, [scales, highlightTime]);
+  const handleHotkey = Pt$2.useCallback((ev) => {
+    ev.eventSource = "chart";
+    api.exec("hotkey", ev);
+  }, [api]);
+  Pt$2.useEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    const update = () => setChartHeight(el.clientHeight);
+    update();
+    const ro = new ResizeObserver(() => update());
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+    };
+  }, [chartRef.current]);
+  const cleanupRef = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    if (cleanupRef.current) return;
+    cleanupRef.current = Re(el, {
+      keys: {
+        arrowup: true,
+        arrowdown: true
+      },
+      exec: (v2) => handleHotkey(v2)
+    });
+    return () => {
+      cleanupRef.current?.destroy();
+      cleanupRef.current = null;
+    };
+  }, []);
+  Pt$2.useEffect(() => {
+    const node = chartRef.current;
+    if (!node) return;
+    const handler = onWheel;
+    node.addEventListener("wheel", handler);
+    return () => {
+      node.removeEventListener("wheel", handler);
+    };
+  }, [onWheel]);
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: "wx-mR7v2Xag wx-chart",
+      tabIndex: -1,
+      ref: chartRef,
+      onScroll,
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(TimeScale, { highlightTime, scales }),
+        markers && markers.length ? /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            className: "wx-mR7v2Xag wx-markers",
+            style: { height: `${chartGridHeight}px` },
+            children: markers.map((marker, i) => /* @__PURE__ */ jsxRuntime.jsx(
+              "div",
+              {
+                className: `wx-mR7v2Xag wx-marker ${marker.css || "wx-default"}`,
+                style: { left: `${marker.left}px` },
+                children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-mR7v2Xag wx-content", children: marker.text })
+              },
+              i
+            ))
+          }
+        ) : null,
+        /* @__PURE__ */ jsxRuntime.jsxs(
+          "div",
+          {
+            className: "wx-mR7v2Xag wx-area",
+            style: { width: `${fullWidth}px`, height: `${chartGridHeight}px` },
+            children: [
+              holidays ? /* @__PURE__ */ jsxRuntime.jsx(
+                "div",
+                {
+                  className: "wx-mR7v2Xag wx-gantt-holidays",
+                  style: { height: "100%" },
+                  children: holidays.map(
+                    (holiday, i) => holiday ? /* @__PURE__ */ jsxRuntime.jsx(
+                      "div",
+                      {
+                        className: "wx-mR7v2Xag " + holiday.css,
+                        style: {
+                          width: `${holiday.width}px`,
+                          left: `${i * holiday.width}px`
+                        }
+                      },
+                      i
+                    ) : null
+                  )
+                }
+              ) : null,
+              /* @__PURE__ */ jsxRuntime.jsx(CellGrid, { borders: cellBorders }),
+              selected && selected.length ? selected.map(
+                (obj, index) => obj.$y ? /* @__PURE__ */ jsxRuntime.jsx(
+                  "div",
+                  {
+                    className: "wx-mR7v2Xag wx-selected",
+                    "data-id": obj.id,
+                    style: selectStyle[index]
+                  },
+                  obj.id
+                ) : null
+              ) : null,
+              /* @__PURE__ */ jsxRuntime.jsx(Links$1, {}),
+              /* @__PURE__ */ jsxRuntime.jsx(
+                Bars,
+                {
+                  readonly,
+                  taskTemplate,
+                  useLink,
+                  useDrag,
+                  useProgress,
+                  barOnClick,
+                  barOnDoubleClick
+                }
+              )
+            ]
+          }
+        )
+      ]
+    }
+  );
+}
+function Resizer(props) {
+  const {
+    position = "after",
+    size = 4,
+    dir = "x",
+    minValue = 0,
+    maxValue = 0,
+    onMove,
+    onDisplayChange,
+    compactMode
+  } = props;
+  const [value, setValue] = useWritableProp(props.value ?? 0);
+  const [display, setDisplay] = useWritableProp(props.display ?? "all");
+  function getBox(val) {
+    let offset = 0;
+    if (position == "center") offset = size / 2;
+    else if (position == "before") offset = size;
+    const box = {
+      size: [size + "px", "auto"],
+      p: [val - offset + "px", "0px"],
+      p2: ["auto", "0px"]
+    };
+    if (dir != "x") {
+      for (let name in box) box[name] = box[name].reverse();
+    }
+    return box;
+  }
+  const [active, setActive] = Pt$2.useState(false);
+  const startRef = Pt$2.useRef(0);
+  const posRef = Pt$2.useRef();
+  function getEventPos(ev) {
+    return dir == "x" ? ev.clientX : ev.clientY;
+  }
+  const move = Pt$2.useCallback((ev) => {
+    const newPos = posRef.current + getEventPos(ev) - startRef.current;
+    if ((!minValue || minValue <= newPos) && (!maxValue || maxValue >= newPos)) {
+      setValue(newPos);
+      onMove(newPos);
+    }
+  }, []);
+  const up = Pt$2.useCallback(() => {
+    document.body.style.cursor = "";
+    document.body.style.userSelect = "";
+    setActive(false);
+    window.removeEventListener("mousemove", move);
+    window.removeEventListener("mouseup", up);
+  }, [move]);
+  const cursor = Pt$2.useMemo(
+    () => display !== "all" ? "auto" : dir == "x" ? "ew-resize" : "ns-resize",
+    [display, dir]
+  );
+  const down = Pt$2.useCallback(
+    (ev) => {
+      startRef.current = getEventPos(ev);
+      posRef.current = value;
+      setActive(true);
+      document.body.style.cursor = cursor;
+      document.body.style.userSelect = "none";
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", up);
+    },
+    [cursor, move, up, value]
+  );
+  function handleExpandLeft() {
+    let newDisplay;
+    if (compactMode) {
+      newDisplay = display === "chart" ? "grid" : "chart";
+    } else {
+      newDisplay = display === "all" ? "chart" : "all";
+    }
+    setDisplay(newDisplay);
+    onDisplayChange(newDisplay);
+  }
+  function handleExpandRight() {
+    let newDisplay;
+    if (compactMode) {
+      newDisplay = display === "grid" ? "chart" : "grid";
+    } else {
+      newDisplay = display === "all" ? "grid" : "all";
+    }
+    setDisplay(newDisplay);
+    onDisplayChange(newDisplay);
+  }
+  const b2 = Pt$2.useMemo(() => getBox(value), [value, position, size, dir]);
+  const rootClassName = [
+    "wx-resizer",
+    `wx-resizer-${dir}`,
+    `wx-resizer-display-${display}`,
+    active ? "wx-resizer-active" : ""
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: "wx-pFykzMlT " + rootClassName,
+      onMouseDown: down,
+      style: { width: b2.size[0], height: b2.size[1], cursor },
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-pFykzMlT wx-button-expand-box", children: [
+          /* @__PURE__ */ jsxRuntime.jsx(
+            "div",
+            {
+              className: "wx-pFykzMlT wx-button-expand-content wx-button-expand-left",
+              children: /* @__PURE__ */ jsxRuntime.jsx(
+                "i",
+                {
+                  className: "wx-pFykzMlT wxi-menu-left",
+                  onClick: handleExpandLeft
+                }
+              )
+            }
+          ),
+          /* @__PURE__ */ jsxRuntime.jsx(
+            "div",
+            {
+              className: "wx-pFykzMlT wx-button-expand-content wx-button-expand-right",
+              children: /* @__PURE__ */ jsxRuntime.jsx(
+                "i",
+                {
+                  className: "wx-pFykzMlT wxi-menu-right",
+                  onClick: handleExpandRight
+                }
+              )
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-pFykzMlT wx-resizer-line" })
+      ]
+    }
+  );
+}
+const COMPACT_WIDTH = 650;
+function modeObserver(callback) {
+  let observer;
+  function observe() {
+    observer = new ResizeObserver((entries) => {
+      for (let obj of entries) {
+        if (obj.target === document.body) {
+          let mode = obj.contentRect.width <= COMPACT_WIDTH;
+          callback(mode);
+        }
+      }
+    });
+    observer.observe(document.body);
+  }
+  function disconnect() {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+  }
+  return {
+    observe,
+    disconnect
+  };
+}
+function Layout(props) {
+  const {
+    taskTemplate,
+    readonly,
+    useLink,
+    useDrag,
+    useProgress,
+    barOnClick,
+    barOnDoubleClick,
+    cellBorders,
+    highlightTime,
+    onTableAPIChange
+  } = props;
+  const api = Pt$2.useContext(store);
+  const rTasks = useStore(api, "_tasks");
+  const rScales = useStore(api, "_scales");
+  const rCellHeight = useStore(api, "cellHeight");
+  const rColumns = useStore(api, "columns");
+  const rScrollTask = useStore(api, "_scrollTask");
+  const [compactMode, setCompactMode] = Pt$2.useState(false);
+  let [gridWidth, setGridWidth] = Pt$2.useState(0);
+  const [ganttWidth, setGanttWidth] = Pt$2.useState(void 0);
+  const [ganttHeight, setGanttHeight] = Pt$2.useState(void 0);
+  const [innerWidth, setInnerWidth] = Pt$2.useState(void 0);
+  const [display, setDisplay] = Pt$2.useState("all");
+  const lastDisplay = Pt$2.useRef(null);
+  const handleResize = Pt$2.useCallback(
+    (mode) => {
+      setCompactMode((prev) => {
+        if (mode !== prev) {
+          if (mode) {
+            lastDisplay.current = display;
+            if (display === "all") setDisplay("grid");
+          } else if (!lastDisplay.current || lastDisplay.current === "all") {
+            setDisplay("all");
+          }
+        }
+        return mode;
+      });
+    },
+    [display]
+  );
+  Pt$2.useEffect(() => {
+    const ro = modeObserver(handleResize);
+    ro.observe();
+    return () => {
+      ro.disconnect();
+    };
+  }, [handleResize]);
+  const gridColumnWidth = Pt$2.useMemo(() => {
+    let w;
+    if (rColumns.every((c) => c.width && !c.flexgrow)) {
+      w = rColumns.reduce((acc, c) => acc + parseInt(c.width), 0);
+    } else {
+      if (compactMode && display === "chart") {
+        w = parseInt(rColumns.find((c) => c.id === "action")?.width) || 50;
+      } else {
+        w = 440;
+      }
+    }
+    gridWidth = w;
+    return w;
+  }, [rColumns, compactMode, display]);
+  Pt$2.useEffect(() => {
+    setGridWidth(gridColumnWidth);
+  }, [gridColumnWidth]);
+  const scrollSize = Pt$2.useMemo(
+    () => (ganttWidth ?? 0) - (innerWidth ?? 0),
+    [ganttWidth, innerWidth]
+  );
+  const fullWidth = Pt$2.useMemo(() => rScales.width, [rScales]);
+  const fullHeight = Pt$2.useMemo(
+    () => rTasks.length * rCellHeight,
+    [rTasks, rCellHeight]
+  );
+  const scrollHeight = Pt$2.useMemo(
+    () => rScales.height + fullHeight + scrollSize,
+    [rScales, fullHeight, scrollSize]
+  );
+  const totalWidth = Pt$2.useMemo(
+    () => gridWidth + fullWidth,
+    [gridWidth, fullWidth]
+  );
+  const chartRef = Pt$2.useRef(null);
+  const expandScale = Pt$2.useCallback(() => {
+    Promise.resolve().then(() => {
+      if ((ganttWidth ?? 0) > (totalWidth ?? 0)) {
+        const minWidth = (ganttWidth ?? 0) - gridWidth;
+        api.exec("expand-scale", { minWidth });
+      }
+    });
+  }, [ganttWidth, totalWidth, gridWidth, api]);
+  Pt$2.useEffect(() => {
+    let ro;
+    if (chartRef.current) {
+      ro = new ResizeObserver(expandScale);
+      ro.observe(chartRef.current);
+    }
+    return () => {
+      if (ro) ro.disconnect();
+    };
+  }, [chartRef.current, expandScale]);
+  const ganttDivRef = Pt$2.useRef(null);
+  const pseudoRowsRef = Pt$2.useRef(null);
+  const onScroll = Pt$2.useCallback(() => {
+    const el = ganttDivRef.current;
+    if (el) {
+      api.exec("scroll-chart", {
+        top: el.scrollTop
+      });
+    }
+  }, [api]);
+  const latest = Pt$2.useRef({
+    rTasks: [],
+    rScales: { height: 0 },
+    rCellHeight: 0,
+    scrollSize: 0,
+    ganttDiv: null,
+    ganttHeight: 0
+  });
+  Pt$2.useEffect(() => {
+    latest.current = {
+      rTasks,
+      rScales,
+      rCellHeight,
+      scrollSize,
+      ganttDiv: ganttDivRef.current,
+      ganttHeight: ganttHeight ?? 0
+    };
+  }, [rTasks, rScales, rCellHeight, scrollSize, ganttHeight]);
+  const scrollToTask = Pt$2.useCallback(
+    (value) => {
+      if (!value) return;
+      const {
+        rTasks: t,
+        rScales: sc,
+        rCellHeight: ch,
+        scrollSize: ss,
+        ganttDiv: el,
+        ganttHeight: gh
+      } = latest.current;
+      if (!el) return;
+      const { id: id3 } = value;
+      const index = t.findIndex((tt2) => tt2.id === id3);
+      if (index > -1) {
+        const height = gh - sc.height;
+        const scrollY = index * ch;
+        const now = el.scrollTop;
+        let top = null;
+        if (scrollY < now) {
+          top = scrollY;
+        } else if (scrollY + ch > now + height) {
+          top = scrollY - height + ch + ss;
+        }
+        if (top !== null) {
+          api.exec("scroll-chart", { top: Math.max(top, 0) });
+          ganttDivRef.current.scrollTop = Math.max(top, 0);
+        }
+      }
+    },
+    [api]
+  );
+  Pt$2.useEffect(() => {
+    scrollToTask(rScrollTask);
+  }, [rScrollTask]);
+  Pt$2.useEffect(() => {
+    const el = ganttDivRef.current;
+    if (!el) return;
+    const update = () => {
+      setGanttHeight(el.offsetHeight);
+      setGanttWidth(el.offsetWidth);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ganttDivRef.current]);
+  Pt$2.useEffect(() => {
+    const el = pseudoRowsRef.current;
+    if (!el) return;
+    const update = () => {
+      setInnerWidth(el.offsetWidth);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pseudoRowsRef.current]);
+  const layoutRef = Pt$2.useRef(null);
+  const cleanupRef = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    if (cleanupRef.current) return;
+    const node = layoutRef.current;
+    if (!node) return;
+    cleanupRef.current = Re(node, {
+      keys: {
+        "ctrl+c": true,
+        "ctrl+v": true,
+        "ctrl+x": true,
+        "ctrl+d": true,
+        backspace: true
+      },
+      exec: (ev) => {
+        if (!ev.isInput) api.exec("hotkey", ev);
+      }
+    });
+    return () => {
+      cleanupRef.current?.destroy();
+      cleanupRef.current = null;
+    };
+  }, []);
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-jlbQoHOz wx-gantt", ref: ganttDivRef, onScroll, children: /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: "wx-jlbQoHOz wx-pseudo-rows",
+      style: { height: scrollHeight, width: "100%" },
+      ref: pseudoRowsRef,
+      children: /* @__PURE__ */ jsxRuntime.jsx(
+        "div",
+        {
+          className: "wx-jlbQoHOz wx-stuck",
+          style: {
+            height: ganttHeight,
+            width: innerWidth
+          },
+          children: /* @__PURE__ */ jsxRuntime.jsxs("div", { tabIndex: 0, className: "wx-jlbQoHOz wx-layout", ref: layoutRef, children: [
+            rColumns.length ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntime.jsx(
+                Grid,
+                {
+                  display,
+                  compactMode,
+                  columnWidth: gridColumnWidth,
+                  width: gridWidth,
+                  readonly,
+                  fullHeight,
+                  onTableAPIChange
+                }
+              ),
+              /* @__PURE__ */ jsxRuntime.jsx(
+                Resizer,
+                {
+                  value: gridWidth,
+                  display,
+                  compactMode,
+                  minValue: "50",
+                  maxValue: "800",
+                  onMove: (value) => setGridWidth(value),
+                  onDisplayChange: (display2) => setDisplay(display2)
+                }
+              )
+            ] }) : null,
+            /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-jlbQoHOz wx-content", ref: chartRef, children: /* @__PURE__ */ jsxRuntime.jsx(
+              Chart,
+              {
+                readonly,
+                useDrag,
+                useLink,
+                useProgress,
+                barOnClick,
+                barOnDoubleClick,
+                fullWidth,
+                fullHeight,
+                taskTemplate,
+                cellBorders,
+                highlightTime
+              }
+            ) })
+          ] })
+        }
+      )
+    }
+  ) });
+}
+const camelize = (s) => s.split("-").map((part) => part ? part.charAt(0).toUpperCase() + part.slice(1) : "").join("");
+const defaultScales = [
+  { unit: "month", step: 1, format: "MMMM yyy" },
+  { unit: "day", step: 1, format: "d" }
+];
+const Gantt = Pt$2.forwardRef(function Gantt2({
+  taskTemplate = null,
+  markers = [],
+  taskTypes = Ya,
+  tasks = [],
+  selected = [],
+  activeTask = null,
+  links = [],
+  scales = defaultScales,
+  columns = ya,
+  start = null,
+  end = null,
+  lengthUnit = "day",
+  durationUnit = "day",
+  cellWidth = 100,
+  cellHeight = 38,
+  scaleHeight = 36,
+  readonly = false,
+  cellBorders = "full",
+  zoom = false,
+  baselines = false,
+  highlightTime = null,
+  init = null,
+  autoScale = true,
+  unscheduledTasks = false,
+  useLink = true,
+  // 添加的控制参数
+  useDrag = true,
+  // 添加是否支持拖动参数
+  useProgress = true,
+  barOnClick = null,
+  barOnDoubleClick = null,
+  ...restProps
+}, ref) {
+  const restPropsRef = Pt$2.useRef();
+  restPropsRef.current = restProps;
+  const dataStore = Pt$2.useMemo(() => new va(writable), []);
+  const firstInRoute = Pt$2.useMemo(() => dataStore.in, [dataStore]);
+  const lastInRouteRef = Pt$2.useRef(null);
+  if (lastInRouteRef.current === null) {
+    lastInRouteRef.current = new EventBusRouter((a, b2) => {
+      const name = "on" + camelize(a);
+      if (restPropsRef.current && restPropsRef.current[name]) {
+        restPropsRef.current[name](b2);
+      }
+    });
+    firstInRoute.setNext(lastInRouteRef.current);
+  }
+  const [tableAPI, setTableAPI] = Pt$2.useState(null);
+  const tableAPIRef = Pt$2.useRef(null);
+  tableAPIRef.current = tableAPI;
+  const api = Pt$2.useMemo(
+    () => ({
+      getState: dataStore.getState.bind(dataStore),
+      getReactiveState: dataStore.getReactive.bind(dataStore),
+      getStores: () => ({ data: dataStore }),
+      exec: firstInRoute.exec,
+      setNext: (ev) => {
+        lastInRouteRef.current = lastInRouteRef.current.setNext(ev);
+        return lastInRouteRef.current;
+      },
+      intercept: firstInRoute.intercept.bind(firstInRoute),
+      on: firstInRoute.on.bind(firstInRoute),
+      detach: firstInRoute.detach.bind(firstInRoute),
+      getTask: dataStore.getTask.bind(dataStore),
+      serialize: dataStore.serialize.bind(dataStore),
+      getTable: (waitRender) => waitRender ? new Promise((res) => setTimeout(() => res(tableAPIRef.current), 1)) : tableAPIRef.current
+    }),
+    [dataStore, firstInRoute]
+  );
+  Pt$2.useImperativeHandle(
+    ref,
+    () => ({
+      ...api
+    }),
+    [api]
+  );
+  const initOnceRef = Pt$2.useRef(0);
+  Pt$2.useEffect(() => {
+    if (!initOnceRef.current) {
+      if (init) init(api);
+    } else {
+      dataStore.init({
+        tasks,
+        links,
+        start,
+        columns,
+        end,
+        lengthUnit,
+        cellWidth,
+        cellHeight,
+        scaleHeight,
+        scales,
+        taskTypes,
+        zoom,
+        selected,
+        activeTask,
+        baselines,
+        autoScale,
+        unscheduledTasks,
+        markers,
+        durationUnit
+      });
+    }
+    initOnceRef.current++;
+  }, [
+    tasks,
+    links,
+    start,
+    columns,
+    end,
+    lengthUnit,
+    cellWidth,
+    cellHeight,
+    scaleHeight,
+    scales,
+    taskTypes,
+    zoom,
+    selected,
+    activeTask,
+    baselines,
+    autoScale,
+    unscheduledTasks,
+    markers,
+    durationUnit
+  ]);
+  if (initOnceRef.current === 0) {
+    dataStore.init({
+      tasks,
+      links,
+      start,
+      columns,
+      end,
+      lengthUnit,
+      cellWidth,
+      cellHeight,
+      scaleHeight,
+      scales,
+      taskTypes,
+      zoom,
+      selected,
+      activeTask,
+      baselines,
+      autoScale,
+      unscheduledTasks,
+      markers,
+      durationUnit
+    });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(ce$4, { words: en$1, optional: true, children: /* @__PURE__ */ jsxRuntime.jsx(store.Provider, { value: api, children: /* @__PURE__ */ jsxRuntime.jsx(
+    Layout,
+    {
+      taskTemplate,
+      readonly,
+      useDrag,
+      useLink,
+      useProgress,
+      barOnClick,
+      barOnDoubleClick,
+      cellBorders,
+      highlightTime,
+      onTableAPIChange: setTableAPI
+    }
+  ) }) });
+});
+function IconButton({
+  appearance = "primary",
+  icon = "",
+  onClick
+}) {
+  return /* @__PURE__ */ jsxRuntime.jsx("button", { className: `wx-TyZ1fHBj wx-button ${appearance}`, onClick, children: icon ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-TyZ1fHBj wx-button-icon ${icon}` }) : null });
+}
+class ScreenKeys {
+  constructor() {
+    this.store = /* @__PURE__ */ new Map();
+  }
+  limit(check) {
+    this._scope = check;
+  }
+  isActive() {
+    return !this._scope || this._scope();
+  }
+  add(key, handler) {
+    this.store.set(key.toLowerCase().replace(/[ ]/g, ""), handler);
+  }
+}
+const chain = [];
+const hotkeys = {
+  subscribe: (v2) => {
+    init_once();
+    const t = new ScreenKeys();
+    chain.push(t);
+    v2(t);
+    return () => {
+      const ind = chain.findIndex((a) => a === t);
+      if (ind >= 0) chain.splice(ind, 1);
+    };
+  }
+};
+var ready = false;
+function init_once() {
+  if (ready) return;
+  ready = true;
+  document.addEventListener("keydown", (ev) => {
+    if (chain.length && (ev.ctrlKey || ev.altKey || ev.metaKey || ev.shiftKey || ev.key.length > 1 || ev.key === " ")) {
+      const code = [];
+      if (ev.ctrlKey) code.push("ctrl");
+      if (ev.altKey) code.push("alt");
+      if (ev.metaKey) code.push("meta");
+      if (ev.shiftKey) code.push("shift");
+      let evKey = ev.key.toLocaleLowerCase();
+      if (ev.key === " ") {
+        evKey = "space";
+      }
+      code.push(evKey);
+      const key = code.join("+");
+      for (let i = chain.length - 1; i >= 0; i--) {
+        const t = chain[i];
+        const h = t.store.get(key) || t.store.get(evKey);
+        const tagName = ev.target.tagName;
+        if (h && tagName !== "INPUT" && tagName !== "TEXTAREA") {
+          if (t.isActive()) {
+            h(ev);
+            ev.preventDefault();
+            return;
+          }
+        }
+      }
+    }
+  });
+}
+function Fullscreen({ hotkey = null, children }) {
+  const nodeRef = Pt$2.useRef(null);
+  const [inFullscreen, setInFullscreen] = Pt$2.useState(false);
+  const inFullscreenRef = Pt$2.useRef(inFullscreen);
+  Pt$2.useEffect(() => {
+    inFullscreenRef.current = inFullscreen;
+  }, [inFullscreen]);
+  const toggleFullscreen = Pt$2.useRef(() => {
+    const node = nodeRef.current;
+    const mode = !inFullscreenRef.current;
+    if (mode && node) {
+      node.requestFullscreen();
+    } else if (inFullscreenRef.current) {
+      document.exitFullscreen();
+    }
+    setInFullscreen(mode);
+  });
+  Pt$2.useEffect(() => {
+    if (hotkey)
+      hotkeys.subscribe((v2) => v2.add(hotkey, toggleFullscreen.current));
+  }, []);
+  Pt$2.useEffect(() => {
+    const setFullscreenState = () => {
+      setInFullscreen(document.fullscreenElement === nodeRef.current);
+    };
+    document.addEventListener("fullscreenchange", setFullscreenState);
+    return () => {
+      document.removeEventListener("fullscreenchange", setFullscreenState);
+    };
+  }, []);
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { tabIndex: 0, className: "wx-KG2RkQhB wx-fullscreen", ref: nodeRef, children: [
+    children,
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-KG2RkQhB wx-fullscreen-icon", children: /* @__PURE__ */ jsxRuntime.jsx(
+      IconButton,
+      {
+        appearance: "transparent",
+        icon: `wxi-${inFullscreen ? "collapse" : "expand"}`,
+        onClick: () => toggleFullscreen.current()
+      }
+    ) })
+  ] });
+}
+const K$1 = {};
+function ee(n) {
+  return K$1[n] || n;
+}
+function k(n, e) {
+  K$1[n] = e;
+}
+function U2({ menu: n = false }) {
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: `wx-z1qpqrvg wx-separator${n ? "-menu" : ""}`, children: " " });
+}
+function Z$1() {
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-1IhFzpJV wx-spacer" });
+}
+const ne = ({ key: n, text: e, ...r }) => r;
+function P(n) {
+  const { item: e = {}, menu: r = false, values: c, onClick: i, onChange: s } = n, w = Pt$2.useMemo(
+    () => ee(e.comp || "label"),
+    [e]
+  ), d = Pt$2.useCallback(() => {
+    e && e.handler && e.handler(e), i && i({ item: e });
+  }, [e, i]), v2 = Pt$2.useMemo(() => e && e.key && c ? c[e.key] : void 0, [e, c]), x2 = Pt$2.useCallback(
+    ({ value: u }) => {
+      e && e.handler && e.handler(e, u), s && s({ value: u, item: e });
+    },
+    [e, s]
+  ), h = Pt$2.useMemo(() => r ? e ? e.menuText || e.text : void 0 : e ? e.text : void 0, [r, e]);
+  if (e && e.comp == "spacer")
+    return /* @__PURE__ */ jsxRuntime.jsx(Z$1, {});
+  if (e && e.comp == "separator")
+    return /* @__PURE__ */ jsxRuntime.jsx(U2, { menu: r });
+  {
+    const u = w, f = [
+      "wx-tb-element",
+      e && e.css ? e.css : "",
+      e && e.spacer ? "wx-spacer" : "",
+      r ? "wx-menu" : ""
+    ].filter(Boolean).join(" ");
+    return /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        className: "wx-KVAsgMam " + f,
+        "data-id": e ? e.id : void 0,
+        children: /* @__PURE__ */ jsxRuntime.jsx(
+          u,
+          {
+            value: v2,
+            onChange: x2,
+            onClick: d,
+            text: h,
+            menu: r,
+            ...ne(e)
+          }
+        )
+      }
+    );
+  }
+}
+function B({
+  item: n,
+  values: e = null,
+  menu: r = false,
+  onChange: c,
+  onClick: i
+}) {
+  const [s, w] = Pt$2.useState(true), d = () => w(true), v2 = () => w(false), x2 = (u) => {
+    d(), i && i(u);
+  }, h = [
+    "wx-wSVFAGym",
+    "wx-tb-group",
+    n.css || "",
+    n.layout == "column" ? "wx-column" : "",
+    n.collapsed && !r ? "wx-group-collapsed" : ""
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { className: h, children: n.collapsed && !r ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-wSVFAGym wx-collapsed", onClick: v2, children: [
+      n.icon ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-wSVFAGym icon ${n.icon}` }) : null,
+      n.text ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-wSVFAGym wx-label-text", children: n.text }) : null,
+      n.text && !n.icon ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-wSVFAGym wx-label-arrow wxi-angle-down" }) : null
+    ] }),
+    s ? null : /* @__PURE__ */ jsxRuntime.jsx(te$4, { width: "", oncancel: d, children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-wSVFAGym wx-drop-group", children: /* @__PURE__ */ jsxRuntime.jsx(
+      B,
+      {
+        item: { ...n, text: "", collapsed: false },
+        values: e,
+        menu: r,
+        onChange: c,
+        onClick: x2
+      }
+    ) }) })
+  ] }) : /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-wSVFAGym wx-tb-body", children: n.items.map(
+      (u, f) => u.items ? /* @__PURE__ */ jsxRuntime.jsx(
+        B,
+        {
+          item: u,
+          values: e,
+          onClick: x2,
+          onChange: c
+        },
+        u.id || f
+      ) : /* @__PURE__ */ jsxRuntime.jsx(
+        P,
+        {
+          item: u,
+          values: e,
+          onClick: x2,
+          onChange: c
+        },
+        u.id || f
+      )
+    ) }),
+    n.text ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-wSVFAGym wx-label", children: n.text }) : null
+  ] }) });
+}
+function te({ items: n = [], css: e, values: r, width: c, onClick: i, onChange: s }) {
+  const [w, d] = Pt$2.useState(void 0), v2 = Pt$2.useRef(null);
+  function x2() {
+    d(null);
+  }
+  function h() {
+    d(true);
+  }
+  function u(f) {
+    x2(), i && i(f);
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-Yo6BuX0p wx-menu ${e || ""}`,
+      ref: v2,
+      "data-id": "$menu",
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx(ne$3, { icon: "wxi-dots-h", onClick: h }),
+        w ? /* @__PURE__ */ jsxRuntime.jsx(te$4, { width: `${c}px`, onCancel: x2, children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-Yo6BuX0p wx-drop-menu", children: n.map(
+          (f, C2) => f.items ? /* @__PURE__ */ jsxRuntime.jsx(
+            B,
+            {
+              item: f,
+              values: r,
+              menu: true,
+              onClick: u,
+              onChange: s
+            },
+            f.id || C2
+          ) : /* @__PURE__ */ jsxRuntime.jsx(
+            P,
+            {
+              item: f,
+              values: r,
+              menu: true,
+              onClick: u,
+              onChange: s
+            },
+            f.id || C2
+          )
+        ) }) }) : null
+      ]
+    }
+  );
+}
+function re$1(n) {
+  return n.forEach((e) => {
+    e.id || (e.id = uid$1());
+  }), n;
+}
+function pe(n) {
+  const {
+    items: e,
+    menuCss: r = "",
+    css: c = "",
+    values: i,
+    overflow: s = "menu",
+    onClick: w,
+    onChange: d
+  } = n, [v2, x2] = useWritableProp(e || []), [h, u] = useWritableProp(i || null), f = Pt$2.useMemo(() => re$1(v2), [v2]), C2 = Pt$2.useRef(null), F2 = Pt$2.useRef(-1), [S2, T2] = Pt$2.useState([]), $2 = Pt$2.useRef(f);
+  Pt$2.useEffect(() => {
+    $2.current = f;
+  }, [v2]);
+  const O2 = Pt$2.useRef(s);
+  Pt$2.useEffect(() => {
+    O2.current = s;
+  }, [s]);
+  const q2 = Pt$2.useRef(S2);
+  Pt$2.useEffect(() => {
+    q2.current = S2;
+  }, [S2]);
+  const V2 = Pt$2.useRef(false);
+  function A2(l) {
+    h && (h[l.item.key] = l.value, u({ ...h })), d && d(l);
+  }
+  function D2() {
+    const l = C2.current;
+    if (!l) return 0;
+    const a = l.children, o = $2.current || [];
+    let m = 0;
+    for (let g = 0; g < o.length; g++)
+      o[g].comp !== "spacer" && (m += a[g].clientWidth, o[g].comp === "separator" && (m += 8));
+    return m;
+  }
+  function L2() {
+    const l = C2.current, a = $2.current || [];
+    if (l) {
+      for (let o = a.length - 1; o >= 0; o--)
+        if (a[o].items && !a[o].collapsed) {
+          a[o].collapsed = true, a[o].$width = l.children[o].offsetWidth, V2.current = true, x2([...a]);
+          return;
+        }
+    }
+  }
+  function Q2(l) {
+    const a = C2.current, o = $2.current || [];
+    if (a) {
+      for (let m = 0; m < o.length; m++)
+        if (o[m].collapsed && o[m].$width) {
+          o[m].$width - a.children[m].offsetWidth < l + 10 && (o[m].collapsed = false, V2.current = true), x2([...o]);
+          return;
+        }
+    }
+  }
+  function z2() {
+    const l = C2.current;
+    if (!l) return;
+    const a = $2.current || [], o = O2.current;
+    if (o === "wrap") return;
+    const m = l.clientWidth;
+    if (l.scrollWidth > m) {
+      if (o === "collapse") return L2();
+      const y2 = l.children;
+      let G2 = 0;
+      for (let p = 0; p < a.length; p++) {
+        if (G2 += y2[p].clientWidth, a[p].comp === "separator" && (G2 += 8), G2 > m - 40) {
+          if (F2.current === p) return;
+          F2.current = p;
+          const E2 = [];
+          for (let W3 = p; W3 < a.length; W3++)
+            E2.push(a[W3]), y2[W3].style.visibility = "hidden";
+          p > 0 && a[p - 1].comp === "separator" && (y2[p - 1].style.visibility = "hidden"), T2(E2);
+          break;
+        }
+        y2[p].style.visibility = "";
+      }
+    } else {
+      const y2 = m - D2();
+      if (y2 <= 0) return;
+      if (o === "collapse") return Q2(y2);
+      if ((q2.current || []).length) {
+        F2.current = null;
+        const G2 = l.children;
+        for (let p = 0; p < a.length; p++)
+          G2[p].style.visibility = "";
+        T2([]);
+      }
+    }
+  }
+  return Pt$2.useEffect(() => {
+    V2.current && (V2.current = false, z2());
+  }, [v2]), Pt$2.useEffect(() => {
+    const l = new ResizeObserver(() => z2());
+    return C2.current && l.observe(C2.current), () => {
+      l.disconnect();
+    };
+  }, []), /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-VdPSJj8y wx-toolbar ${c || ""} ${s === "wrap" ? "wx-wrap" : ""}`,
+      ref: C2,
+      children: [
+        f.map(
+          (l) => l.items ? /* @__PURE__ */ jsxRuntime.jsx(
+            B,
+            {
+              item: l,
+              values: h,
+              onClick: w,
+              onChange: A2
+            },
+            l.id
+          ) : /* @__PURE__ */ jsxRuntime.jsx(
+            P,
+            {
+              item: l,
+              values: h,
+              onClick: w,
+              onChange: A2
+            },
+            l.id
+          )
+        ),
+        !!S2.length && /* @__PURE__ */ jsxRuntime.jsx(
+          te,
+          {
+            items: S2,
+            css: r,
+            values: h,
+            onClick: w,
+            onChange: A2
+          }
+        )
+      ]
+    }
+  );
+}
+function le2(n) {
+  const { icon: e, text: r = "", css: c, type: i, disabled: s, menu: w, onClick: d } = n;
+  return w ? /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-HXpG4gnx wx-item", onClick: d, children: [
+    /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-HXpG4gnx ${e || "wxi-empty"} ${c || ""}` }),
+    r
+  ] }) : /* @__PURE__ */ jsxRuntime.jsx(
+    ne$3,
+    {
+      icon: e,
+      type: i,
+      css: c,
+      text: r,
+      disabled: s,
+      onClick: d
+    }
+  );
+}
+function ce$1(n) {
+  const { text: e, value: r, children: c } = n;
+  return c ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-PTEZGYcj wx-label", children: c() }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-PTEZGYcj wx-label", children: r || e });
+}
+function oe(n) {
+  const { icon: e, text: r, css: c, type: i, disabled: s, menu: w, onClick: d } = n;
+  return w ? /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-3cuSqONJ wx-item", onClick: d, children: [
+    e ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: `wx-3cuSqONJ ${e || ""} ${c || ""}` }) : null,
+    r
+  ] }) : /* @__PURE__ */ jsxRuntime.jsx(
+    ne$3,
+    {
+      icon: e,
+      type: i,
+      css: c,
+      title: r,
+      disabled: s,
+      onClick: d
+    }
+  );
+}
+function se$1({ id: n = "", text: e = "", css: r = "", icon: c = "", onClick: i }) {
+  function s() {
+    i && i({ id: n });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: `wx-U0Bx7pIR wx-label ${r}`, onClick: s, children: [
+    c ? /* @__PURE__ */ jsxRuntime.jsx("i", { className: "wx-U0Bx7pIR " + c }) : null,
+    e
+  ] });
+}
+k("button", le2);
+k("separator", U2);
+k("spacer", Z$1);
+k("label", ce$1);
+k("item", se$1);
+k("icon", oe);
+function Toolbar({
+  api = null,
+  items = [...Ea]
+}) {
+  const i18nCtx = Pt$2.useContext(yt.i18n);
+  const i18nLocal = Pt$2.useMemo(() => i18nCtx ? i18nCtx : locale(en$1), [i18nCtx]);
+  const _2 = Pt$2.useMemo(() => i18nLocal.getGroup("gantt"), [i18nLocal]);
+  const rSelected = useStoreLater(api, "_selected");
+  const rTasks = useStoreLater(api, "_tasks");
+  const finalItems = Pt$2.useMemo(() => {
+    return items.map((b2) => {
+      let item = { ...b2, disabled: false };
+      item.handler = ne$2(Ea, item.id) ? (it2) => B$2(api, it2.id, null, _2) : item.handler;
+      if (item.text) item.text = _2(item.text);
+      if (item.menuText) item.menuText = _2(item.menuText);
+      return item;
+    });
+  }, [items, api, _2]);
+  const buttons = Pt$2.useMemo(() => {
+    if (api) {
+      if (rSelected?.length) {
+        return finalItems.map((item) => {
+          if (!item.check) return item;
+          const isDisabled = rSelected.some(
+            (task) => !item.check(task, rTasks)
+          );
+          return { ...item, disabled: isDisabled };
+        });
+      }
+    }
+    return [{ ...finalItems[0], disabled: false }];
+  }, [api, rSelected, rTasks, finalItems]);
+  if (!i18nCtx) {
+    return /* @__PURE__ */ jsxRuntime.jsx(yt.i18n.Provider, { value: i18nLocal, children: /* @__PURE__ */ jsxRuntime.jsx(pe, { items: buttons }) });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(pe, { items: buttons });
+}
+const lang = "en-US";
+const calendar = {
+  monthFull: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  monthShort: [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  dayFull: [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  dayShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  hours: "Hours",
+  minutes: "Minutes",
+  done: "Done",
+  clear: "Clear",
+  today: "Today",
+  am: ["am", "AM"],
+  pm: ["pm", "PM"],
+  weekStart: 0,
+  clockFormat: 24
+};
+const core = {
+  ok: "OK",
+  cancel: "Cancel",
+  select: "Select",
+  "No data": "No data",
+  "Rows per page": "Rows per page",
+  "Total pages": "Total pages"
+};
+const formats = {
+  timeFormat: "%H:%i",
+  dateFormat: "%m/%d/%Y",
+  monthYearFormat: "%F %Y",
+  yearFormat: "%Y"
+};
+const data = {
+  core,
+  calendar,
+  formats,
+  lang
+};
+const ContextMenu = Pt$2.forwardRef(function ContextMenu2({
+  options: optionsInit,
+  api = null,
+  resolver = null,
+  filter = null,
+  at: at2 = "point",
+  children,
+  onClick,
+  css
+}, ref) {
+  const ownMenu = Pt$2.useMemo(() => optionsInit ?? [...Pa], [optionsInit]);
+  const [optionsProp] = useWritableProp(ownMenu);
+  const menuRef = Pt$2.useRef(null);
+  const activeIdRef = Pt$2.useRef(null);
+  const i18nCtx = Pt$2.useContext(yt.i18n);
+  const l = Pt$2.useMemo(() => i18nCtx || locale({ ...en$1, ...data }), [i18nCtx]);
+  const _2 = Pt$2.useMemo(() => l.getGroup("gantt"), [l]);
+  const rTaskTypesVal = useStoreLater(api, "taskTypes");
+  const rTasksVal = useStoreLater(api, "_tasks");
+  const rSelectedVal = useStoreLater(api, "selected");
+  const rSelectedTasksVal = useStoreLater(api, "_selected");
+  Pt$2.useEffect(() => {
+    if (!api) return;
+    api.on("scroll-chart", () => {
+      if (menuRef.current && menuRef.current.show) menuRef.current.show();
+    });
+    api.on("drag-task", () => {
+      if (menuRef.current && menuRef.current.show) menuRef.current.show();
+    });
+  }, [api]);
+  function applyLocaleFn(opts) {
+    return opts.map((op) => {
+      op = { ...op };
+      if (op.text) op.text = _2(op.text);
+      if (op.subtext) op.subtext = _2(op.subtext);
+      if (op.data) op.data = applyLocaleFn(op.data);
+      return op;
+    });
+  }
+  function getOptions() {
+    const convertOption = optionsProp.find((o) => o.id === "convert-task");
+    if (convertOption) {
+      convertOption.data = [];
+      (rTaskTypesVal || []).forEach((t) => {
+        convertOption.data.push(convertOption.dataFactory(t));
+      });
+    }
+    return applyLocaleFn(optionsProp);
+  }
+  const cOptions = Pt$2.useMemo(() => {
+    if (api) {
+      return getOptions();
+    }
+    return null;
+  }, [api, optionsProp, rTaskTypesVal, _2]);
+  const selectedTasks = Pt$2.useMemo(
+    () => rSelectedTasksVal && rSelectedTasksVal.length ? rSelectedTasksVal : [],
+    [rSelectedTasksVal]
+  );
+  const itemResolver = Pt$2.useCallback(
+    (id3, ev) => {
+      let task = id3 ? api?.getTask(id3) : null;
+      if (resolver) {
+        const result = resolver(id3, ev);
+        task = result === true ? task : result;
+      }
+      if (task) {
+        activeIdRef.current = task.id;
+        if (!Array.isArray(rSelectedVal) || !rSelectedVal.includes(task.id)) {
+          api && api.exec && api.exec("select-task", { id: task.id });
+        }
+      }
+      return task;
+    },
+    [api, resolver, rSelectedVal]
+  );
+  const menuAction = Pt$2.useCallback(
+    (ev) => {
+      const action = ev.action;
+      if (action) {
+        const isAction = ne$2(Pa, action.id);
+        if (isAction) B$2(api, action.id, activeIdRef.current, _2);
+        onClick && onClick(ev);
+      }
+    },
+    [api, _2, onClick]
+  );
+  const filterMenu = Pt$2.useCallback(
+    (item, task) => {
+      const tasks = selectedTasks.length ? selectedTasks : task ? [task] : [];
+      let result = filter ? filter(item, task) : true;
+      if (item.check && result) {
+        const isDisabled = tasks.some((t) => !item.check(t, rTasksVal));
+        item.css = isDisabled ? "wx-disabled" : "";
+      }
+      return result;
+    },
+    [filter, selectedTasks, rTasksVal]
+  );
+  Pt$2.useImperativeHandle(ref, () => ({
+    show: (ev, obj) => {
+      if (menuRef.current && menuRef.current.show) {
+        menuRef.current.show(ev, obj);
+      }
+    }
+  }));
+  const onContextMenu = Pt$2.useCallback((e) => {
+    if (menuRef.current && menuRef.current.show) {
+      menuRef.current.show(e);
+    }
+  }, []);
+  const content = /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      ut$1,
+      {
+        filter: filterMenu,
+        options: cOptions,
+        dataKey: "id",
+        resolver: itemResolver,
+        onClick: menuAction,
+        at: at2,
+        ref: menuRef,
+        css
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsx("span", { onContextMenu, "data-menu-ignore": "true", children: typeof children === "function" ? children() : children })
+  ] });
+  if (!i18nCtx && yt.i18n?.Provider) {
+    const Provider = yt.i18n.Provider;
+    return /* @__PURE__ */ jsxRuntime.jsx(Provider, { value: l, children: content });
+  }
+  return content;
+});
+const Y = {};
+function se(t) {
+  return typeof t < "u" ? Y[t] || t : Y.text;
+}
+function K(t, e) {
+  Y[t] = e;
+}
+const de2 = {
+  editor: {}
+};
+function H(t) {
+  const {
+    editors: e,
+    data: i,
+    css: l = "",
+    errors: o,
+    focus: a = false,
+    onClick: n,
+    children: s,
+    onChange: c
+  } = t, d = Pt$2.useRef(null);
+  Pt$2.useEffect(() => {
+    if (a) {
+      const f = document.activeElement;
+      if (f && d.current && d.current.contains(f)) return;
+      const p = d.current ? d.current.querySelector(
+        "input:not([disabled]), textarea:not([disabled]), select:not([disabled])"
+      ) : null;
+      p && setTimeout(() => {
+        typeof p.select == "function" && p.select(), typeof p.focus == "function" && p.focus();
+      }, 300);
+    }
+  }, []);
+  const r = Pt$2.useContext(yt.i18n), w = Pt$2.useMemo(() => r.getGroup("editor"), [r]), g = Pt$2.useMemo(
+    () => e.config[0].comp === "readonly" && e.config.every((f) => !Object.keys(i).includes(f.key)),
+    [e, i]
+  );
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-s2aE1xdZ wx-sections " + l, ref: d, children: [
+    s,
+    g ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-s2aE1xdZ wx-overlay", children: w("No data") }) : null,
+    e.config.map((f) => {
+      if (!f.hidden) {
+        const { key: p, onChange: k2, ...v2 } = f;
+        if (f.comp === "readonly" || f.comp === "section") {
+          const x2 = se(f.comp);
+          return /* @__PURE__ */ jsxRuntime.jsx(
+            x2,
+            {
+              fieldKey: p,
+              label: f.label,
+              value: i[p],
+              ...v2,
+              onClick: n
+            },
+            p
+          );
+        } else {
+          const x2 = se(f.comp);
+          return /* @__PURE__ */ jsxRuntime.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntime.jsx(
+              ge$2,
+              {
+                label: f.labelTemplate ? f.labelTemplate(i[p]) : f.label ?? "",
+                required: f.required,
+                children: ({ id: D2 }) => /* @__PURE__ */ jsxRuntime.jsx(
+                  x2,
+                  {
+                    fieldKey: p,
+                    ...v2,
+                    onChange: k2 || ((y2) => {
+                      c && c({
+                        value: y2.value,
+                        key: p,
+                        input: y2.input
+                      });
+                    }),
+                    id: D2,
+                    label: void 0,
+                    error: o && o[p],
+                    value: i[p]
+                  },
+                  p
+                )
+              }
+            ),
+            o && o[p] && f.validationMessage ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-s2aE1xdZ wx-message", children: f.validationMessage }) : null
+          ] }, p);
+        }
+      }
+      return null;
+    })
+  ] });
+}
+function De(t) {
+  if (typeof t == "string" && t.includes(".")) {
+    const e = t.split(".");
+    return (i) => {
+      let l = i;
+      return e.forEach((o) => {
+        l = l[o];
+      }), l;
+    };
+  }
+  return (e) => e[t];
+}
+function Me(t) {
+  if (typeof t == "string" && t.includes(".")) {
+    const e = t.split(".");
+    return (i, l) => {
+      let o = i;
+      e.forEach((a, n) => {
+        n === e.length - 1 ? o[a] = l : o = o[a];
+      });
+    };
+  }
+  return (e, i) => e[t] = i;
+}
+function Te(t) {
+  const e = t.map((n) => {
+    const s = { ...n };
+    return n.config && Object.assign(s, n.config), s.key = n.key || uid(), s.setter = n.setter || Me(n.key), s.getter = n.getter || De(n.key), s;
+  }), i = (n) => {
+    const s = {};
+    return e.forEach((c) => {
+      c.comp !== "section" && (c.getter ? s[c.key] = c.getter(n) : s[c.key] = n[c.key]);
+    }), s;
+  }, l = (n, s, c) => ((c.length ? c.map((r) => e.find((w) => w.key === r)) : e).forEach((r) => {
+    r.setter ? r.setter(n, s[r.key]) : n[r.key] = s[r.key];
+  }), n), o = (n, s) => {
+    const c = i(n), d = [];
+    return e.forEach((r) => {
+      const w = c[r.key], g = s[r.key];
+      !isSame(w, g) && (w !== void 0 || g) && d.push(r.key);
+    }), d;
+  }, a = (n, s, c) => {
+    let d = 0;
+    const r = {};
+    return (s?.length ? s.map((g) => e.find((f) => f.key === g)) : e).forEach((g) => {
+      g.required && !n[g.key] ? (r[g.key] = {
+        errorType: "required"
+      }, g.validationMessage = g.validationMessage ?? c("This field is required"), d++) : g.validation && !g.validation(n[g.key]) && (r[g.key] = {
+        errorType: "validation"
+      }, g.validationMessage = g.validationMessage ?? c("Invalid value"), d++);
+    }), d > 0 ? r : null;
+  };
+  return {
+    config: e.filter((n) => n.comp !== "hidden"),
+    getValues: i,
+    setValues: l,
+    diff: o,
+    validateValues: a
+  };
+}
+function me({
+  values: t,
+  items: e,
+  css: i,
+  activeBatch: l,
+  autoSave: o,
+  focus: a,
+  readonly: n,
+  topBar: s = true,
+  bottomBar: c = true,
+  layout: d = "default",
+  placement: r = "inline",
+  view: w,
+  children: g,
+  onChange: f,
+  onSave: p,
+  onAction: k2,
+  onValidation: v2
+}) {
+  const D2 = Pt$2.useContext(yt.i18n).getGroup("editor"), [y2, T2] = useWritableProp(t), [M2, O2] = Pt$2.useState(null), b2 = Pt$2.useMemo(() => {
+    const h = Te(e);
+    M2 && h.config.forEach((m) => {
+      m.comp === "section" && m.key === M2 && (m.sectionMode === "accordion" ? m.activeSection || (h.config.forEach((V2) => {
+        V2.comp === "section" && V2.key !== m.key && (V2.activeSection = false);
+      }), m.activeSection = true) : m.activeSection = !m.activeSection);
+    });
+    let E2 = /* @__PURE__ */ new Set(), S2 = null;
+    return h.config.forEach((m) => {
+      m.sectionMode === "exclusive" && m.activeSection && (S2 = m.key), m.activeSection && E2.add(m.key);
+    }), h.config.forEach((m) => {
+      m.hidden = m.hidden || l && l !== m.batch || S2 && m.key != S2 && m.section !== S2 || m.section && !E2.has(m.section);
+    }), n ? {
+      ...h,
+      config: h.config.map((m) => ({ ...m, comp: "readonly" })),
+      diff: () => []
+    } : h;
+  }, [e, M2, l, n]), [C2, N2] = Pt$2.useState({}), [W3, J2] = Pt$2.useState({});
+  Pt$2.useEffect(() => {
+    y2 !== void 0 && (N2(deepCopy(y2)), J2(deepCopy(y2)));
+  }, [y2]);
+  const A2 = y2, [z2, B2] = Pt$2.useState([]);
+  Pt$2.useEffect(() => {
+    y2 && B2([]);
+  }, [y2]);
+  function X2(h) {
+    return [...new Set(h)];
+  }
+  function U3(h) {
+    const E2 = b2.validateValues(C2, h, D2);
+    return isSame(E2, A2.errors) || v2 && v2({ errors: E2, values: C2 }), E2;
+  }
+  function pe2(h, E2) {
+    if (o && !A2.errors) {
+      const S2 = b2.setValues(y2, E2 ?? W3, h);
+      T2(S2), p && p({ changes: h, values: S2 });
+    } else
+      B2(h);
+  }
+  function he3({ value: h, key: E2, input: S2 }) {
+    let m = { ...W3 || {}, [E2]: h };
+    const V2 = {
+      key: E2,
+      value: h,
+      update: m
+    };
+    if (S2 && (V2.input = S2), f && f(V2), !y2) return;
+    m = V2.update, J2(m);
+    const I2 = b2.diff(y2, m), we2 = b2.setValues(
+      { ...C2 || {} },
+      m,
+      X2([...I2, E2])
+    );
+    if (N2(we2), I2.length) {
+      const R2 = o ? [] : X2([...I2, ...Object.keys(A2.errors ?? {}), E2]);
+      A2.errors = U3(R2), pe2(I2, m);
+    } else {
+      const R2 = Object.keys(A2.errors ?? {});
+      R2.length && (A2.errors = U3(R2)), B2([]);
+    }
+  }
+  function ge2() {
+    if (z2.length && (o || (A2.errors = U3()), !A2.errors)) {
+      p && p({
+        changes: z2,
+        values: C2
+      });
+      const h = b2.setValues(y2, W3, z2);
+      T2(h), B2([]), T2({ ...C2 });
+    }
+  }
+  function ee2({ item: h }) {
+    h.id === "save" ? ge2() : h.id === "toggle-section" && O2(h.key), k2 && k2({ item: h, values: C2, changes: z2 });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(
+    w,
+    {
+      topBar: s,
+      bottomBar: c,
+      placement: r,
+      layout: d,
+      readonly: n,
+      autoSave: o,
+      css: i,
+      data: W3,
+      editors: b2,
+      focus: a,
+      errors: A2.errors,
+      onClick: ee2,
+      onKeyDown: ee2,
+      onChange: he3,
+      children: g
+    }
+  );
+}
+function Ve(t, { keys: e, action: i }) {
+  function l(o) {
+    let a = o.code.replace("Key", "").toLowerCase();
+    const n = `${o.ctrlKey || o.metaKey ? "ctrl+" : ""}${a}`, s = e[n];
+    if (!s) return;
+    const c = o.target.closest(".wx-combo") || o.target.closest(".wx-multicombo") || o.target.closest(".wx-richselect");
+    c && c.querySelector(".wx-list") || (o.preventDefault(), i(s));
+  }
+  return t.addEventListener("keydown", l), {
+    destroy: () => {
+      t.removeEventListener("keydown", l);
+    }
+  };
+}
+function $e(t) {
+  const { editors: e, data: i, layout: l, errors: o, focus: a, onClick: n, onChange: s } = t, c = Pt$2.useMemo(() => {
+    let d = [];
+    if (l === "columns" && (d = [
+      { ...e, config: [] },
+      { ...e, config: [] }
+    ], e.config.forEach((r) => {
+      const w = r.column === "left" ? 0 : 1;
+      d[w].config.push(r);
+    }), d[0].config.length)) {
+      const r = d[0].config[0];
+      r.comp === "text" && (d[0][0] = {
+        ...r,
+        css: "title",
+        label: ""
+      });
+    }
+    return d;
+  }, [l, e]);
+  return l === "columns" ? /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-bNrSbszs wx-cols", children: [
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-bNrSbszs wx-left", children: /* @__PURE__ */ jsxRuntime.jsx(
+      H,
+      {
+        editors: c[0],
+        data: i,
+        errors: o,
+        onClick: n,
+        onChange: s
+      }
+    ) }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-bNrSbszs wx-right", children: /* @__PURE__ */ jsxRuntime.jsx(
+      H,
+      {
+        editors: c[1],
+        data: i,
+        focus: a,
+        errors: o,
+        onClick: n,
+        onChange: s
+      }
+    ) })
+  ] }) : /* @__PURE__ */ jsxRuntime.jsx(
+    H,
+    {
+      editors: e,
+      data: i,
+      focus: a,
+      errors: o,
+      onClick: n,
+      onChange: s
+    }
+  );
+}
+function re({
+  items: t,
+  values: e = null,
+  top: i = true,
+  onClick: l,
+  onChange: o
+}) {
+  const a = Pt$2.useCallback(
+    ({ item: n, value: s }) => {
+      o && o({ key: n.key, value: s });
+    },
+    [o]
+  );
+  return t.length ? /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: `wx-66OW1j0R wx-editor-toolbar ${i ? "wx-topbar" : "wx-bottom"}`,
+      children: /* @__PURE__ */ jsxRuntime.jsx(
+        pe,
+        {
+          items: t,
+          values: e,
+          onClick: l,
+          onChange: a
+        }
+      )
+    }
+  ) : null;
+}
+const q = () => ({ comp: "spacer" }), Z = (t) => ({
+  comp: "button",
+  text: t("Cancel"),
+  id: "cancel"
+}), _ = (t) => ({
+  type: "primary",
+  comp: "button",
+  text: t("Save"),
+  id: "save"
+}), ce2 = () => ({
+  comp: "icon",
+  icon: "wxi-close",
+  id: "close"
+});
+function Q(t) {
+  const {
+    data: e,
+    editors: i,
+    focus: l,
+    css: o,
+    topBar: a,
+    bottomBar: n,
+    layout: s,
+    placement: c,
+    errors: d,
+    readonly: r,
+    autoSave: w,
+    children: g,
+    onClick: f,
+    onKeyDown: p,
+    onChange: k2
+  } = t, v2 = Pt$2.useContext(yt.i18n), x2 = Pt$2.useMemo(() => v2.getGroup("editor"), [v2]), D2 = Pt$2.useMemo(
+    () => a === true && n === true,
+    [a, n]
+  ), y2 = Pt$2.useMemo(() => {
+    let b2 = a && a.items ? a.items.map((C2) => ({ ...C2 })) : [];
+    return D2 && (r ? b2 = [q(), ce2()] : (w ? b2 = [q(), ce2()] : c !== "modal" && (b2 = [q(), Z(x2), _(x2)]), s === "columns" && !b2.length && (b2 = [q(), _(x2), Z(x2)]))), b2;
+  }, [a, D2, r, w, c, s, x2]), T2 = Pt$2.useMemo(() => {
+    let b2 = n && n.items ? n.items.map((C2) => ({ ...C2 })) : [];
+    return D2 && (r || (c === "modal" && !w && (b2 = [q(), _(x2), Z(x2)]), s === "columns" && y2.length && (b2 = []))), b2;
+  }, [n, D2, r, c, w, s, y2, x2]), M2 = Pt$2.useMemo(() => [...y2, ...T2], [y2, T2]), O2 = Pt$2.useRef(null);
+  return Pt$2.useEffect(() => {
+    const b2 = O2.current;
+    if (!b2) return;
+    const C2 = Ve(b2, {
+      keys: {
+        "ctrl+s": M2.find((N2) => N2.id === "save"),
+        escape: M2.find((N2) => N2.id === "cancel" || N2.id === "close"),
+        "ctrl+d": M2.find((N2) => N2.id === "delete")
+      },
+      action: (N2) => {
+        p && p({ item: N2 });
+      }
+    });
+    return () => {
+      typeof C2 == "function" && C2();
+    };
+  }, [M2, p]), /* @__PURE__ */ jsxRuntime.jsxs("div", { className: o ? "wx-85HDaNoA " + o : "wx-85HDaNoA", ref: O2, children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      re,
+      {
+        ...a && typeof a == "object" ? a : {},
+        items: y2,
+        values: e,
+        onClick: f,
+        onChange: k2
+      }
+    ),
+    /* @__PURE__ */ jsxRuntime.jsxs(
+      "div",
+      {
+        className: `wx-85HDaNoA wx-content${s === "columns" ? " wx-layout-columns" : ""}`,
+        children: [
+          g,
+          /* @__PURE__ */ jsxRuntime.jsx(
+            $e,
+            {
+              editors: i,
+              layout: s,
+              data: e,
+              focus: l,
+              errors: d,
+              onClick: f,
+              onChange: k2
+            }
+          ),
+          /* @__PURE__ */ jsxRuntime.jsx(
+            re,
+            {
+              ...n && typeof n == "object" ? n : {},
+              items: T2,
+              values: e,
+              top: false,
+              onClick: f,
+              onChange: k2
+            }
+          )
+        ]
+      }
+    )
+  ] });
+}
+function qe(t) {
+  const { css: e, onClick: i, placement: l, ...o } = t;
+  function a() {
+    i && i({ item: { id: "close" } });
+  }
+  return l === "modal" ? /* @__PURE__ */ jsxRuntime.jsx(Yt$1, { children: /* @__PURE__ */ jsxRuntime.jsx(
+    Q,
+    {
+      css: `wx-panel ${e}`,
+      onClick: i,
+      placement: l,
+      ...o
+    }
+  ) }) : l === "sidebar" ? /* @__PURE__ */ jsxRuntime.jsx(Wt$1, { onCancel: a, children: /* @__PURE__ */ jsxRuntime.jsx(
+    Q,
+    {
+      css: `wx-panel ${e}`,
+      onClick: i,
+      placement: l,
+      ...o
+    }
+  ) }) : /* @__PURE__ */ jsxRuntime.jsx(
+    Q,
+    {
+      css: `wx-inline-form ${e}`,
+      onClick: i,
+      placement: l,
+      ...o
+    }
+  );
+}
+function Fe(t) {
+  const {
+    values: e = {},
+    items: i = [],
+    css: l = "",
+    activeBatch: o = null,
+    topBar: a = true,
+    bottomBar: n = true,
+    focus: s = false,
+    autoSave: c = false,
+    layout: d = "default",
+    readonly: r = false,
+    placement: w = "inline",
+    children: g,
+    ...f
+  } = t, p = Object.keys(f).reduce((k2, v2) => {
+    if (/^on[a-z]/.test(v2)) {
+      const x2 = "on" + v2.charAt(2).toUpperCase() + v2.slice(3);
+      x2 in f ? k2[v2] = f[v2] : k2[x2] = f[v2];
+    } else
+      k2[v2] = f[v2];
+    return k2;
+  }, {});
+  return /* @__PURE__ */ jsxRuntime.jsx(ce$4, { words: de2, optional: true, children: /* @__PURE__ */ jsxRuntime.jsx(
+    me,
+    {
+      view: qe,
+      values: e,
+      items: i,
+      css: l,
+      activeBatch: o,
+      topBar: a,
+      bottomBar: n,
+      focus: s,
+      autoSave: c,
+      layout: d,
+      readonly: r,
+      placement: w,
+      ...p,
+      children: g
+    }
+  ) });
+}
+function Ke({ value: t, options: e, label: i }) {
+  const o = Pt$2.useContext(yt.i18n).getGroup("editor"), a = Pt$2.useMemo(() => {
+    let n = t;
+    if (typeof t == "boolean" && (n = o(t ? "Yes" : "No")), e) {
+      const s = e.find((c) => c.id === t);
+      s && (n = s.label);
+    }
+    return n;
+  }, [t, e, o]);
+  return a || a === 0 ? /* @__PURE__ */ jsxRuntime.jsx(ge$2, { label: i, children: a }) : null;
+}
+function Oe({ fieldKey: t, label: e, activeSection: i, onClick: l }) {
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: `wx-OmgQq65I wx-section${i ? " wx-section-active" : ""}`,
+      onClick: () => l && l({
+        item: { id: "toggle-section", key: i ? null : t }
+      }),
+      children: [
+        /* @__PURE__ */ jsxRuntime.jsx("h3", { children: e }),
+        /* @__PURE__ */ jsxRuntime.jsx(
+          "i",
+          {
+            className: `wx-OmgQq65I wxi-angle-${i ? "down" : "right"} wx-icon`
+          }
+        )
+      ]
+    }
+  );
+}
+K("text", de$3);
+K("textarea", gt$1);
+K("checkbox", $e$2);
+K("readonly", Ke);
+K("section", Oe);
+setEnv(env$1);
+function Links({ api, autoSave, onLinksChange }) {
+  const i18n = Pt$2.useContext(yt.i18n);
+  const _2 = i18n.getGroup("gantt");
+  const activeTask = useStore(api, "activeTask");
+  const links = useStore(api, "_links");
+  const [linksData, setLinksData] = Pt$2.useState();
+  function getLinksData() {
+    if (activeTask) {
+      const inLinks = links.filter((a) => a.target == activeTask).map((link) => ({ link, task: api.getTask(link.source) }));
+      const outLinks = links.filter((a) => a.source == activeTask).map((link) => ({ link, task: api.getTask(link.target) }));
+      return [
+        { title: _2("Predecessors"), data: inLinks },
+        { title: _2("Successors"), data: outLinks }
+      ];
+    }
+  }
+  Pt$2.useEffect(() => {
+    setLinksData(getLinksData());
+  }, [activeTask, links]);
+  const list = Pt$2.useMemo(
+    () => [
+      { id: "e2s", label: _2("End-to-start") },
+      { id: "s2s", label: _2("Start-to-start") },
+      { id: "e2e", label: _2("End-to-end") },
+      { id: "s2e", label: _2("Start-to-end") }
+    ],
+    [_2]
+  );
+  function deleteLink(id3) {
+    if (autoSave) {
+      api.exec("delete-link", { id: id3 });
+    } else {
+      setLinksData(
+        (prev) => (prev || []).map((group) => ({
+          ...group,
+          data: group.data.filter((item) => item.link.id !== id3)
+        }))
+      );
+      onLinksChange && onLinksChange({
+        id: id3,
+        action: "delete-link",
+        data: { id: id3 }
+      });
+    }
+  }
+  function handleChange(ev, id3) {
+    const value = ev.value;
+    if (autoSave) {
+      api.exec("update-link", {
+        id: id3,
+        link: { type: value }
+      });
+    } else {
+      setLinksData(
+        (prev) => (prev || []).map((group) => ({
+          ...group,
+          data: group.data.map(
+            (item) => item.link.id === id3 ? { ...item, link: { ...item.link, type: value } } : item
+          )
+        }))
+      );
+      onLinksChange && onLinksChange({
+        id: id3,
+        action: "update-link",
+        data: {
+          id: id3,
+          link: { type: value }
+        }
+      });
+    }
+  }
+  return /* @__PURE__ */ jsxRuntime.jsx(jsxRuntime.Fragment, { children: (linksData || []).map(
+    (group, idx) => group.data.length ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-j93aYGQf wx-links", children: /* @__PURE__ */ jsxRuntime.jsx(ge$2, { label: group.title, position: "top", children: /* @__PURE__ */ jsxRuntime.jsx("table", { children: /* @__PURE__ */ jsxRuntime.jsx("tbody", { children: group.data.map((obj) => /* @__PURE__ */ jsxRuntime.jsxs("tr", { children: [
+      /* @__PURE__ */ jsxRuntime.jsx("td", { className: "wx-j93aYGQf wx-cell", children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-j93aYGQf wx-task-name", children: obj.task.text || "" }) }),
+      /* @__PURE__ */ jsxRuntime.jsx("td", { className: "wx-j93aYGQf wx-cell", children: /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-j93aYGQf wx-wrapper", children: /* @__PURE__ */ jsxRuntime.jsx(
+        Vt$1,
+        {
+          value: obj.link.type,
+          placeholder: _2("Select link type"),
+          options: list,
+          onChange: (e) => handleChange(e, obj.link.id),
+          children: ({ option }) => option.label
+        }
+      ) }) }),
+      /* @__PURE__ */ jsxRuntime.jsx("td", { className: "wx-j93aYGQf wx-cell", children: /* @__PURE__ */ jsxRuntime.jsx(
+        "i",
+        {
+          className: "wx-j93aYGQf wxi-delete wx-delete-icon",
+          onClick: () => deleteLink(obj.link.id),
+          role: "button"
+        }
+      ) })
+    ] }, obj.link.id)) }) }) }) }, idx) : null
+  ) });
+}
+function DateTimePicker(props) {
+  const { value, time, format, onchange, onChange, ...restProps } = props;
+  const onChangeHandler = onChange ?? onchange;
+  function handleDateChange(ev) {
+    const current = new Date(ev.value);
+    current.setHours(value.getHours());
+    current.setMinutes(value.getMinutes());
+    onChangeHandler && onChangeHandler({ value: current });
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "wx-hFsbgDln date-time-controll", children: [
+    /* @__PURE__ */ jsxRuntime.jsx(
+      $t$1,
+      {
+        ...restProps,
+        value,
+        onChange: handleDateChange,
+        format,
+        buttons: ["today"],
+        clear: false
+      }
+    ),
+    time ? /* @__PURE__ */ jsxRuntime.jsx(Ot$1, { value, onChange: onChangeHandler, format }) : null
+  ] });
+}
+K("select", Pt$1);
+K("date", DateTimePicker);
+K("twostate", dt$2);
+K("slider", Ne$1);
+K("counter", Et$1);
+K("links", Links);
+function Editor({
+  api,
+  items = Oa,
+  css = "",
+  layout = "default",
+  readonly = false,
+  placement = "sidebar",
+  bottomBar = true,
+  topBar = true,
+  autoSave = true,
+  focus = false
+}) {
+  const lFromCtx = Pt$2.useContext(yt.i18n);
+  const l = Pt$2.useMemo(() => lFromCtx || locale({ ...en$1, ...data }), [lFromCtx]);
+  const _2 = Pt$2.useMemo(() => l.getGroup("gantt"), [l]);
+  const i18nData = l.getRaw();
+  const dateFormat = Pt$2.useMemo(() => {
+    const f = i18nData.gantt?.dateFormat || i18nData.formats?.dateFormat;
+    return dateToString(f, i18nData.calendar);
+  }, [i18nData]);
+  const normalizedTopBar = Pt$2.useMemo(() => {
+    if (topBar === true && !readonly) {
+      const buttons = [
+        { comp: "icon", icon: "wxi-close", id: "close" },
+        { comp: "spacer" },
+        {
+          comp: "button",
+          type: "danger",
+          text: _2("Delete"),
+          id: "delete"
+        }
+      ];
+      if (autoSave) return { items: buttons };
+      return {
+        items: [
+          ...buttons,
+          {
+            comp: "button",
+            type: "primary",
+            text: _2("Save"),
+            id: "save"
+          }
+        ]
+      };
+    }
+    return topBar;
+  }, [topBar, readonly, autoSave, _2]);
+  const [compactMode, setCompactMode] = Pt$2.useState(false);
+  const styleCss = Pt$2.useMemo(
+    () => compactMode ? "wx-full-screen" : "",
+    [compactMode]
+  );
+  const handleResize = Pt$2.useCallback((mode) => {
+    setCompactMode(mode);
+  }, []);
+  Pt$2.useEffect(() => {
+    const ro = modeObserver(handleResize);
+    ro.observe();
+    return () => {
+      ro.disconnect();
+    };
+  }, [handleResize]);
+  const activeTask = useStore(api, "_activeTask");
+  const taskId = Pt$2.useMemo(() => activeTask?.id, [activeTask]);
+  const unit = useStore(api, "durationUnit");
+  const unscheduledTasks = useStore(api, "unscheduledTasks");
+  const taskTypes = useStore(api, "taskTypes");
+  const [taskType, setTaskType] = useWritableProp(activeTask?.type);
+  const taskUnscheduled = Pt$2.useMemo(() => activeTask?.unscheduled, [activeTask]);
+  const [linksActionsMap, setLinksActionsMap] = Pt$2.useState({});
+  Pt$2.useEffect(() => {
+    setLinksActionsMap({});
+  }, [taskId]);
+  const milestone = Pt$2.useMemo(() => taskType === "milestone", [taskType]);
+  const summary = Pt$2.useMemo(() => taskType === "summary", [taskType]);
+  function prepareEditorItems(localItems, isUnscheduled) {
+    const dates = { start: 1, end: 1, duration: 1 };
+    return localItems.map((a) => {
+      const item = { ...a };
+      if (a.config) item.config = { ...item.config };
+      if (item.comp === "links" && api) {
+        item.api = api;
+        item.autoSave = autoSave;
+        item.onLinksChange = handleLinksChange;
+      }
+      if (item.comp === "select" && item.key === "type") {
+        let options = item.options ?? (taskTypes ? taskTypes : []);
+        item.options = options.map((t) => ({
+          ...t,
+          label: _2(t.label)
+        }));
+      }
+      if (item.comp === "slider" && item.key === "progress") {
+        item.labelTemplate = (value) => `${_2(item.label)} ${value}%`;
+      }
+      if (item.label) item.label = _2(item.label);
+      if (item.config?.placeholder)
+        item.config.placeholder = _2(item.config.placeholder);
+      if (unscheduledTasks && dates[item.key]) {
+        if (isUnscheduled) {
+          item.disabled = true;
+        } else {
+          delete item.disabled;
+        }
+      }
+      return item;
+    });
+  }
+  function filterEditorItems(localItems) {
+    return localItems.filter(({ comp, key, options }) => {
+      switch (comp) {
+        case "date": {
+          return (!milestone || key !== "end" && key !== "base_end") && !summary;
+        }
+        case "select": {
+          return options.length > 1;
+        }
+        case "twostate": {
+          return unscheduledTasks && !summary;
+        }
+        case "counter": {
+          return !summary && !milestone;
+        }
+        case "slider": {
+          return !milestone;
+        }
+        default:
+          return true;
+      }
+    });
+  }
+  const editorItems = Pt$2.useMemo(() => {
+    const eItems = prepareEditorItems(items, taskUnscheduled);
+    return filterEditorItems(eItems);
+  }, [
+    items,
+    taskUnscheduled,
+    milestone,
+    summary,
+    unscheduledTasks,
+    taskTypes,
+    _2,
+    api,
+    autoSave
+  ]);
+  const task = Pt$2.useMemo(() => {
+    if (readonly && activeTask) {
+      let values = {};
+      editorItems.forEach(({ key, comp }) => {
+        if (comp !== "links") {
+          const value = activeTask[key];
+          if (comp === "date" && value instanceof Date) {
+            values[key] = dateFormat(value);
+          } else if (comp === "slider" && key === "progress") {
+            values[key] = `${value}%`;
+          } else {
+            values[key] = value;
+          }
+        }
+      });
+      return values;
+    }
+    return activeTask ? { ...activeTask } : null;
+  }, [readonly, activeTask, editorItems, dateFormat]);
+  function handleLinksChange({ id: id3, action, data: data2 }) {
+    setLinksActionsMap((prev) => ({
+      ...prev,
+      [id3]: { action, data: data2 }
+    }));
+  }
+  const saveLinks = Pt$2.useCallback(() => {
+    for (let link in linksActionsMap) {
+      const { action, data: data2 } = linksActionsMap[link];
+      api.exec(action, data2);
+    }
+  }, [api, linksActionsMap]);
+  const deleteTask = Pt$2.useCallback(() => {
+    api.exec("delete-task", { id: taskId });
+  }, [api, taskId]);
+  const hide = Pt$2.useCallback(() => {
+    api.exec("show-editor", { id: null });
+  }, [api]);
+  const handleAction = Pt$2.useCallback((ev) => {
+    const { item, changes } = ev;
+    if (item.id === "delete") {
+      deleteTask();
+    }
+    if (item.id === "save") {
+      if (!changes.length) saveLinks();
+      else hide();
+    }
+    if (item.comp) hide();
+  }, [api, taskId, autoSave, saveLinks, deleteTask, hide]);
+  const normalizeTask = Pt$2.useCallback((t, key) => {
+    if (unscheduledTasks && t.type === "summary") t.unscheduled = false;
+    tt(t, unit, true, key);
+    return t;
+  }, [unscheduledTasks, unit]);
+  const handleChange = Pt$2.useCallback((ev) => {
+    let { update, key, value } = ev;
+    ev.update = normalizeTask({ ...update }, key);
+    if (!autoSave) {
+      if (key === "type") setTaskType(value);
+    }
+  }, [api, autoSave]);
+  const handleSave = Pt$2.useCallback((ev) => {
+    let { values } = ev;
+    values = {
+      ...values,
+      unscheduled: unscheduledTasks && values.unscheduled && values.type !== "summary"
+    };
+    delete values.links;
+    delete values.data;
+    api.exec("update-task", {
+      id: taskId,
+      task: values
+    });
+    if (!autoSave) saveLinks();
+  }, [api, taskId, unscheduledTasks, autoSave, saveLinks]);
+  return task ? /* @__PURE__ */ jsxRuntime.jsx(ce$4, { children: /* @__PURE__ */ jsxRuntime.jsx(
+    Fe,
+    {
+      css: `wx-XkvqDXuw wx-gantt-editor ${styleCss} ${css}`,
+      items: editorItems,
+      values: task,
+      topBar: normalizedTopBar,
+      bottomBar,
+      placement,
+      layout,
+      readonly,
+      autoSave,
+      focus,
+      onAction: handleAction,
+      onSave: handleSave,
+      onChange: handleChange
+    }
+  ) }) : null;
+}
+const HeaderMenu = ({ children, columns = null, api }) => {
+  const [tableAPI, setTableAPI] = Pt$2.useState(null);
+  Pt$2.useEffect(() => {
+    if (!api) return;
+    api.getTable(true).then(setTableAPI);
+  }, [api]);
+  return /* @__PURE__ */ jsxRuntime.jsx(eo, { api: tableAPI, columns, children });
+};
+function Tooltip(props) {
+  const { api, content: Content, children } = props;
+  const areaRef = Pt$2.useRef(null);
+  const tooltipNodeRef = Pt$2.useRef(null);
+  const [areaCoords, setAreaCoords] = Pt$2.useState({});
+  const [tooltipData, setTooltipData] = Pt$2.useState(null);
+  const [pos2, setPos] = Pt$2.useState({});
+  function findAttribute(node) {
+    while (node) {
+      if (node.getAttribute) {
+        const id3 = node.getAttribute("data-tooltip-id");
+        const at2 = node.getAttribute("data-tooltip-at");
+        const tooltip = node.getAttribute("data-tooltip");
+        if (id3 || tooltip) return { id: id3, tooltip, target: node, at: at2 };
+      }
+      node = node.parentNode;
+    }
+    return { id: null, tooltip: null, target: null, at: null };
+  }
+  Pt$2.useEffect(() => {
+    const tooltipNode = tooltipNodeRef.current;
+    if (tooltipNode && pos2 && (pos2.text || Content)) {
+      const tooltipCoords = tooltipNode.getBoundingClientRect();
+      let updated = false;
+      let newLeft = pos2.left;
+      let newTop = pos2.top;
+      if (tooltipCoords.right >= areaCoords.right) {
+        newLeft = areaCoords.width - tooltipCoords.width - 5;
+        updated = true;
+      }
+      if (tooltipCoords.bottom >= areaCoords.bottom) {
+        newTop = pos2.top - (tooltipCoords.bottom - areaCoords.bottom + 2);
+        updated = true;
+      }
+      if (updated) {
+        setPos((prev) => {
+          if (!prev) return prev;
+          return { ...prev, left: newLeft, top: newTop };
+        });
+      }
+    }
+  }, [pos2, areaCoords, Content]);
+  const timerRef = Pt$2.useRef(null);
+  const TIMEOUT = 300;
+  const debounce = (code) => {
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      code();
+    }, TIMEOUT);
+  };
+  function move(e) {
+    let { id: id3, tooltip, target, at: at2 } = findAttribute(e.target);
+    setPos(null);
+    setTooltipData(null);
+    if (!tooltip) {
+      if (!id3) {
+        clearTimeout(timerRef.current);
+        return;
+      } else {
+        tooltip = getTaskText(id3);
+      }
+    }
+    const clientX = e.clientX;
+    debounce(() => {
+      if (id3) {
+        setTooltipData(getTaskObj(prepareId(id3)));
+      }
+      const targetCoords = target.getBoundingClientRect();
+      const areaEl = areaRef.current;
+      const areaRect = areaEl ? areaEl.getBoundingClientRect() : { top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0 };
+      let top, left;
+      if (at2 === "left") {
+        top = targetCoords.top + 5 - areaRect.top;
+        left = targetCoords.right + 5 - areaRect.left;
+      } else {
+        top = targetCoords.top + targetCoords.height - areaRect.top;
+        left = clientX - areaRect.left;
+      }
+      setAreaCoords(areaRect);
+      setPos({ top, left, text: tooltip });
+    });
+  }
+  function getTaskObj(id3) {
+    return api?.getTask(prepareId(id3)) || null;
+  }
+  function getTaskText(id3) {
+    return getTaskObj(id3)?.text || "";
+  }
+  function prepareId(id3) {
+    const numId = parseInt(id3);
+    return isNaN(numId) ? id3 : numId;
+  }
+  return /* @__PURE__ */ jsxRuntime.jsxs(
+    "div",
+    {
+      className: "wx-KG0Lwsqo wx-tooltip-area",
+      ref: areaRef,
+      onMouseMove: move,
+      children: [
+        pos2 && (pos2.text || Content) ? /* @__PURE__ */ jsxRuntime.jsx(
+          "div",
+          {
+            className: "wx-KG0Lwsqo wx-gantt-tooltip",
+            ref: tooltipNodeRef,
+            style: { top: `${pos2.top}px`, left: `${pos2.left}px` },
+            children: Content ? /* @__PURE__ */ jsxRuntime.jsx(Content, { data: tooltipData }) : pos2.text ? /* @__PURE__ */ jsxRuntime.jsx("div", { className: "wx-KG0Lwsqo wx-gantt-tooltip-text", children: pos2.text }) : null
+          }
+        ) : null,
+        children
+      ]
+    }
+  );
+}
+function Material({ fonts = true, children }) {
+  if (children) {
+    return /* @__PURE__ */ jsxRuntime.jsx(Jt$1, { fonts, children: children() });
+  } else {
+    return /* @__PURE__ */ jsxRuntime.jsx(Jt$1, { fonts });
+  }
+}
+function Willow({ fonts = true, children }) {
+  return children ? /* @__PURE__ */ jsxRuntime.jsx(Gt$1, { fonts, children }) : /* @__PURE__ */ jsxRuntime.jsx(Gt$1, { fonts });
+}
+function WillowDark({ fonts = true, children }) {
+  if (children) {
+    return /* @__PURE__ */ jsxRuntime.jsx(Qt$1, { fonts, children });
+  } else {
+    return /* @__PURE__ */ jsxRuntime.jsx(Qt$1, { fonts });
+  }
+}
+exports.ContextMenu = ContextMenu;
+exports.Editor = Editor;
+exports.Fullscreen = Fullscreen;
+exports.Gantt = Gantt;
+exports.HeaderMenu = HeaderMenu;
+exports.Material = Material;
+exports.Toolbar = Toolbar;
+exports.Tooltip = Tooltip;
+exports.Willow = Willow;
+exports.WillowDark = WillowDark;
+exports.defaultColumns = ya;
+exports.defaultEditorItems = Oa;
+exports.defaultMenuOptions = Pa;
+exports.defaultTaskTypes = Ya;
+exports.defaultToolbarButtons = Ea;
+exports.registerEditorItem = K;
+exports.registerScaleUnit = sa;
+//# sourceMappingURL=index.cjs.map

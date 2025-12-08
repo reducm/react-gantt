@@ -3,8 +3,9 @@
 PLCS4，修改适用自己的版本
 
 开发的时候，用pnpm workspace即可，发布的时候
-pnpm build
+pnpm build:debug
 pnpm run build:full-css
+pnpm postbuild
 
 把dist 和 dist-full 都要提交到代码库
 
